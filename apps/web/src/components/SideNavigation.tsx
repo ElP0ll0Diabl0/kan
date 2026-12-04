@@ -4,8 +4,12 @@ import { Button } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { HiBolt, HiOutlineShieldCheck } from "react-icons/hi2";
+import { Fragment, useEffect, useState } from "react";
+import {
+  HiBolt,
+  HiOutlinePresentationChartBar,
+  HiOutlineShieldCheck,
+} from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
@@ -207,46 +211,44 @@ export default function SideNavigation({
           <WorkspaceMenu isCollapsed={isCollapsed} />
           <ul role="list" className="space-y-1">
             {navigation.map((item) => (
-              <li key={item.name}>
-                <ReactiveButton
-                  href={item.href}
-                  current={pathname.includes(item.href)}
-                  name={item.name}
-                  json={item.icon}
-                  isCollapsed={isCollapsed}
-                  onCloseSideNav={onCloseSideNav}
-                  keyboardShortcut={item.keyboardShortcut}
-                />
-              </li>
+              <Fragment key={item.name}>
+                <li>
+                  <ReactiveButton
+                    href={item.href}
+                    current={pathname.includes(item.href)}
+                    name={item.name}
+                    json={item.icon}
+                    isCollapsed={isCollapsed}
+                    onCloseSideNav={onCloseSideNav}
+                    keyboardShortcut={item.keyboardShortcut}
+                  />
+                </li>
+                {item.href === "/boards" && (
+                  <li>
+                    <IconNavLink
+                      href="/reports"
+                      label={t`Reports`}
+                      icon={
+                        <HiOutlinePresentationChartBar className="h-5 w-5" />
+                      }
+                      current={pathname.startsWith("/reports")}
+                      isCollapsed={isCollapsed}
+                      onNavigate={onCloseSideNav}
+                    />
+                  </li>
+                )}
+              </Fragment>
             ))}
             {user.isAdmin && (
               <li>
-                <Link
+                <IconNavLink
                   href="/admin"
-                  onClick={() => onCloseSideNav?.()}
-                  title={isCollapsed ? t`Admin` : undefined}
-                  className={twMerge(
-                    "group flex h-[34px] items-center rounded-md p-1.5 text-sm font-normal leading-6 hover:bg-light-200 hover:text-light-1000 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
-                    isCollapsed ? "md:justify-center" : "justify-start",
-                    pathname.includes("/admin")
-                      ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
-                      : "text-neutral-600 dark:bg-dark-100 dark:text-dark-900",
-                  )}
-                >
-                  <div
-                    className={twMerge(
-                      "flex items-center",
-                      isCollapsed
-                        ? "justify-start gap-x-3 md:justify-center md:gap-x-0"
-                        : "gap-x-3",
-                    )}
-                  >
-                    <HiOutlineShieldCheck className="h-5 w-5" />
-                    <span className={twMerge(isCollapsed && "md:hidden")}>
-                      {t`Admin`}
-                    </span>
-                  </div>
-                </Link>
+                  label={t`Admin`}
+                  icon={<HiOutlineShieldCheck className="h-5 w-5" />}
+                  current={pathname.includes("/admin")}
+                  isCollapsed={isCollapsed}
+                  onNavigate={onCloseSideNav}
+                />
               </li>
             )}
           </ul>
@@ -289,5 +291,50 @@ export default function SideNavigation({
         </div>
       </nav>
     </>
+  );
+}
+
+/** A side-navigation link with a static icon (the main items use Lottie). */
+function IconNavLink({
+  href,
+  label,
+  icon,
+  current,
+  isCollapsed,
+  onNavigate,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  current: boolean;
+  isCollapsed: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={() => onNavigate?.()}
+      title={isCollapsed ? label : undefined}
+      aria-current={current ? "page" : undefined}
+      className={twMerge(
+        "group flex h-[34px] items-center rounded-md p-1.5 text-sm font-normal leading-6 hover:bg-light-200 hover:text-light-1000 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
+        isCollapsed ? "md:justify-center" : "justify-start",
+        current
+          ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
+          : "text-neutral-600 dark:bg-dark-100 dark:text-dark-900",
+      )}
+    >
+      <div
+        className={twMerge(
+          "flex items-center",
+          isCollapsed
+            ? "justify-start gap-x-3 md:justify-center md:gap-x-0"
+            : "gap-x-3",
+        )}
+      >
+        {icon}
+        <span className={twMerge(isCollapsed && "md:hidden")}>{label}</span>
+      </div>
+    </Link>
   );
 }
