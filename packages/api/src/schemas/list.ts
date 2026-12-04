@@ -10,4 +10,5 @@ export const listCreateResponseSchema = z.object({
 export const listUpdateResponseSchema = z.object({
   publicId: z.string(),
   name: z.string(),
+  isDone: z.boolean().optional(),
 });

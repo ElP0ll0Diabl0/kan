@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { PGlite } from "@electric-sql/pglite";
 import { uuid_ossp } from "@electric-sql/pglite/contrib/uuid_ossp";
 import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
@@ -38,7 +40,7 @@ export async function seedTestData(db: TestDbClient) {
   const [user] = await db
     .insert(schema.users)
     .values({
-      id: crypto.randomUUID(),
+      id: randomUUID(),
       name: "Test User",
       email: "test@example.com",
       emailVerified: true,

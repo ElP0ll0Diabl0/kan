@@ -17,6 +17,40 @@ export const cardUpdateResponseSchema = z.object({
   title: z.string(),
   description: z.string().nullable(),
   dueDate: z.date().nullable(),
+  startDate: z.date().nullable(),
+  completedAt: z.date().nullable(),
+});
+
+// ─── Card links ──────────────────────────────────────────────
+/** Link types as seen from the card being viewed. */
+export const cardLinkDirectionalTypes = [
+  "blocks",
+  "blocked_by",
+  "relates_to",
+  "duplicates",
+  "duplicated_by",
+] as const;
+export type CardLinkDirectionalType =
+  (typeof cardLinkDirectionalTypes)[number];
+
+export const cardLinkSchema = z.object({
+  publicId: z.string(),
+  type: z.enum(cardLinkDirectionalTypes),
+  card: z.object({
+    publicId: z.string(),
+    title: z.string(),
+    cardNumber: z.number().nullable(),
+    dueDate: z.date().nullable(),
+    completedAt: z.date().nullable(),
+    list: z.object({
+      publicId: z.string(),
+      name: z.string(),
+      board: z.object({
+        publicId: z.string(),
+        name: z.string(),
+      }),
+    }),
+  }),
 });
 
 // ─── Comment responses ───────────────────────────────────────
@@ -48,8 +82,11 @@ export const cardDetailSchema = z.object({
   description: z.string().nullable(),
   cardNumber: z.number().nullable(),
   dueDate: z.date().nullable(),
+  startDate: z.date().nullable(),
+  completedAt: z.date().nullable(),
   createdBy: z.string().nullable(),
   labels: z.array(labelSchema),
+  links: z.array(cardLinkSchema),
   attachments: z.array(
     z.object({
       publicId: z.string(),
@@ -64,6 +101,7 @@ export const cardDetailSchema = z.object({
   list: z.object({
     publicId: z.string(),
     name: z.string(),
+    isDone: z.boolean(),
     board: z.object({
       publicId: z.string(),
       name: z.string(),
@@ -95,6 +133,12 @@ export const cardDetailSchema = z.object({
       toDescription: z.string().nullable(),
       fromDueDate: z.date().nullable(),
       toDueDate: z.date().nullable(),
+      fromStartDate: z.date().nullable(),
+      toStartDate: z.date().nullable(),
+      linkType: z.string().nullable(),
+      relatedCard: z
+        .object({ publicId: z.string(), title: z.string() })
+        .nullable(),
       fromList: z
         .object({
           publicId: z.string(),
@@ -158,6 +202,10 @@ export const activityItemSchema = z.object({
   toDescription: z.string().nullable(),
   fromDueDate: z.date().nullable(),
   toDueDate: z.date().nullable(),
+  fromStartDate: z.date().nullable(),
+  toStartDate: z.date().nullable(),
+  linkType: z.string().nullable(),
+  relatedCard: z.object({ publicId: z.string(), title: z.string() }).nullable(),
   fromList: z
     .object({
       publicId: z.string(),

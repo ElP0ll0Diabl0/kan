@@ -15,7 +15,7 @@ import {
 import type { SQL } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
-import type { BoardVisibilityStatus } from "@kan/db/schema";
+import type { BoardVisibilityStatus, ProjectStatus } from "@kan/db/schema";
 import {
   boardMembers,
   boards,
@@ -378,11 +378,21 @@ export const getByPublicId = async (
     columns: {
       publicId: true,
       name: true,
+      description: true,
       slug: true,
       visibility: true,
       isArchived: true,
+      isProject: true,
+      projectStatus: true,
+      projectStartDate: true,
+      projectEndDate: true,
     },
     with: {
+      projectOwner: {
+        columns: {
+          publicId: true,
+        },
+      },
       userFavorites: {
         where: eq(userBoardFavorites.userId, userId),
         columns: {
@@ -429,6 +439,7 @@ export const getByPublicId = async (
           name: true,
           boardId: true,
           index: true,
+          isDone: true,
         },
         with: {
           cards: {
@@ -439,6 +450,8 @@ export const getByPublicId = async (
               listId: true,
               index: true,
               dueDate: true,
+              startDate: true,
+              completedAt: true,
               cardNumber: true,
             },
             with: {
@@ -611,6 +624,7 @@ export const getBySlug = async (
           name: true,
           boardId: true,
           index: true,
+          isDone: true,
         },
         with: {
           cards: {
@@ -621,6 +635,8 @@ export const getBySlug = async (
               listId: true,
               index: true,
               dueDate: true,
+              startDate: true,
+              completedAt: true,
               cardNumber: true,
             },
             with: {
@@ -807,6 +823,12 @@ export const update = async (
     visibility: BoardVisibilityStatus | undefined;
     boardPublicId: string;
     isArchived?: boolean;
+    description?: string | null;
+    isProject?: boolean;
+    projectStatus?: ProjectStatus | null;
+    projectOwnerId?: number | null;
+    projectStartDate?: Date | null;
+    projectEndDate?: Date | null;
   },
 ) => {
   const [result] = await db
@@ -816,7 +838,13 @@ export const update = async (
       slug: boardInput.slug,
       visibility: boardInput.visibility,
       updatedAt: new Date(),
-      ...(boardInput.isArchived !== undefined && { isArchived: boardInput.isArchived })
+      isArchived: boardInput.isArchived,
+      description: boardInput.description,
+      isProject: boardInput.isProject,
+      projectStatus: boardInput.projectStatus,
+      projectOwnerId: boardInput.projectOwnerId,
+      projectStartDate: boardInput.projectStartDate,
+      projectEndDate: boardInput.projectEndDate,
     })
     .where(eq(boards.publicId, boardInput.boardPublicId))
     .returning({
@@ -923,6 +951,7 @@ export const createFromSnapshot = async (
       lists: {
         name: string;
         index: number;
+        isDone?: boolean;
         cards: {
           title: string;
           description: string | null;
@@ -1015,6 +1044,7 @@ export const createFromSnapshot = async (
             createdBy: args.createdBy,
             boardId: newBoard.id,
             index: list.index,
+            isDone: list.isDone ?? false,
           })),
         )
         .returning({ id: lists.id, index: lists.index });

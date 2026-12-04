@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardLinkRepo from "@kan/db/repository/cardLink.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
@@ -18,7 +19,9 @@ import {
   commentResponseSchema,
   commentDeleteResponseSchema,
   activityItemSchema,
+  cardLinkDirectionalTypes,
 } from "../schemas";
+import type { CardLinkDirectionalType } from "../schemas";
 import { mergeActivities } from "../utils/activities";
 import {
   bulkCreateWithWebhook as bulkCreateCardActivity,
@@ -35,6 +38,19 @@ import {
   createCardWebhookPayload,
   sendWebhooksForWorkspace,
 } from "../utils/webhook";
+
+/** Rejects a start date that falls after the due date. */
+const assertDateOrder = (
+  startDate: Date | null | undefined,
+  dueDate: Date | null | undefined,
+) => {
+  if (startDate && dueDate && startDate.getTime() > dueDate.getTime()) {
+    throw new TRPCError({
+      message: "Start date must be on or before the due date",
+      code: "BAD_REQUEST",
+    });
+  }
+};
 
 export const cardRouter = createTRPCRouter({
   create: protectedProcedure
@@ -57,6 +73,7 @@ export const cardRouter = createTRPCRouter({
         memberPublicIds: z.array(z.string().min(12)),
         position: z.enum(["start", "end"]),
         dueDate: z.date().nullable().optional(),
+        startDate: z.date().nullable().optional(),
       }),
     )
     .output(cardCreateResponseSchema)
@@ -87,6 +104,8 @@ export const cardRouter = createTRPCRouter({
         "card:create",
       );
 
+      assertDateOrder(input.startDate, input.dueDate);
+
       const newCard = await cardRepo.create(ctx.db, {
         title: input.title,
         description: input.description,
@@ -95,6 +114,10 @@ export const cardRouter = createTRPCRouter({
         workspaceId: list.workspaceId,
         position: input.position,
         dueDate: input.dueDate ?? null,
+        startDate: input.startDate ?? null,
+        // A card created straight into a "Done" list is born complete.
+        completedAt: list.isDone ? new Date() : null,
+        completedBy: list.isDone ? userId : null,
       });
 
       const newCardId = newCard.id;
@@ -851,8 +874,40 @@ export const cardRouter = createTRPCRouter({
           }
         : result.list.board.workspace;
 
+      // Only expose links to cards the viewer could open themselves. Anonymous
+      // viewers of a public board only see links within that board.
+      const allLinks = await cardLinkRepo.getForCard(ctx.db, result.id);
+      const viewerId = ctx.user?.id;
+      const boardAccessCache = new Map<string, Promise<boolean>>();
+      const canSeeBoard = (boardPublicId: string) => {
+        if (boardPublicId === card.boardPublicId) return Promise.resolve(true);
+        if (!viewerId) return Promise.resolve(false);
+        let cached = boardAccessCache.get(boardPublicId);
+        if (!cached) {
+          cached = assertBoardPermission(
+            ctx.db,
+            viewerId,
+            boardPublicId,
+            "card:view",
+          ).then(
+            () => true,
+            () => false,
+          );
+          boardAccessCache.set(boardPublicId, cached);
+        }
+        return cached;
+      };
+      const visibleLinks = (
+        await Promise.all(
+          allLinks.map(async (link) =>
+            (await canSeeBoard(link.card.list.board.publicId)) ? link : null,
+          ),
+        )
+      ).filter((link): link is NonNullable<typeof link> => link !== null);
+
       return {
         ...result,
+        links: visibleLinks,
         attachments: attachmentsWithUrls,
         list: {
           ...result.list,
@@ -990,6 +1045,8 @@ export const cardRouter = createTRPCRouter({
         index: z.number().optional(),
         listPublicId: z.string().min(12).optional(),
         dueDate: z.date().nullable().optional(),
+        startDate: z.date().nullable().optional(),
+        completed: z.boolean().optional(),
       }),
     )
     .output(cardUpdateResponseSchema)
@@ -1034,6 +1091,7 @@ export const cardRouter = createTRPCRouter({
             name: string;
             boardId: number;
             index: number;
+            isDone: boolean;
           }
         | undefined;
 
@@ -1066,10 +1124,41 @@ export const cardRouter = createTRPCRouter({
             description: string | null;
             publicId: string;
             dueDate: Date | null;
+            startDate: Date | null;
+            completedAt: Date | null;
           }
         | undefined;
 
       const previousDueDate = existingCard.dueDate;
+      const previousStartDate = existingCard.startDate;
+
+      assertDateOrder(
+        input.startDate !== undefined ? input.startDate : previousStartDate,
+        input.dueDate !== undefined ? input.dueDate : previousDueDate,
+      );
+
+      const startDateChanged =
+        input.startDate !== undefined &&
+        previousStartDate?.getTime() !== input.startDate?.getTime();
+
+      // Completion: an explicit toggle wins; otherwise moving into a "Done"
+      // list completes the card and moving out of one reopens it.
+      const movingToNewList = Boolean(
+        newList && existingCard.listId !== newList.id,
+      );
+      const wasCompleted = existingCard.completedAt !== null;
+      let completionChange: "completed" | "uncompleted" | null = null;
+      if (input.completed === true && !wasCompleted) {
+        completionChange = "completed";
+      } else if (input.completed === false && wasCompleted) {
+        completionChange = "uncompleted";
+      } else if (input.completed === undefined && movingToNewList && newList) {
+        if (newList.isDone && !wasCompleted) {
+          completionChange = "completed";
+        } else if (!newList.isDone && existingCard.list.isDone && wasCompleted) {
+          completionChange = "uncompleted";
+        }
+      }
 
       // `description: ""` is a deliberate clear, so compare against undefined.
       const descriptionChanged =
@@ -1079,7 +1168,9 @@ export const cardRouter = createTRPCRouter({
       if (
         input.title ||
         input.description !== undefined ||
-        input.dueDate !== undefined
+        input.dueDate !== undefined ||
+        input.startDate !== undefined ||
+        completionChange !== null
       ) {
         result = await cardRepo.update(
           ctx.db,
@@ -1089,6 +1180,17 @@ export const cardRouter = createTRPCRouter({
               description: input.description,
             }),
             ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
+            ...(input.startDate !== undefined && {
+              startDate: input.startDate,
+            }),
+            ...(completionChange === "completed" && {
+              completedAt: new Date(),
+              completedBy: userId,
+            }),
+            ...(completionChange === "uncompleted" && {
+              completedAt: null,
+              completedBy: null,
+            }),
           },
           { cardPublicId: input.cardPublicId },
         );
@@ -1167,6 +1269,20 @@ export const cardRouter = createTRPCRouter({
         });
       }
 
+      if (startDateChanged) {
+        activities.push({
+          type: !previousStartDate
+            ? ("card.updated.startDate.added" as const)
+            : !input.startDate
+              ? ("card.updated.startDate.removed" as const)
+              : ("card.updated.startDate.updated" as const),
+          cardId: result.id,
+          createdBy: userId,
+          fromStartDate: previousStartDate ?? undefined,
+          toStartDate: input.startDate ?? undefined,
+        });
+      }
+
       if (newListId && existingCard.listId !== newListId) {
         activities.push({
           type: "card.updated.list" as const,
@@ -1174,6 +1290,17 @@ export const cardRouter = createTRPCRouter({
           createdBy: userId,
           fromListId: existingCard.listId,
           toListId: newListId,
+        });
+      }
+
+      if (completionChange) {
+        activities.push({
+          type:
+            completionChange === "completed"
+              ? ("card.completed" as const)
+              : ("card.uncompleted" as const),
+          cardId: result.id,
+          createdBy: userId,
         });
       }
 
@@ -1197,6 +1324,18 @@ export const cardRouter = createTRPCRouter({
         previousDueDate?.getTime() !== input.dueDate?.getTime()
       ) {
         webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
+      }
+      if (startDateChanged) {
+        webhookChanges.startDate = {
+          from: previousStartDate,
+          to: input.startDate,
+        };
+      }
+      if (completionChange) {
+        webhookChanges.completedAt = {
+          from: existingCard.completedAt,
+          to: result.completedAt,
+        };
       }
       const movedToNewList = Boolean(newListId && existingCard.listId !== newListId);
       const currentWebhookListPublicId = movedToNewList
@@ -1225,6 +1364,8 @@ export const cardRouter = createTRPCRouter({
             title: result.title,
             description: result.description,
             dueDate: result.dueDate,
+            startDate: result.startDate,
+            completedAt: result.completedAt,
             listId: currentWebhookListPublicId,
           },
           {
@@ -1250,6 +1391,8 @@ export const cardRouter = createTRPCRouter({
           title: "title",
           description: "description",
           dueDate: "due date",
+          startDate: "start date",
+          completedAt: "completion",
           listId: "list",
         };
         const changeSummary = `Updated: ${Object.keys(webhookChanges)
@@ -1490,6 +1633,9 @@ export const cardRouter = createTRPCRouter({
         workspaceId: targetList.workspaceId,
         position: "end",
         dueDate: sourceCard.dueDate ?? null,
+        startDate: sourceCard.startDate ?? null,
+        completedAt: targetList.isDone ? new Date() : null,
+        completedBy: targetList.isDone ? userId : null,
       });
 
       if (input.index !== undefined && input.index >= 0) {
@@ -1572,5 +1718,297 @@ export const cardRouter = createTRPCRouter({
       }
 
       return { publicId: newCard.publicId };
+    }),
+  addLink: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Link two cards",
+        method: "POST",
+        path: "/cards/{cardPublicId}/links",
+        description:
+          "Links a card to another card in the same workspace. The type is read from the first card's side, e.g. blocked_by means the target card blocks this one.",
+        tags: ["Cards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        cardPublicId: z.string().min(12),
+        targetCardPublicId: z.string().min(12),
+        type: z.enum(cardLinkDirectionalTypes),
+      }),
+    )
+    .output(z.object({ publicId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      if (input.cardPublicId === input.targetCardPublicId)
+        throw new TRPCError({
+          message: "A card cannot be linked to itself",
+          code: "BAD_REQUEST",
+        });
+
+      const [card, target] = await Promise.all([
+        cardRepo.getWorkspaceAndCardIdByCardPublicId(
+          ctx.db,
+          input.cardPublicId,
+        ),
+        cardRepo.getWorkspaceAndCardIdByCardPublicId(
+          ctx.db,
+          input.targetCardPublicId,
+        ),
+      ]);
+
+      if (!card || !target)
+        throw new TRPCError({
+          message: "Card not found",
+          code: "NOT_FOUND",
+        });
+
+      if (card.workspaceId !== target.workspaceId)
+        throw new TRPCError({
+          message: "Cards can only be linked within the same workspace",
+          code: "BAD_REQUEST",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        card.boardPublicId,
+        "card:edit",
+        card.createdBy,
+      );
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        target.boardPublicId,
+        "card:view",
+      );
+
+      const stored = cardLinkRepo.toStoredLink(input.type);
+      const sourceCardId = stored.viewerIsSource ? card.id : target.id;
+      const targetCardId = stored.viewerIsSource ? target.id : card.id;
+
+      const existing = await cardLinkRepo.findActive(ctx.db, {
+        sourceCardId,
+        targetCardId,
+        type: stored.type,
+      });
+      if (existing)
+        throw new TRPCError({
+          message: "These cards are already linked that way",
+          code: "CONFLICT",
+        });
+
+      const link = await cardLinkRepo.create(ctx.db, {
+        sourceCardId,
+        targetCardId,
+        type: stored.type,
+        createdBy: userId,
+      });
+
+      if (!link)
+        throw new TRPCError({
+          message: "Failed to link cards",
+          code: "INTERNAL_SERVER_ERROR",
+        });
+
+      // Record the link on both cards, each from its own point of view.
+      await bulkCreateCardActivity(ctx.db, [
+        {
+          type: "card.updated.link.added",
+          cardId: card.id,
+          createdBy: userId,
+          relatedCardId: target.id,
+          linkType: input.type,
+        },
+        {
+          type: "card.updated.link.added",
+          cardId: target.id,
+          createdBy: userId,
+          relatedCardId: card.id,
+          linkType: cardLinkRepo.inverseDirectionalType(input.type),
+        },
+      ]);
+
+      return { publicId: link.publicId };
+    }),
+  removeLink: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Remove a card link",
+        method: "DELETE",
+        path: "/cards/{cardPublicId}/links/{linkPublicId}",
+        description: "Removes a link between two cards",
+        tags: ["Cards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        cardPublicId: z.string().min(12),
+        linkPublicId: z.string().min(12),
+      }),
+    )
+    .output(z.object({ success: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const card = await cardRepo.getWorkspaceAndCardIdByCardPublicId(
+        ctx.db,
+        input.cardPublicId,
+      );
+      const link = await cardLinkRepo.getByPublicId(ctx.db, input.linkPublicId);
+
+      if (
+        !card ||
+        !link ||
+        (link.sourceCardId !== card.id && link.targetCardId !== card.id)
+      )
+        throw new TRPCError({
+          message: "Link not found",
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        card.boardPublicId,
+        "card:edit",
+        card.createdBy,
+      );
+
+      await cardLinkRepo.softDelete(ctx.db, {
+        linkId: link.id,
+        deletedBy: userId,
+      });
+
+      const viewerIsSource = link.sourceCardId === card.id;
+      const otherCardId = viewerIsSource ? link.targetCardId : link.sourceCardId;
+      const viewerType: CardLinkDirectionalType = viewerIsSource
+        ? link.type
+        : (cardLinkRepo.inverseDirectionalType(
+            link.type,
+          ) as CardLinkDirectionalType);
+
+      await bulkCreateCardActivity(ctx.db, [
+        {
+          type: "card.updated.link.removed",
+          cardId: card.id,
+          createdBy: userId,
+          relatedCardId: otherCardId,
+          linkType: viewerType,
+        },
+        {
+          type: "card.updated.link.removed",
+          cardId: otherCardId,
+          createdBy: userId,
+          relatedCardId: card.id,
+          linkType: cardLinkRepo.inverseDirectionalType(viewerType),
+        },
+      ]);
+
+      return { success: true };
+    }),
+  searchLinkable: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Search cards to link",
+        method: "GET",
+        path: "/cards/{cardPublicId}/links/search",
+        description:
+          "Finds cards in the same workspace that can be linked to this card, by title or card number",
+        tags: ["Cards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        cardPublicId: z.string().min(12),
+        query: z.string().max(200),
+      }),
+    )
+    .output(
+      z.array(
+        z.object({
+          publicId: z.string(),
+          title: z.string(),
+          cardNumber: z.number().nullable(),
+          completedAt: z.date().nullable(),
+          listName: z.string(),
+          boardPublicId: z.string(),
+          boardName: z.string(),
+        }),
+      ),
+    )
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const card = await cardRepo.getWorkspaceAndCardIdByCardPublicId(
+        ctx.db,
+        input.cardPublicId,
+      );
+
+      if (!card)
+        throw new TRPCError({
+          message: `Card with public ID ${input.cardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        card.boardPublicId,
+        "card:view",
+      );
+
+      // Over-fetch, then drop cards on boards the user cannot view.
+      const candidates = await cardLinkRepo.searchLinkableCards(ctx.db, {
+        workspaceId: card.workspaceId,
+        excludeCardId: card.id,
+        query: input.query,
+        limit: 50,
+      });
+
+      const boardIds = [...new Set(candidates.map((c) => c.boardPublicId))];
+      const viewable = new Set(
+        (
+          await Promise.all(
+            boardIds.map((boardPublicId) =>
+              assertBoardPermission(
+                ctx.db,
+                userId,
+                boardPublicId,
+                "card:view",
+              ).then(
+                () => boardPublicId,
+                () => null,
+              ),
+            ),
+          )
+        ).filter((id): id is string => id !== null),
+      );
+
+      return candidates
+        .filter((c) => viewable.has(c.boardPublicId))
+        .slice(0, 20);
     }),
 });

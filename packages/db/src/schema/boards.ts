@@ -26,6 +26,16 @@ export const boardVisibilityEnum = pgEnum(
   boardVisibilityStatuses,
 );
 
+export const projectStatuses = [
+  "on_track",
+  "at_risk",
+  "off_track",
+  "on_hold",
+  "complete",
+] as const;
+export type ProjectStatus = (typeof projectStatuses)[number];
+export const projectStatusEnum = pgEnum("project_status", projectStatuses);
+
 export const boardTypes = ["regular", "template"] as const;
 export type BoardType = (typeof boardTypes)[number];
 export const boardTypeEnum = pgEnum("board_type", boardTypes);
@@ -77,6 +87,15 @@ export const boards = pgTable(
     type: boardTypeEnum("type").notNull().default("regular"),
     isArchived: boolean("isArchived").notNull().default(false),
     sourceBoardId: bigint("sourceBoardId", { mode: "number" }),
+    // Project boards get the Timeline view and project fields on Overview.
+    isProject: boolean("isProject").notNull().default(false),
+    projectStatus: projectStatusEnum("projectStatus"),
+    projectOwnerId: bigint("projectOwnerId", { mode: "number" }).references(
+      () => workspaceMembers.id,
+      { onDelete: "set null" },
+    ),
+    projectStartDate: timestamp("projectStartDate"),
+    projectEndDate: timestamp("projectEndDate"),
   },
   (table) => [
     index("board_is_archived_idx").on(table.isArchived),
@@ -114,6 +133,11 @@ export const boardsRelations = relations(boards, ({ one, many }) => ({
     fields: [boards.workspaceId],
     references: [workspaces.id],
     relationName: "boardWorkspace",
+  }),
+  projectOwner: one(workspaceMembers, {
+    fields: [boards.projectOwnerId],
+    references: [workspaceMembers.id],
+    relationName: "boardProjectOwner",
   }),
 }));
 

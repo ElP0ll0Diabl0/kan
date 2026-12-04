@@ -45,6 +45,9 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end";
     dueDate?: Date | null;
+    startDate?: Date | null;
+    completedAt?: Date | null;
+    completedBy?: string | null;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -106,6 +109,9 @@ export const create = async (
         index: index,
         cardNumber,
         dueDate: cardInput.dueDate ?? null,
+        startDate: cardInput.startDate ?? null,
+        completedAt: cardInput.completedAt ?? null,
+        completedBy: cardInput.completedBy ?? null,
       })
       .returning({ id: cards.id, listId: cards.listId, publicId: cards.publicId, cardNumber: cards.cardNumber });
 
@@ -199,6 +205,9 @@ export const update = async (
     title?: string;
     description?: string;
     dueDate?: Date | null;
+    startDate?: Date | null;
+    completedAt?: Date | null;
+    completedBy?: string | null;
   },
   args: {
     cardPublicId: string;
@@ -209,7 +218,10 @@ export const update = async (
     .set({
       title: cardInput.title,
       description: cardInput.description,
-      dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      dueDate: cardInput.dueDate,
+      startDate: cardInput.startDate,
+      completedAt: cardInput.completedAt,
+      completedBy: cardInput.completedBy,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -219,6 +231,8 @@ export const update = async (
       title: cards.title,
       description: cards.description,
       dueDate: cards.dueDate,
+      startDate: cards.startDate,
+      completedAt: cards.completedAt,
     });
 
   return result;
@@ -254,12 +268,15 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       description: true,
       listId: true,
       dueDate: true,
+      startDate: true,
+      completedAt: true,
     },
     with: {
       list: {
         columns: {
           publicId: true,
           name: true,
+          isDone: true,
         },
       },
     },
@@ -484,6 +501,8 @@ export const getWithListAndMembersByPublicId = async (
       title: true,
       description: true,
       dueDate: true,
+      startDate: true,
+      completedAt: true,
       createdBy: true,
       cardNumber: true,
     },
@@ -546,6 +565,7 @@ export const getWithListAndMembersByPublicId = async (
         columns: {
           publicId: true,
           name: true,
+          isDone: true,
         },
         with: {
           board: {
@@ -636,8 +656,17 @@ export const getWithListAndMembersByPublicId = async (
           toDescription: true,
           fromDueDate: true,
           toDueDate: true,
+          fromStartDate: true,
+          toStartDate: true,
+          linkType: true,
         },
         with: {
+          relatedCard: {
+            columns: {
+              publicId: true,
+              title: true,
+            },
+          },
           fromList: {
             columns: {
               publicId: true,
@@ -893,6 +922,8 @@ export const reorder = async (
         title: true,
         description: true,
         dueDate: true,
+        startDate: true,
+        completedAt: true,
       },
       where: eq(cards.id, card.id),
     });

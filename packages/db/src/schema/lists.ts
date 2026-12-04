@@ -2,6 +2,7 @@ import { relations } from "drizzle-orm";
 import {
   bigint,
   bigserial,
+  boolean,
   integer,
   pgTable,
   timestamp,
@@ -32,6 +33,8 @@ export const lists = pgTable("list", {
     .notNull()
     .references(() => boards.id, { onDelete: "cascade" }),
   importId: bigint("importId", { mode: "number" }).references(() => imports.id),
+  // Cards moved into a "Done" list are marked complete automatically.
+  isDone: boolean("isDone").notNull().default(false),
 }).enableRLS();
 
 export const listsRelations = relations(lists, ({ one, many }) => ({

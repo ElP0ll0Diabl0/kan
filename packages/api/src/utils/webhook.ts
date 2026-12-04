@@ -20,6 +20,8 @@ export interface WebhookPayload {
       title: string;
       description?: string | null;
       dueDate?: string | null; // ISO string after JSON serialization
+      startDate?: string | null;
+      completedAt?: string | null;
       listId: string;
       boardId: string;
     };
@@ -60,6 +62,13 @@ export interface WebhookPayload {
     attachment?: {
       id: string;
       filename: string;
+    };
+    // card.updated.link.*: the card on the other end, and the link type as
+    // seen from data.card (e.g. "blocked_by").
+    relatedCard?: {
+      id: string;
+      title: string;
+      linkType: string | null;
     };
     checklist?: {
       id: string;
@@ -261,6 +270,8 @@ export function createCardWebhookPayload(
     title: string;
     description?: string | null;
     dueDate?: Date | null;
+    startDate?: Date | null;
+    completedAt?: Date | null;
     listId: string;
   },
   context: {
@@ -284,6 +295,12 @@ export function createCardWebhookPayload(
         title: card.title,
         description: card.description,
         dueDate: card.dueDate?.toISOString() ?? null,
+        ...(card.startDate !== undefined && {
+          startDate: card.startDate?.toISOString() ?? null,
+        }),
+        ...(card.completedAt !== undefined && {
+          completedAt: card.completedAt?.toISOString() ?? null,
+        }),
         listId: card.listId,
         boardId: context.boardId,
       },
