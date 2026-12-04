@@ -1,5 +1,5 @@
-import { t } from "@lingui/core/macro";
 import Link from "next/link";
+import { t } from "@lingui/core/macro";
 import { useEffect, useMemo, useState } from "react";
 import {
   HiCheckCircle,
@@ -104,7 +104,10 @@ export function CardLinks({
     if (otherCardPublicId) await invalidateCard(utils, otherCardPublicId);
   };
 
-  const onError = (error: { message: string; data?: { code?: string } | null }) =>
+  const onError = (error: {
+    message: string;
+    data?: { code?: string } | null;
+  }) =>
     showPopup({
       header: t`Unable to update links`,
       message:
@@ -207,7 +210,7 @@ export function CardLinks({
                         linkPublicId: link.publicId,
                       })
                     }
-                    className="rounded p-0.5 text-light-900 opacity-0 hover:bg-light-200 focus:opacity-100 group-hover:opacity-100 dark:text-dark-900 dark:hover:bg-dark-200"
+                    className="rounded p-0.5 text-light-900 opacity-0 group-hover:opacity-100 hover:bg-light-200 focus:opacity-100 dark:text-dark-900 dark:hover:bg-dark-200"
                   >
                     <HiXMark className="h-4 w-4" />
                   </button>

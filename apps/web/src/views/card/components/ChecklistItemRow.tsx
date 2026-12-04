@@ -219,7 +219,7 @@ export default function ChecklistItemRow({
         />
       </div>
 
-      <div className="flex flex-shrink-0 items-center gap-1 pt-[1px] pr-1">
+      <div className="flex flex-shrink-0 items-center gap-1 pr-1 pt-[1px]">
         {showMemberSelector && (
           <ChecklistItemMemberSelector
             cardPublicId={cardPublicId}
@@ -232,7 +232,7 @@ export default function ChecklistItemRow({
           <button
             type="button"
             onClick={handleDelete}
-            className="rounded-md p-1 text-light-900 opacity-0 transition-opacity hover:bg-light-200 group-hover:opacity-100 dark:text-dark-700 dark:hover:bg-dark-200"
+            className="rounded-md p-1 text-light-900 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-light-200 dark:text-dark-700 dark:hover:bg-dark-200"
           >
             <HiXMark size={16} />
           </button>

@@ -8,6 +8,7 @@ import {
   HiOutlineArrowRight,
   HiOutlineCheckCircle,
   HiOutlineClock,
+  HiOutlineFlag,
   HiOutlineLink,
   HiOutlinePaperClip,
   HiOutlinePencil,
@@ -56,7 +57,7 @@ const getUserDisplayName = (
   return t`Member`;
 };
 
-const getActivityText = ({
+export const getActivityText = ({
   type,
   toTitle,
   fromList,
@@ -156,6 +157,8 @@ const getActivityText = ({
     "card.uncompleted": t`reopened the card`,
     "card.updated.link.added": t`linked a card`,
     "card.updated.link.removed": t`removed a card link`,
+    "card.updated.milestone.added": t`marked the card as a milestone`,
+    "card.updated.milestone.removed": t`removed the milestone flag`,
   } as const;
 
   if (!(type in ACTIVITY_TYPE_MAP)) return null;
@@ -419,6 +422,8 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.uncompleted": <HiOutlineCheckCircle />,
     "card.updated.link.added": <HiOutlineLink />,
     "card.updated.link.removed": <HiOutlineLink />,
+    "card.updated.milestone.added": <HiOutlineFlag />,
+    "card.updated.milestone.removed": <HiOutlineFlag />,
   } as const;
 
 const getActivityIcon = (
@@ -581,86 +586,90 @@ const ActivityList = ({
           </p>
         )}
         {visibleActivities.map((activity, index) => {
-        const activityText = getActivityText({
-          type: activity.type,
-          toTitle: activity.toTitle,
-          fromList: activity.fromList?.name ?? null,
-          toList: activity.toList?.name ?? null,
-          memberName: activity.member?.user?.name ?? null,
-          memberEmail: activity.member?.user?.email ?? null,
-          isSelf: activity.member?.user?.id === sessionData?.user.id,
-          label: activity.label?.name ?? null,
-          fromTitle: activity.fromTitle ?? null,
-          fromDueDate: activity.fromDueDate ?? null,
-          toDueDate: activity.toDueDate ?? null,
-          toStartDate: activity.toStartDate ?? null,
-          linkType: activity.linkType ?? null,
-          relatedCardTitle: activity.relatedCard?.title ?? null,
-          dateLocale: dateLocale,
-          mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
-          attachmentName:
-            (activity as ActivityWithMergedLabels).attachment?.originalFilename ??
-            null,
-        });
+          const activityText = getActivityText({
+            type: activity.type,
+            toTitle: activity.toTitle,
+            fromList: activity.fromList?.name ?? null,
+            toList: activity.toList?.name ?? null,
+            memberName: activity.member?.user?.name ?? null,
+            memberEmail: activity.member?.user?.email ?? null,
+            isSelf: activity.member?.user?.id === sessionData?.user.id,
+            label: activity.label?.name ?? null,
+            fromTitle: activity.fromTitle ?? null,
+            fromDueDate: activity.fromDueDate ?? null,
+            toDueDate: activity.toDueDate ?? null,
+            toStartDate: activity.toStartDate ?? null,
+            linkType: activity.linkType ?? null,
+            relatedCardTitle: activity.relatedCard?.title ?? null,
+            dateLocale: dateLocale,
+            mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
+            attachmentName:
+              (activity as ActivityWithMergedLabels).attachment
+                ?.originalFilename ?? null,
+          });
 
-        if (activity.type === "card.updated.comment.added")
-          return (
-            <Comment
-              key={activity.publicId}
-              publicId={activity.comment?.publicId}
-              cardPublicId={cardPublicId}
-              name={activity.user?.name ?? ""}
-              email={activity.user?.email ?? ""}
-              image={activity.user?.image ?? null}
-              isLoading={isLoading}
-              createdAt={activity.createdAt.toISOString()}
-              comment={activity.comment?.comment}
-              isEdited={!!activity.comment?.updatedAt}
-              isAuthor={activity.comment?.createdBy === sessionData?.user.id}
-              isViewOnly={!!isViewOnly}
-            />
-          );
-
-        if (!activityText) return null;
-
-        return (
-          <div
-            key={activity.publicId}
-            className="relative flex items-center space-x-2"
-          >
-            <div className="relative">
-              <Avatar
-                size="sm"
+          if (activity.type === "card.updated.comment.added")
+            return (
+              <Comment
+                key={activity.publicId}
+                publicId={activity.comment?.publicId}
+                cardPublicId={cardPublicId}
                 name={activity.user?.name ?? ""}
                 email={activity.user?.email ?? ""}
-                imageUrl={getAvatarUrl(activity.user?.image ?? null) || undefined}
-                icon={getActivityIcon(
-                  activity.type,
-                  activity.fromList?.index,
-                  activity.toList?.index,
-                )}
+                image={activity.user?.image ?? null}
                 isLoading={isLoading}
+                createdAt={activity.createdAt.toISOString()}
+                comment={activity.comment?.comment}
+                isEdited={!!activity.comment?.updatedAt}
+                isAuthor={activity.comment?.createdBy === sessionData?.user.id}
+                isViewOnly={!!isViewOnly}
               />
-              {index !== visibleActivities.length - 1 && (
-                <div className="absolute bottom-[-14px] left-1/2 top-[30px] w-0.5 -translate-x-1/2 bg-light-600 dark:bg-dark-600" />
-              )}
+            );
+
+          if (!activityText) return null;
+
+          return (
+            <div
+              key={activity.publicId}
+              className="relative flex items-center space-x-2"
+            >
+              <div className="relative">
+                <Avatar
+                  size="sm"
+                  name={activity.user?.name ?? ""}
+                  email={activity.user?.email ?? ""}
+                  imageUrl={
+                    getAvatarUrl(activity.user?.image ?? null) || undefined
+                  }
+                  icon={getActivityIcon(
+                    activity.type,
+                    activity.fromList?.index,
+                    activity.toList?.index,
+                  )}
+                  isLoading={isLoading}
+                />
+                {index !== visibleActivities.length - 1 && (
+                  <div className="absolute bottom-[-14px] left-1/2 top-[30px] w-0.5 -translate-x-1/2 bg-light-600 dark:bg-dark-600" />
+                )}
+              </div>
+              <p className="text-sm">
+                <span className="font-medium dark:text-dark-1000">{`${getUserDisplayName(activity.user)} `}</span>
+                <span className="space-x-1 text-light-900 dark:text-dark-800">
+                  {activityText}
+                </span>
+                <span className="mx-1 text-light-900 dark:text-dark-800">
+                  ·
+                </span>
+                <span className="space-x-1 text-light-900 dark:text-dark-800">
+                  {formatDistanceToNow(new Date(activity.createdAt), {
+                    addSuffix: true,
+                    locale: dateLocale,
+                  })}
+                </span>
+              </p>
             </div>
-            <p className="text-sm">
-              <span className="font-medium dark:text-dark-1000">{`${getUserDisplayName(activity.user)} `}</span>
-              <span className="space-x-1 text-light-900 dark:text-dark-800">
-                {activityText}
-              </span>
-              <span className="mx-1 text-light-900 dark:text-dark-800">·</span>
-              <span className="space-x-1 text-light-900 dark:text-dark-800">
-                {formatDistanceToNow(new Date(activity.createdAt), {
-                  addSuffix: true,
-                  locale: dateLocale,
-                })}
-              </span>
-            </p>
-          </div>
-        );
-      })}
+          );
+        })}
         {hasMore && (
           <div className="flex justify-center pt-4">
             <button

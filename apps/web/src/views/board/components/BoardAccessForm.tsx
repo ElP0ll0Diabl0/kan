@@ -33,8 +33,7 @@ export function BoardAccessForm({
     { enabled: workspacePublicId.length >= 12 },
   );
 
-  const invalidate = () =>
-    utils.board.getMembers.invalidate({ boardPublicId });
+  const invalidate = () => utils.board.getMembers.invalidate({ boardPublicId });
 
   const onError = (header: string) => (error: { message: string }) => {
     showPopup({ header, message: error.message, icon: "error" });
@@ -73,7 +72,7 @@ export function BoardAccessForm({
 
   return (
     <div className="p-5">
-      <h2 className="pb-1 text-md font-medium text-neutral-900 dark:text-dark-1000">
+      <h2 className="text-md pb-1 font-medium text-neutral-900 dark:text-dark-1000">
         {t`Board access`}
       </h2>
       <p className="pb-4 text-sm text-light-900 dark:text-dark-900">

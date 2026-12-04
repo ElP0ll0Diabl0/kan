@@ -38,9 +38,14 @@ import { api } from "~/utils/api";
 import { formatToArray } from "~/utils/helpers";
 import CardModal from "~/views/card/CardModal";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
+import { parseBoardTab } from "./boardTabs";
 import { BoardAccessForm } from "./components/BoardAccessForm";
 import BoardDropdown from "./components/BoardDropdown";
+import BoardListView from "./components/BoardListView";
 import BoardMembersButton from "./components/BoardMembersButton";
+import BoardOverview from "./components/BoardOverview";
+import BoardSearch from "./components/BoardSearch";
+import BoardTabs from "./components/BoardTabs";
 import Card from "./components/Card";
 import { CardContextDueDateModal } from "./components/CardContextDueDateModal";
 import { CardContextDuplicateModal } from "./components/CardContextDuplicateModal";
@@ -83,8 +88,13 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     direction: "horizontal",
   });
 
-  const { canCreateList, canEditList, canEditCard, canEditBoard } =
-    usePermissions();
+  const {
+    canCreateList,
+    canEditList,
+    canEditCard,
+    canEditBoard,
+    canCreateCard,
+  } = usePermissions();
 
   const { tooltipContent: createListShortcutTooltipContent } =
     useKeyboardShortcut({
@@ -101,6 +111,13 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       : params.boardId
     : null;
 
+  // /boards/<id>/<tab>; templates only have the kanban view.
+  const activeTab = isTemplate
+    ? "board"
+    : parseBoardTab(
+        Array.isArray(params?.boardId) ? params.boardId[1] : undefined,
+      );
+
   // The card popup is driven by a `?card=<publicId>` query param and opened via
   // shallow routing so the board stays mounted and active filters (also held in
   // the URL query) are preserved.
@@ -110,7 +127,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const openCardModal = (cardPublicId: string) => {
     void router.push(
-      { pathname: router.pathname, query: { ...router.query, card: cardPublicId } },
+      {
+        pathname: router.pathname,
+        query: { ...router.query, card: cardPublicId },
+      },
       undefined,
       { shallow: true },
     );
@@ -118,11 +138,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const closeCardModal = () => {
     const { card: _card, ...rest } = router.query;
-    void router.push(
-      { pathname: router.pathname, query: rest },
-      undefined,
-      { shallow: true },
-    );
+    void router.push({ pathname: router.pathname, query: rest }, undefined, {
+      shallow: true,
+    });
   };
 
   const updateBoard = api.board.update.useMutation();
@@ -152,6 +170,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const boardType: "regular" | "template" = isTemplate ? "template" : "regular";
 
+  const completionFilter: "open" | "completed" | undefined =
+    router.query.status === "open" || router.query.status === "completed"
+      ? router.query.status
+      : undefined;
+
   const queryParams = {
     boardPublicId: boardId ?? "",
     members: formatToArray(router.query.members),
@@ -160,6 +183,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     ...(semanticFilters.length > 0 && {
       dueDateFilters: semanticFilters,
     }),
+    ...(typeof router.query.q === "string" &&
+      router.query.q.trim() && { search: router.query.q.trim() }),
+    ...(completionFilter && { completion: completionFilter }),
     type: boardType,
   };
 
@@ -190,7 +216,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     const baseUrl = env("NEXT_PUBLIC_BASE_URL");
     if (!baseUrl || !boardId) return undefined;
 
-    return boardData?.visibility === "public" && workspace.slug && boardData.slug
+    return boardData?.visibility === "public" &&
+      workspace.slug &&
+      boardData.slug
       ? `${baseUrl}/${workspace.slug}/${boardData.slug}`
       : `${baseUrl}/boards/${boardId}`;
   })();
@@ -296,7 +324,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           const movedAcrossLists =
             sourceList.publicId !== destinationList.publicId;
           const cardAfterMove =
-            movedAcrossLists && destinationList.isDone && !removedCard.completedAt
+            movedAcrossLists &&
+            destinationList.isDone &&
+            !removedCard.completedAt
               ? { ...removedCard, completedAt: new Date() }
               : movedAcrossLists &&
                   sourceList.isDone &&
@@ -479,7 +509,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
         <Modal
           modalSize="sm"
-          isVisible={isOpen && !cardModalId && modalContentType === "EDIT_LABEL"}
+          isVisible={
+            isOpen && !cardModalId && modalContentType === "EDIT_LABEL"
+          }
         >
           <LabelForm
             boardPublicId={boardId ?? ""}
@@ -643,7 +675,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                   isAdmin={workspace.role === "admin"}
                 />
                 <BoardMembersButton isLoading={!boardData} />
-                {boardData && (
+                {boardData && activeTab !== "overview" && <BoardSearch />}
+                {boardData && activeTab !== "overview" && (
                   <Filters
                     labels={boardData.labels}
                     members={boardData.workspace.members.filter(
@@ -656,28 +689,30 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 )}
               </>
             )}
-            <Tooltip
-              content={
-                !canCreateList
-                  ? t`You don't have permission`
-                  : createListShortcutTooltipContent
-              }
-            >
-              <Button
-                iconLeft={
-                  <HiOutlinePlusSmall
-                    className="-mr-0.5 h-5 w-5"
-                    aria-hidden="true"
-                  />
+            {activeTab === "board" && (
+              <Tooltip
+                content={
+                  !canCreateList
+                    ? t`You don't have permission`
+                    : createListShortcutTooltipContent
                 }
-                onClick={() => {
-                  if (boardId && canCreateList) openNewListForm(boardId);
-                }}
-                disabled={!boardData || !canCreateList}
               >
-                {t`New list`}
-              </Button>
-            </Tooltip>
+                <Button
+                  iconLeft={
+                    <HiOutlinePlusSmall
+                      className="-mr-0.5 h-5 w-5"
+                      aria-hidden="true"
+                    />
+                  }
+                  onClick={() => {
+                    if (boardId && canCreateList) openNewListForm(boardId);
+                  }}
+                  disabled={!boardData || !canCreateList}
+                >
+                  {t`New list`}
+                </Button>
+              </Tooltip>
+            )}
             <BoardDropdown
               isTemplate={!!isTemplate}
               isLoading={!boardData}
@@ -691,182 +726,221 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           </div>
         </div>
 
-        <div
-          ref={scrollRef}
-          onMouseDown={onMouseDown}
-          className={`scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] z-0 flex-1 overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-light-200 scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-300`}
-        >
-          {isLoading ? (
-            <div className="ml-[2rem] flex">
-              <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-              <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-              <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-            </div>
-          ) : boardData ? (
-            <>
-              {boardData.lists.length === 0 ? (
-                <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
-                  <div className="flex flex-col items-center">
-                    <HiOutlineSquare3Stack3D className="h-10 w-10 text-light-800 dark:text-dark-800" />
-                    <p className="mb-2 mt-4 text-[14px] font-bold text-light-1000 dark:text-dark-950">
-                      {t`No lists`}
-                    </p>
-                    <p className="text-[14px] text-light-900 dark:text-dark-900">
-                      {canCreateList
-                        ? t`Get started by creating a new list`
-                        : t`No lists have been created yet`}
-                    </p>
-                  </div>
-                  <Tooltip
-                    content={
-                      !canCreateList ? t`You don't have permission` : undefined
-                    }
-                  >
-                    <Button
-                      onClick={() => {
-                        if (boardId && canCreateList) openNewListForm(boardId);
-                      }}
-                      disabled={!canCreateList}
+        {!isTemplate && boardId && (
+          <div className="z-10 -mt-3 mb-4 border-b border-light-300 px-6 dark:border-dark-300 md:-mt-4 md:px-8">
+            <BoardTabs boardPublicId={boardId} activeTab={activeTab} />
+          </div>
+        )}
+
+        {activeTab === "overview" && boardId && (
+          <div className="z-0 min-h-0 flex-1">
+            <BoardOverview
+              boardPublicId={boardId}
+              canEditBoard={!!canEditBoard}
+              onOpenCard={openCardModal}
+            />
+          </div>
+        )}
+
+        {activeTab === "list" && boardData && (
+          <div className="z-0 min-h-0 flex-1">
+            <BoardListView
+              board={boardData}
+              queryParams={queryParams}
+              canEditCard={!!canEditCard}
+              canCreateCard={!!canCreateCard}
+              onOpenCard={openCardModal}
+              onAddCard={(listPublicId) => {
+                setSelectedPublicListId(listPublicId);
+                openModal("NEW_CARD");
+              }}
+            />
+          </div>
+        )}
+
+        {activeTab === "board" && (
+          <div
+            ref={scrollRef}
+            onMouseDown={onMouseDown}
+            className={`scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] z-0 flex-1 overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-light-200 scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-300`}
+          >
+            {isLoading ? (
+              <div className="ml-[2rem] flex">
+                <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+              </div>
+            ) : boardData ? (
+              <>
+                {boardData.lists.length === 0 ? (
+                  <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
+                    <div className="flex flex-col items-center">
+                      <HiOutlineSquare3Stack3D className="h-10 w-10 text-light-800 dark:text-dark-800" />
+                      <p className="mb-2 mt-4 text-[14px] font-bold text-light-1000 dark:text-dark-950">
+                        {t`No lists`}
+                      </p>
+                      <p className="text-[14px] text-light-900 dark:text-dark-900">
+                        {canCreateList
+                          ? t`Get started by creating a new list`
+                          : t`No lists have been created yet`}
+                      </p>
+                    </div>
+                    <Tooltip
+                      content={
+                        !canCreateList
+                          ? t`You don't have permission`
+                          : undefined
+                      }
                     >
-                      {t`Create new list`}
-                    </Button>
-                  </Tooltip>
-                </div>
-              ) : (
-                <DragDropContext onDragEnd={onDragEnd}>
-                  <Droppable
-                    droppableId="all-lists"
-                    direction="horizontal"
-                    type="LIST"
-                  >
-                    {(provided) => (
-                      <div
-                        className="flex"
-                        ref={provided.innerRef}
-                        {...provided.droppableProps}
+                      <Button
+                        onClick={() => {
+                          if (boardId && canCreateList)
+                            openNewListForm(boardId);
+                        }}
+                        disabled={!canCreateList}
                       >
-                        <div className="min-w-[2rem]" />
-                        {boardData.lists.map((list, index) => (
-                          <List
-                            index={index}
-                            key={index}
-                            list={list}
-                            setSelectedPublicListId={(publicListId) =>
-                              setSelectedPublicListId(publicListId)
-                            }
-                          >
-                            <Droppable
-                              droppableId={`${list.publicId}`}
-                              type="CARD"
+                        {t`Create new list`}
+                      </Button>
+                    </Tooltip>
+                  </div>
+                ) : (
+                  <DragDropContext onDragEnd={onDragEnd}>
+                    <Droppable
+                      droppableId="all-lists"
+                      direction="horizontal"
+                      type="LIST"
+                    >
+                      {(provided) => (
+                        <div
+                          className="flex"
+                          ref={provided.innerRef}
+                          {...provided.droppableProps}
+                        >
+                          <div className="min-w-[2rem]" />
+                          {boardData.lists.map((list, index) => (
+                            <List
+                              index={index}
+                              key={index}
+                              list={list}
+                              setSelectedPublicListId={(publicListId) =>
+                                setSelectedPublicListId(publicListId)
+                              }
                             >
-                              {(provided) => (
-                                <div
-                                  ref={provided.innerRef}
-                                  {...provided.droppableProps}
-                                  className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-600"
-                                >
-                                  {list.cards.map((card, index) => (
-                                    <Draggable
-                                      key={card.publicId}
-                                      draggableId={card.publicId}
-                                      index={index}
-                                      isDragDisabled={!canEditCard}
-                                    >
-                                      {(provided) => (
-                                        <Link
-                                          onClick={(e) => {
-                                            if (
+                              <Droppable
+                                droppableId={`${list.publicId}`}
+                                type="CARD"
+                              >
+                                {(provided) => (
+                                  <div
+                                    ref={provided.innerRef}
+                                    {...provided.droppableProps}
+                                    className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-600"
+                                  >
+                                    {list.cards.map((card, index) => (
+                                      <Draggable
+                                        key={card.publicId}
+                                        draggableId={card.publicId}
+                                        index={index}
+                                        isDragDisabled={!canEditCard}
+                                      >
+                                        {(provided) => (
+                                          <Link
+                                            onClick={(e) => {
+                                              if (
+                                                card.publicId.startsWith(
+                                                  "PLACEHOLDER",
+                                                )
+                                              ) {
+                                                e.preventDefault();
+                                                return;
+                                              }
+                                              // Let modifier-clicks open the
+                                              // full page in a new tab.
+                                              if (
+                                                e.metaKey ||
+                                                e.ctrlKey ||
+                                                e.shiftKey ||
+                                                e.altKey
+                                              )
+                                                return;
+                                              e.preventDefault();
+                                              openCardModal(card.publicId);
+                                            }}
+                                            onContextMenu={(e) => {
+                                              if (
+                                                card.publicId.startsWith(
+                                                  "PLACEHOLDER",
+                                                ) ||
+                                                env("NEXT_PUBLIC_KAN_ENV") ===
+                                                  "cloud"
+                                              )
+                                                return;
+                                              e.preventDefault();
+                                              setContextMenu({
+                                                x: e.clientX,
+                                                y: e.clientY,
+                                                cardPublicId: card.publicId,
+                                              });
+                                            }}
+                                            key={card.publicId}
+                                            href={
+                                              isTemplate
+                                                ? `/templates/${boardId}/cards/${card.publicId}`
+                                                : `/cards/${card.publicId}`
+                                            }
+                                            className={`mb-2 flex !cursor-pointer flex-col ${
                                               card.publicId.startsWith(
                                                 "PLACEHOLDER",
                                               )
-                                            ) {
-                                              e.preventDefault();
-                                              return;
-                                            }
-                                            // Let modifier-clicks open the
-                                            // full page in a new tab.
-                                            if (
-                                              e.metaKey ||
-                                              e.ctrlKey ||
-                                              e.shiftKey ||
-                                              e.altKey
-                                            )
-                                              return;
-                                            e.preventDefault();
-                                            openCardModal(card.publicId);
-                                          }}
-                                          onContextMenu={(e) => {
-                                            if (
-                                              card.publicId.startsWith(
-                                                "PLACEHOLDER",
-                                              ) ||
-                                              env("NEXT_PUBLIC_KAN_ENV") ===
-                                                "cloud"
-                                            )
-                                              return;
-                                            e.preventDefault();
-                                            setContextMenu({
-                                              x: e.clientX,
-                                              y: e.clientY,
-                                              cardPublicId: card.publicId,
-                                            });
-                                          }}
-                                          key={card.publicId}
-                                          href={
-                                            isTemplate
-                                              ? `/templates/${boardId}/cards/${card.publicId}`
-                                              : `/cards/${card.publicId}`
-                                          }
-                                          className={`mb-2 flex !cursor-pointer flex-col ${
-                                            card.publicId.startsWith(
-                                              "PLACEHOLDER",
-                                            )
-                                              ? "pointer-events-none"
-                                              : ""
-                                          }`}
-                                          ref={provided.innerRef}
-                                          {...provided.draggableProps}
-                                          {...provided.dragHandleProps}
-                                        >
-                                          <Card
-                                            title={card.title}
-                                            ticketNumber={
-                                              card.cardNumber != null
-                                                ? `${boardData.workspace.cardPrefix}-${card.cardNumber}`
-                                                : null
-                                            }
-                                            labels={card.labels}
-                                            members={card.members}
-                                            checklists={card.checklists ?? []}
-                                            description={
-                                              card.description ?? null
-                                            }
-                                            comments={card.comments ?? []}
-                                            attachments={card.attachments}
-                                            dueDate={card.dueDate ?? null}
-                                            startDate={card.startDate ?? null}
-                                            completedAt={card.completedAt ?? null}
-                                          />
-                                        </Link>
-                                      )}
-                                    </Draggable>
-                                  ))}
-                                  {provided.placeholder}
-                                </div>
-                              )}
-                            </Droppable>
-                          </List>
-                        ))}
-                        <div className="min-w-[0.75rem]" />
-                        {provided.placeholder}
-                      </div>
-                    )}
-                  </Droppable>
-                </DragDropContext>
-              )}
-            </>
-          ) : null}
-        </div>
+                                                ? "pointer-events-none"
+                                                : ""
+                                            }`}
+                                            ref={provided.innerRef}
+                                            {...provided.draggableProps}
+                                            {...provided.dragHandleProps}
+                                          >
+                                            <Card
+                                              title={card.title}
+                                              ticketNumber={
+                                                card.cardNumber != null
+                                                  ? `${boardData.workspace.cardPrefix}-${card.cardNumber}`
+                                                  : null
+                                              }
+                                              labels={card.labels}
+                                              members={card.members}
+                                              checklists={card.checklists ?? []}
+                                              description={
+                                                card.description ?? null
+                                              }
+                                              comments={card.comments ?? []}
+                                              attachments={card.attachments}
+                                              dueDate={card.dueDate ?? null}
+                                              startDate={card.startDate ?? null}
+                                              completedAt={
+                                                card.completedAt ?? null
+                                              }
+                                            />
+                                          </Link>
+                                        )}
+                                      </Draggable>
+                                    ))}
+                                    {provided.placeholder}
+                                  </div>
+                                )}
+                              </Droppable>
+                            </List>
+                          ))}
+                          <div className="min-w-[0.75rem]" />
+                          {provided.placeholder}
+                        </div>
+                      )}
+                    </Droppable>
+                  </DragDropContext>
+                )}
+              </>
+            ) : null}
+          </div>
+        )}
         {contextMenu && (
           <CardContextMenu
             x={contextMenu.x}
