@@ -24,7 +24,7 @@ export default withRateLimit(
 
       const session = await stripe.billingPortal.sessions.create({
         customer: user.stripeCustomerId,
-        return_url: `${env("NEXT_PUBLIC_BASE_URL")}/settings`,
+        return_url: `${env("NEXT_PUBLIC_BASE_URL")}/settings/billing`,
       });
 
       return res.status(200).json({ url: session.url });

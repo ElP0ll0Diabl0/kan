@@ -103,6 +103,8 @@ export default function SideNavigation({
   const allNavigation: {
     name: string;
     href: string;
+    /** Highlight the item for any path containing this; defaults to href. */
+    activePath?: string;
     icon: object;
     keyboardShortcut: KeyboardShortcut;
     // While permissions are still loading we show tabs optimistically to avoid
@@ -150,12 +152,15 @@ export default function SideNavigation({
     },
     {
       name: t`Settings`,
-      href: "/settings",
+      // Link to a real page: next.config redirects don't apply to
+      // client-side navigation, so "/settings" would hit [workspaceSlug].
+      href: "/settings/workspace",
+      activePath: "/settings",
       icon: isDarkMode ? settingsIconDark : settingsIconLight,
       keyboardShortcut: {
         type: "SEQUENCE",
         strokes: [{ key: "G" }, { key: "S" }],
-        action: () => router.push("/settings"),
+        action: () => router.push("/settings/workspace"),
         group: "NAVIGATION",
         description: t`Go to settings`,
       },
@@ -215,7 +220,7 @@ export default function SideNavigation({
                 <li>
                   <ReactiveButton
                     href={item.href}
-                    current={pathname.includes(item.href)}
+                    current={pathname.includes(item.activePath ?? item.href)}
                     name={item.name}
                     json={item.icon}
                     isCollapsed={isCollapsed}
