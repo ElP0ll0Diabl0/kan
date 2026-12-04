@@ -1,5 +1,5 @@
-import type { SsoOidcConfig } from "@kan/auth/server";
 import type { dbClient } from "@kan/db/client";
+import type { SsoOidcConfig } from "@kan/auth/server";
 import * as ssoConnectionRepo from "@kan/db/repository/ssoConnection.repo";
 
 import { decryptToken } from "./encryption";

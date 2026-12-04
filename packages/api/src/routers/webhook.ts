@@ -8,9 +8,9 @@ import { webhookEvents } from "@kan/db/schema";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { assertPermission } from "../utils/permissions";
 import {
-  createCardWebhookPayload,
-  sendWebhookToUrl,
   webhookUrlSchema,
+  sendWebhookToUrl,
+  createCardWebhookPayload,
 } from "../utils/webhook";
 
 const webhookEventSchema = z.enum(webhookEvents);
@@ -332,26 +332,22 @@ export const webhookRouter = createTRPCRouter({
           code: "NOT_FOUND",
         });
 
-      const testPayload = createCardWebhookPayload(
-        "card.created",
-        {
-          id: "test-card-id",
-          publicId: "test-card-public-id",
-          title: "Test Card",
-          description: "This is a test webhook payload",
-          dueDate: null,
-          listId: "test-list-id",
+      const testPayload = createCardWebhookPayload("card.created", {
+        id: "test-card-id",
+        publicId: "test-card-public-id",
+        title: "Test Card",
+        description: "This is a test webhook payload",
+        dueDate: null,
+        listId: "test-list-id",
+      }, {
+        boardId: "test-board-id",
+        boardName: "Test Board",
+        listName: "Test List",
+        user: {
+          id: userId,
+          name: ctx.user?.name ?? "Test User",
         },
-        {
-          boardId: "test-board-id",
-          boardName: "Test Board",
-          listName: "Test List",
-          user: {
-            id: userId,
-            name: ctx.user?.name ?? "Test User",
-          },
-        },
-      );
+      });
 
       const result = await sendWebhookToUrl(
         webhook.url,

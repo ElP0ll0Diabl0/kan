@@ -1,4 +1,3 @@
-import type { SQL } from "drizzle-orm";
 import {
   and,
   asc,
@@ -14,6 +13,7 @@ import {
   or,
   sql,
 } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { BoardVisibilityStatus, ProjectStatus } from "@kan/db/schema";
@@ -1213,8 +1213,8 @@ export const removeUserFavorite = async (
     .where(
       and(
         eq(userBoardFavorites.userId, userId),
-        eq(userBoardFavorites.boardId, boardId),
-      ),
+        eq(userBoardFavorites.boardId, boardId)
+      )
     )
     .returning();
 };

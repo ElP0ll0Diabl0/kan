@@ -75,7 +75,10 @@ export const exists = async (
   return !!result;
 };
 
-export const markAsRead = async (db: dbClient, notificationId: number) => {
+export const markAsRead = async (
+  db: dbClient,
+  notificationId: number,
+) => {
   const [result] = await db
     .update(notifications)
     .set({ readAt: new Date() })
@@ -85,7 +88,10 @@ export const markAsRead = async (db: dbClient, notificationId: number) => {
   return result;
 };
 
-export const getUnreadCount = async (db: dbClient, userId: string) => {
+export const getUnreadCount = async (
+  db: dbClient,
+  userId: string,
+) => {
   const result = await db
     .select({ count: count() })
     .from(notifications)
@@ -99,3 +105,4 @@ export const getUnreadCount = async (db: dbClient, userId: string) => {
 
   return result[0]?.count ?? 0;
 };
+

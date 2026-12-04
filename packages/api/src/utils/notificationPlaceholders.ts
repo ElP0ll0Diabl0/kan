@@ -130,10 +130,7 @@ export const EVENT_PLACEHOLDERS: Record<
     event,
     [...placeholders, UNSUBSCRIBE_PLACEHOLDER],
   ]),
-) as unknown as Record<
-  NotificationEventType,
-  readonly NotificationPlaceholder[]
->;
+) as unknown as Record<NotificationEventType, readonly NotificationPlaceholder[]>;
 
 const TOKEN_RE = /\{\{\s*([a-zA-Z][a-zA-Z0-9_]*)\s*\}\}/g;
 

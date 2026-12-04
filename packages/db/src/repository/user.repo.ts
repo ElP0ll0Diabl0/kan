@@ -209,11 +209,7 @@ export const setCanCreateWorkspace = async (
 export const setBanned = async (
   db: dbClient,
   userId: string,
-  args: {
-    banned: boolean;
-    banReason?: string | null;
-    banExpires?: Date | null;
-  },
+  args: { banned: boolean; banReason?: string | null; banExpires?: Date | null },
 ) => {
   const [result] = await db
     .update(users)
@@ -253,10 +249,7 @@ export const setEmailUnsubscribed = async (
     .update(users)
     .set({ emailUnsubscribedAt: unsubscribed ? new Date() : null })
     .where(eq(users.id, userId))
-    .returning({
-      id: users.id,
-      emailUnsubscribedAt: users.emailUnsubscribedAt,
-    });
+    .returning({ id: users.id, emailUnsubscribedAt: users.emailUnsubscribedAt });
 
   return result;
 };

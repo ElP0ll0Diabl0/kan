@@ -111,10 +111,7 @@ export const ssoRouter = createTRPCRouter({
         input.publicId,
       );
       if (!existing) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "Connection not found",
-        });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Connection not found" });
       }
 
       await ssoConnectionRepo.update(ctx.db, input.publicId, {
@@ -143,7 +140,9 @@ export const ssoRouter = createTRPCRouter({
   // --- Public: enabled connections for the login page (no secrets) ---
   listForLogin: publicProcedure
     .input(z.void())
-    .output(z.array(z.object({ providerId: z.string(), name: z.string() })))
+    .output(
+      z.array(z.object({ providerId: z.string(), name: z.string() })),
+    )
     .query(async ({ ctx }) => {
       const rows = await ssoConnectionRepo.listEnabled(ctx.db);
       return rows

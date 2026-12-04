@@ -6,15 +6,15 @@ import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import * as workspaceSlugRepo from "@kan/db/repository/workspaceSlug.repo";
 import { generateAvatarUrl, generateUID } from "@kan/shared/utils";
 
-import {
-  workspaceCreateResponseSchema,
-  workspaceDeleteResponseSchema,
-  workspaceDetailSchema,
-  workspaceListItemSchema,
-  workspaceUpdateResponseSchema,
-  workspaceWithBoardsSchema,
-} from "../schemas";
 import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
+import {
+  workspaceListItemSchema,
+  workspaceDetailSchema,
+  workspaceWithBoardsSchema,
+  workspaceCreateResponseSchema,
+  workspaceUpdateResponseSchema,
+  workspaceDeleteResponseSchema,
+} from "../schemas";
 import { assertPermission, canCreateWorkspace } from "../utils/permissions";
 
 export const workspaceRouter = createTRPCRouter({
@@ -425,7 +425,10 @@ export const workspaceRouter = createTRPCRouter({
         });
       await assertPermission(ctx.db, userId, workspace.id, "workspace:delete");
 
-      await workspaceRepo.hardDelete(ctx.db, input.workspacePublicId);
+      await workspaceRepo.hardDelete(
+        ctx.db,
+        input.workspacePublicId,
+      );
 
       return { success: true };
     }),

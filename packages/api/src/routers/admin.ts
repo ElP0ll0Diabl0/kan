@@ -4,8 +4,8 @@ import { z } from "zod";
 
 import * as adminRepo from "@kan/db/repository/admin.repo";
 import * as boardRepo from "@kan/db/repository/board.repo";
-import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as botConfigRepo from "@kan/db/repository/botConfig.repo";
+import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
 import * as notificationRuleRepo from "@kan/db/repository/notificationRule.repo";
@@ -351,9 +351,10 @@ export const adminRouter = createTRPCRouter({
       }
 
       // Validate every requested board up front, before any writes.
-      const boardMeta = await boardRepo.getAccessAndMetaByPublicIds(ctx.db, [
-        ...requestedBoards.keys(),
-      ]);
+      const boardMeta = await boardRepo.getAccessAndMetaByPublicIds(
+        ctx.db,
+        [...requestedBoards.keys()],
+      );
       const boardMetaByPublicId = new Map(
         boardMeta.map((board) => [board.publicId, board]),
       );

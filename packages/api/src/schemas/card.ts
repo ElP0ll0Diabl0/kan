@@ -31,7 +31,8 @@ export const cardLinkDirectionalTypes = [
   "duplicates",
   "duplicated_by",
 ] as const;
-export type CardLinkDirectionalType = (typeof cardLinkDirectionalTypes)[number];
+export type CardLinkDirectionalType =
+  (typeof cardLinkDirectionalTypes)[number];
 
 export const cardLinkSchema = z.object({
   publicId: z.string(),

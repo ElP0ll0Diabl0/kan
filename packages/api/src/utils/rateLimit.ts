@@ -1,5 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { RateLimiterMemory, RateLimiterRedis } from "rate-limiter-flexible";
+import {
+  RateLimiterRedis,
+  RateLimiterMemory,
+} from "rate-limiter-flexible";
 
 import { getRedisClient } from "@kan/db/redis";
 import { createLogger } from "@kan/logger";
@@ -96,3 +99,4 @@ export function withRateLimit(
     }
   };
 }
+
