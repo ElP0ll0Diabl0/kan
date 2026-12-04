@@ -465,6 +465,7 @@ export const getByPublicId = async (
               completedAt: true,
               isMilestone: true,
               cardNumber: true,
+              createdAt: true,
             },
             with: {
               labels: {

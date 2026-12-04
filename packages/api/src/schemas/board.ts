@@ -44,6 +44,7 @@ const boardDetailCardSchema = z.object({
   startDate: z.date().nullable(),
   completedAt: z.date().nullable(),
   isMilestone: z.boolean(),
+  createdAt: z.date(),
   labels: z.array(labelSchema),
   members: z.array(boardCardMemberSchema),
   attachments: z.array(z.object({ publicId: z.string() })),
@@ -161,6 +162,13 @@ export const boardResourceSchema = z.object({
 });
 
 // ─── board.activity ──────────────────────────────────────────
+export const boardCardLinkSchema = z.object({
+  publicId: z.string(),
+  type: z.enum(["blocks", "relates_to", "duplicates"]),
+  sourceCardPublicId: z.string(),
+  targetCardPublicId: z.string(),
+});
+
 export const boardActivityItemSchema = z.object({
   publicId: z.string(),
   type: z.string(),

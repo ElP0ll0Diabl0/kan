@@ -4,10 +4,29 @@ import type { ParsedUrlQuery } from "querystring";
  * Board-level views, addressed as /boards/<id>/<tab>. "board" (the kanban) is
  * the default when no tab segment is present, so existing links keep working.
  */
-export const BOARD_TABS = ["overview", "board", "list"] as const;
+export const BOARD_TABS = [
+  "overview",
+  "board",
+  "list",
+  "timeline",
+  "calendar",
+  "analytics",
+] as const;
 export type BoardTab = (typeof BOARD_TABS)[number];
 
 export const DEFAULT_BOARD_TAB: BoardTab = "board";
+
+/** Tabs that only make sense on project boards. */
+export const PROJECT_ONLY_TABS: readonly BoardTab[] = ["timeline"];
+
+/** Tabs that render the card filter bar (search + filters). */
+export const FILTERABLE_TABS: readonly BoardTab[] = [
+  "board",
+  "list",
+  "timeline",
+  "calendar",
+  "analytics",
+];
 
 export const parseBoardTab = (segment: string | undefined): BoardTab =>
   BOARD_TABS.includes(segment as BoardTab)

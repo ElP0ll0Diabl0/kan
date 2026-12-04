@@ -54,6 +54,15 @@
     ],
     "translation": "{0} | {1}"
   },
+  "5z7zXv": {
+    "translation": "{0} completed",
+    "message": "{0} completed",
+    "placeholders": {
+      "0": ["row.completed"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 441]]
+  },
   "mU+M00": {
     "message": "{0} has been added to your favorites.",
     "placeholders": {
@@ -78,7 +87,7 @@
       "0": ["labelPublicIds.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 462]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 463]],
     "translation": "{0} labels"
   },
   "9x4DAL": {
@@ -87,8 +96,27 @@
       "0": ["isTemplate ? \"Template\" : \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 655]],
+    "origin": [["src/views/board/index.tsx", 659]],
     "translation": "{0} not found"
+  },
+  "6aPU2S": {
+    "translation": "{0} of {1} milestones done",
+    "message": "{0} of {1} milestones done",
+    "placeholders": {
+      "0": ["stats.milestonesDone"],
+      "1": ["stats.milestones"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 200]]
+  },
+  "zIbAx1": {
+    "translation": "{0} open",
+    "message": "{0} open",
+    "placeholders": {
+      "0": ["row.open"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 442]]
   },
   "0xWkkH": {
     "message": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}",
@@ -98,6 +126,15 @@
     "comments": [],
     "origin": [["src/views/boards/components/ImportBoardsForm.tsx", 489]],
     "translation": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}"
+  },
+  "QPkpDY": {
+    "translation": "{percent}% of cards",
+    "message": "{percent}% of cards",
+    "placeholders": {
+      "percent": ["percent"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 180]]
   },
   "yndBF+": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
@@ -124,6 +161,15 @@
       ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 127]
     ],
     "translation": "•••••••• (leave empty to keep current)"
+  },
+  "vT0Pqm": {
+    "translation": "+{hidden} more",
+    "message": "+{hidden} more",
+    "placeholders": {
+      "hidden": ["hidden"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 294]]
   },
   "be30i9": {
     "message": "$0",
@@ -347,11 +393,11 @@
     "translation": "Add an item..."
   },
   "sFY+gw": {
-    "translation": "Add card",
     "message": "Add card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 382]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 343]],
+    "translation": "Add card"
   },
   "Gxxi5J": {
     "message": "Add checklist",
@@ -830,6 +876,13 @@
     ],
     "translation": "An unexpected error occurred. Please try again later."
   },
+  "ZlwDi6": {
+    "translation": "Analytics",
+    "message": "Analytics",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTabs.tsx", 56]]
+  },
   "YkfDoz": {
     "message": "Annual",
     "placeholders": {},
@@ -1015,6 +1068,13 @@
     ],
     "translation": "Are you sure you want to delete your account?"
   },
+  "uyoAhh": {
+    "translation": "Ask a board admin to convert this board to a project.",
+    "message": "Ask a board admin to convert this board to a project.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/TimelineProjectGate.tsx", 50]]
+  },
   "FaiqVC": {
     "message": "Assign members",
     "placeholders": {},
@@ -1047,22 +1107,29 @@
     "origin": [["src/views/admin/components/notificationEvents.ts", 35]],
     "translation": "Assigned to a card"
   },
+  "ojKCLU": {
+    "translation": "Assignee",
+    "message": "Assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 242]]
+  },
   "JUce1S": {
     "message": "Assignees",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardListView.tsx", 194],
+      ["src/views/board/components/BoardListView.tsx", 156],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 199]
     ],
     "translation": "Assignees"
   },
   "6PH+Mn": {
-    "translation": "At risk",
     "message": "At risk",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 57]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 57]],
+    "translation": "At risk"
   },
   "iVIGZb": {
     "message": "Attachment uploaded",
@@ -1276,8 +1343,8 @@
     "comments": [],
     "origin": [
       ["src/views/admin/WorkspaceDetail.tsx", 149],
-      ["src/views/board/components/BoardTabs.tsx", 31],
-      ["src/views/board/index.tsx", 628],
+      ["src/views/board/components/BoardTabs.tsx", 36],
+      ["src/views/board/index.tsx", 632],
       ["src/views/card/index.tsx", 228],
       ["src/views/public/board/index.tsx", 125]
     ],
@@ -1401,11 +1468,11 @@
     "translation": "Board URL must be at least 3 characters long"
   },
   "uW1hZz": {
-    "translation": "Board views",
     "message": "Board views",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardTabs.tsx", 43]]
+    "origin": [["src/views/board/components/BoardTabs.tsx", 70]],
+    "translation": "Board views"
   },
   "qzdST2": {
     "message": "Board visibility",
@@ -1472,6 +1539,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 64]],
     "translation": "Bug Report"
+  },
+  "AjVXBS": {
+    "translation": "Calendar",
+    "message": "Calendar",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTabs.tsx", 51]]
   },
   "FKAipz": {
     "message": "Callback URL:",
@@ -1812,7 +1886,10 @@
     "message": "Card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/index.tsx", 228]],
+    "origin": [
+      ["src/views/board/components/BoardTimelineView.tsx", 356],
+      ["src/views/card/index.tsx", 228]
+    ],
     "translation": "Card"
   },
   "3wkdHQ": {
@@ -1867,7 +1944,7 @@
     "message": "Card title",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 328]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 329]],
     "translation": "Card title"
   },
   "4630Pc": {
@@ -1882,7 +1959,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 386],
+      ["src/views/board/index.tsx", 390],
       ["src/views/card/components/Dropdown.tsx", 47],
       ["src/views/public/board/CardModal.tsx", 38]
     ],
@@ -1894,6 +1971,36 @@
     "comments": [],
     "origin": [["src/views/admin/Overview.tsx", 13]],
     "translation": "Cards"
+  },
+  "2XU7y1": {
+    "translation": "Cards assigned to each member",
+    "message": "Cards assigned to each member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 240]]
+  },
+  "c4wwFi": {
+    "translation": "Cards by label",
+    "message": "Cards by label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 250]]
+  },
+  "L82wEW": {
+    "translation": "Cards per week, last {WEEKS} weeks",
+    "message": "Cards per week, last {WEEKS} weeks",
+    "placeholders": {
+      "WEEKS": ["WEEKS"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 214]]
+  },
+  "DR3MXN": {
+    "translation": "Cards without a start or due date.",
+    "message": "Cards without a start or due date.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 337]]
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -1942,6 +2049,13 @@
     "origin": [["src/views/card/components/ActivityList.tsx", 356]],
     "translation": "changed the start date to <0>{formattedDate}</0>"
   },
+  "nuBbBr": {
+    "translation": "Chart",
+    "message": "Chart",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 347]]
+  },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
     "placeholders": {},
@@ -1961,11 +2075,11 @@
     "translation": "Check your inbox"
   },
   "ANtE4t": {
-    "translation": "Checklist",
     "message": "Checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 218]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 180]],
+    "translation": "Checklist"
   },
   "GnRmu4": {
     "message": "Checklist name",
@@ -2009,13 +2123,13 @@
     "translation": "Choose who in the workspace can access this board."
   },
   "ysqaku": {
-    "translation": "Clear {label}",
     "message": "Clear {label}",
     "placeholders": {
       "label": ["label"]
     },
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 281]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 281]],
+    "translation": "Clear {label}"
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -2057,11 +2171,11 @@
     "translation": "Clear filters"
   },
   "V8yTm6": {
-    "translation": "Clear search",
     "message": "Clear search",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardSearch.tsx", 54]]
+    "origin": [["src/views/board/components/BoardSearch.tsx", 54]],
+    "translation": "Clear search"
   },
   "RRn9jf": {
     "message": "Click on the link we've sent to {magicLinkRecipient} to sign in.",
@@ -2098,6 +2212,7 @@
     "comments": [],
     "origin": [
       ["src/components/Dashboard.tsx", 314],
+      ["src/views/board/components/BoardCalendarView.tsx", 487],
       ["src/views/card/CardModal.tsx", 184],
       ["src/views/card/index.tsx", 280],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 179],
@@ -2188,7 +2303,15 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardAnalyticsView.tsx", 178],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 218],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 379],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 500],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 618],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 637],
+      ["src/views/board/components/BoardCalendarView.tsx", 435],
       ["src/views/board/components/BoardOverview.tsx", 182],
+      ["src/views/board/components/BoardTimelineView.tsx", 466],
       ["src/views/board/components/Card.tsx", 95],
       ["src/views/board/components/Filters.tsx", 190],
       ["src/views/card/components/CardLinks.tsx", 182],
@@ -2202,6 +2325,20 @@
     "comments": [],
     "origin": [["src/views/card/components/ActivityList.tsx", 145]],
     "translation": "completed a checklist item"
+  },
+  "NyTvn7": {
+    "translation": "Completed and open cards in each list",
+    "message": "Completed and open cards in each list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 232]]
+  },
+  "Kz3+l0": {
+    "translation": "Completed and open cards with each label",
+    "message": "Completed and open cards with each label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 251]]
   },
   "29sSki": {
     "message": "completed checklist item <0>{0}</0>",
@@ -2413,11 +2550,14 @@
     "translation": "Convert to link"
   },
   "87+uSY": {
-    "translation": "Convert to project",
     "message": "Convert to project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 148]]
+    "origin": [
+      ["src/views/board/components/BoardOverview.tsx", 148],
+      ["src/views/board/components/TimelineProjectGate.tsx", 45]
+    ],
+    "translation": "Convert to project"
   },
   "CDCA27": {
     "message": "Convert to project board",
@@ -2566,7 +2706,7 @@
     "comments": [],
     "origin": [
       ["src/components/LabelForm.tsx", 213],
-      ["src/views/board/components/NewCardForm.tsx", 527],
+      ["src/views/board/components/NewCardForm.tsx", 528],
       ["src/views/board/components/NewListForm.tsx", 142]
     ],
     "translation": "Create another"
@@ -2582,7 +2722,7 @@
     "message": "Create card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 537]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 538]],
     "translation": "Create card"
   },
   "d33Usy": {
@@ -2644,7 +2784,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/NewCardForm.tsx", 424],
+      ["src/views/board/components/NewCardForm.tsx", 425],
       ["src/views/card/components/LabelSelector.tsx", 105]
     ],
     "translation": "Create new label"
@@ -2654,8 +2794,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 104],
-      ["src/views/board/index.tsx", 802]
+      ["src/views/board/index.tsx", 108],
+      ["src/views/board/index.tsx", 847]
     ],
     "translation": "Create new list"
   },
@@ -2699,6 +2839,9 @@
       ["src/views/admin/WorkspaceDetail.tsx", 132],
       ["src/views/admin/WorkspaceDetail.tsx", 161],
       ["src/views/admin/Workspaces.tsx", 61],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 218],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 503],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 618],
       ["src/views/settings/components/WebhookList.tsx", 238]
     ],
     "translation": "Created"
@@ -2709,6 +2852,13 @@
     "comments": [],
     "origin": [["src/views/card/components/ActivityList.tsx", 132]],
     "translation": "created the card"
+  },
+  "xsXzYb": {
+    "translation": "Created vs completed",
+    "message": "Created vs completed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 213]]
   },
   "J5nbej": {
     "message": "Critical",
@@ -3019,11 +3169,11 @@
     "translation": "Dependencies & links"
   },
   "Nu4oKW": {
-    "translation": "Description",
     "message": "Description",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 225]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 225]],
+    "translation": "Description"
   },
   "Fxf4jq": {
     "message": "Description (optional)",
@@ -3167,7 +3317,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardAccessForm.tsx", 222],
-      ["src/views/board/components/BoardListView.tsx", 251],
+      ["src/views/board/components/BoardListView.tsx", 213],
       ["src/views/board/components/CardContextDueDateModal.tsx", 36],
       ["src/views/board/components/CardContextLabelsModal.tsx", 48],
       ["src/views/board/components/CardContextMembersModal.tsx", 70],
@@ -3195,12 +3345,26 @@
     "origin": [["src/views/card/components/AttachmentThumbnails.tsx", 142]],
     "translation": "Download failed"
   },
+  "STTlRc": {
+    "translation": "Drag a card onto a day to set its due date.",
+    "message": "Drag a card onto a day to set its due date.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 336]]
+  },
+  "sa2hIp": {
+    "translation": "Drag bars to reschedule, drag their edges to change dates, or click an empty row to schedule a card.",
+    "message": "Drag bars to reschedule, drag their edges to change dates, or click an empty row to schedule a card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 337]]
+  },
   "Gpfctt": {
-    "translation": "Due",
     "message": "Due",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 206]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 168]],
+    "translation": "Due"
   },
   "XicmhT": {
     "message": "Due date",
@@ -3208,11 +3372,18 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/Filters.tsx", 174],
-      ["src/views/board/components/NewCardForm.tsx", 479],
+      ["src/views/board/components/NewCardForm.tsx", 480],
       ["src/views/card/CardModal.tsx", 296],
       ["src/views/card/index.tsx", 161]
     ],
     "translation": "Due date"
+  },
+  "XZxuq1": {
+    "translation": "Due in the next 7 days",
+    "message": "Due in the next 7 days",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 196]]
   },
   "ri1hHe": {
     "message": "Due next month",
@@ -3591,11 +3762,11 @@
     "translation": "Enabled"
   },
   "IrI9pg": {
-    "translation": "End date",
     "message": "End date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 387]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 387]],
+    "translation": "End date"
   },
   "bFREhu": {
     "message": "End of list",
@@ -3632,11 +3803,11 @@
     "translation": "Enter a custom title"
   },
   "Mzmq+f": {
-    "translation": "Enter a title and a link starting with http:// or https://",
     "message": "Enter a title and a link starting with http:// or https://",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 489]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 489]],
+    "translation": "Enter a title and a link starting with http:// or https://"
   },
   "s0AmK0": {
     "message": "Enter credentials below to manage the bot from here instead.",
@@ -3902,12 +4073,19 @@
     ],
     "translation": "Events"
   },
+  "hA7sdV": {
+    "translation": "Every card has a date.",
+    "message": "Every card has a date.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 343]]
+  },
   "iqEhGc": {
-    "translation": "Everyone in the workspace can access this board.",
     "message": "Everyone in the workspace can access this board.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 428]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 428]],
+    "translation": "Everyone in the workspace can access this board."
   },
   "8iP0S8": {
     "message": "Everything in the free plan, plus:",
@@ -4244,7 +4422,7 @@
     "message": "Get started by creating a new list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 784]],
+    "origin": [["src/views/board/index.tsx", 829]],
     "translation": "Get started by creating a new list"
   },
   "oW13KZ": {
@@ -4816,11 +4994,11 @@
     "translation": "Keep in mind that this action is irreversible."
   },
   "PP0vs/": {
-    "translation": "Key resources",
     "message": "Key resources",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 512]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 512]],
+    "translation": "Key resources"
   },
   "h7MgpO": {
     "message": "Keyboard Shortcuts",
@@ -4829,15 +5007,22 @@
     "origin": [["src/providers/keyboard-shortcuts.tsx", 321]],
     "translation": "Keyboard Shortcuts"
   },
+  "87a/t/": {
+    "translation": "Label",
+    "message": "Label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 252]]
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardListView.tsx", 212],
+      ["src/views/board/components/BoardListView.tsx", 174],
       ["src/views/board/components/CardContextLabelsModal.tsx", 31],
       ["src/views/board/components/Filters.tsx", 158],
-      ["src/views/board/components/NewCardForm.tsx", 428],
+      ["src/views/board/components/NewCardForm.tsx", 429],
       ["src/views/card/CardModal.tsx", 260],
       ["src/views/card/index.tsx", 129]
     ],
@@ -4977,12 +5162,19 @@
     ],
     "translation": "Limited API access"
   },
+  "B8m8Cp": {
+    "translation": "Line chart of cards created and completed per week",
+    "message": "Line chart of cards created and completed per week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 525]]
+  },
   "yzF66j": {
-    "translation": "Link",
     "message": "Link",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 583]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 583]],
+    "translation": "Link"
   },
   "edWbV6": {
     "message": "Link copied",
@@ -4991,7 +5183,7 @@
     "origin": [
       ["src/views/board/components/BoardDropdown.tsx", 113],
       ["src/views/board/components/UpdateBoardSlugButton.tsx", 79],
-      ["src/views/board/index.tsx", 384],
+      ["src/views/board/index.tsx", 388],
       ["src/views/card/components/Dropdown.tsx", 45],
       ["src/views/public/board/CardModal.tsx", 36],
       ["src/views/public/board/index.tsx", 77]
@@ -4999,11 +5191,11 @@
     "translation": "Link copied"
   },
   "cgZORo": {
-    "translation": "Link the documents, runbooks, and dashboards this board depends on.",
     "message": "Link the documents, runbooks, and dashboards this board depends on.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 516]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 516]],
+    "translation": "Link the documents, runbooks, and dashboards this board depends on."
   },
   "Yu2q+K": {
     "message": "Link type",
@@ -5024,7 +5216,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardTabs.tsx", 36],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 233],
+      ["src/views/board/components/BoardTabs.tsx", 41],
       ["src/views/board/components/CardContextDuplicateModal.tsx", 118],
       ["src/views/card/CardModal.tsx", 249],
       ["src/views/card/index.tsx", 120]
@@ -5146,11 +5339,11 @@
     "translation": "Make template"
   },
   "zk0Twx": {
-    "translation": "Manage access",
     "message": "Manage access",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 421]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 421]],
+    "translation": "Manage access"
   },
   "BOdM/3": {
     "message": "Manage access to restricted boards. Workspace-access boards are open to all workspace members.",
@@ -5170,11 +5363,11 @@
     "translation": "Manage members"
   },
   "sGU8f8": {
-    "translation": "Mark a card as a milestone from the card to track it here.",
     "message": "Mark a card as a milestone from the card to track it here.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 634]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 634]],
+    "translation": "Mark a card as a milestone from the card to track it here."
   },
   "S9p8th": {
     "message": "Mark as Done list",
@@ -5184,28 +5377,28 @@
     "translation": "Mark as Done list"
   },
   "N/2Ksy": {
-    "translation": "Mark as milestone",
     "message": "Mark as milestone",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/MilestoneToggle.tsx", 78]]
+    "origin": [["src/views/card/components/MilestoneToggle.tsx", 78]],
+    "translation": "Mark as milestone"
   },
   "SDF1oV": {
     "message": "Mark complete",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardListView.tsx", 284],
+      ["src/views/board/components/BoardListView.tsx", 246],
       ["src/views/card/components/CompletionToggle.tsx", 74]
     ],
     "translation": "Mark complete"
   },
   "SbuvhW": {
-    "translation": "Mark incomplete",
     "message": "Mark incomplete",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 284]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 246]],
+    "translation": "Mark incomplete"
   },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
@@ -5224,11 +5417,11 @@
     "translation": "marked checklist item <0>{0}</0> as incomplete"
   },
   "LykWym": {
-    "translation": "marked the card as a milestone",
     "message": "marked the card as a milestone",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 160]]
+    "origin": [["src/views/card/components/ActivityList.tsx", 160]],
+    "translation": "marked the card as a milestone"
   },
   "7cuI7F": {
     "message": "marked the card complete",
@@ -5318,7 +5511,7 @@
       ["src/views/admin/Workspaces.tsx", 55],
       ["src/views/board/components/BoardOverview.tsx", 413],
       ["src/views/board/components/Filters.tsx", 150],
-      ["src/views/board/components/NewCardForm.tsx", 386],
+      ["src/views/board/components/NewCardForm.tsx", 387],
       ["src/views/card/CardModal.tsx", 271],
       ["src/views/card/index.tsx", 139],
       ["src/views/members/index.tsx", 289],
@@ -5387,22 +5580,32 @@
     "translation": "Microsoft Teams notifications have been disconnected."
   },
   "4YHrmD": {
-    "translation": "Milestone",
     "message": "Milestone",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardListView.tsx", 304],
-      ["src/views/board/components/BoardListView.tsx", 305],
+      ["src/views/board/components/BoardCalendarView.tsx", 429],
+      ["src/views/board/components/BoardListView.tsx", 265],
+      ["src/views/board/components/BoardListView.tsx", 266],
       ["src/views/card/components/MilestoneToggle.tsx", 78]
-    ]
+    ],
+    "translation": "Milestone"
+  },
+  "0oFikO": {
+    "translation": "Milestone: {0}",
+    "message": "Milestone: {0}",
+    "placeholders": {
+      "0": ["card.title"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 598]]
   },
   "76RY0u": {
-    "translation": "Milestones",
     "message": "Milestones",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 630]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 630]],
+    "translation": "Milestones"
   },
   "hty0d5": {
     "message": "Monday",
@@ -5430,6 +5633,13 @@
     "comments": [],
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 157]],
     "translation": "monthly billing"
+  },
+  "WHau/6": {
+    "translation": "Months",
+    "message": "Months",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 308]]
   },
   "51UCsN": {
     "message": "Move to another list",
@@ -5476,7 +5686,7 @@
     "origin": [
       ["src/components/LabelForm.tsx", 135],
       ["src/views/admin/components/MemberEditForm.tsx", 76],
-      ["src/views/board/components/BoardListView.tsx", 188],
+      ["src/views/board/components/BoardListView.tsx", 150],
       ["src/views/board/components/NewTemplateForm.tsx", 118],
       ["src/views/boards/components/NewBoardForm.tsx", 134],
       ["src/views/settings/components/NewWebhookModal.tsx", 227],
@@ -5535,7 +5745,7 @@
     "message": "New card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 311]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 312]],
     "translation": "New card"
   },
   "cWcxrL": {
@@ -5572,7 +5782,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/NewListForm.tsx", 114],
-      ["src/views/board/index.tsx", 712]
+      ["src/views/board/index.tsx", 718]
     ],
     "translation": "New list"
   },
@@ -5642,6 +5852,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 50]],
     "translation": "Newsletter"
+  },
+  "g8JmSC": {
+    "translation": "Next month",
+    "message": "Next month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 202]]
   },
   "/dqduX": {
     "message": "Next page",
@@ -5715,11 +5932,21 @@
     "translation": "No boards found"
   },
   "5qw2FY": {
-    "translation": "No cards match the current filters",
     "message": "No cards match the current filters",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 393]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 354]],
+    "translation": "No cards match the current filters"
+  },
+  "mQpH1p": {
+    "translation": "No cards match the current filters.",
+    "message": "No cards match the current filters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/components/BoardAnalyticsView.tsx", 208],
+      ["src/views/board/components/BoardTimelineView.tsx", 484]
+    ]
   },
   "Mm72la": {
     "message": "No comments yet",
@@ -5750,11 +5977,11 @@
     "translation": "No download URL available for this attachment."
   },
   "VXh9CK": {
-    "translation": "No due date",
     "message": "No due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 673]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 673]],
+    "translation": "No due date"
   },
   "TXO5TM": {
     "message": "No keyboard shortcuts registered.",
@@ -5774,14 +6001,14 @@
     "message": "No lists",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 780]],
+    "origin": [["src/views/board/index.tsx", 825]],
     "translation": "No lists"
   },
   "fvLNDy": {
     "message": "No lists have been created yet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 785]],
+    "origin": [["src/views/board/index.tsx", 830]],
     "translation": "No lists have been created yet"
   },
   "qRyiNn": {
@@ -5799,11 +6026,11 @@
     "translation": "No members"
   },
   "ERBBcP": {
-    "translation": "No owner",
     "message": "No owner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 369]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 369]],
+    "translation": "No owner"
   },
   "i30J2U": {
     "message": "No projects found",
@@ -5902,11 +6129,11 @@
     "translation": "Not configured."
   },
   "MTqQMG": {
-    "translation": "Not set",
     "message": "Not set",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 276]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 276]],
+    "translation": "Not set"
   },
   "h7jJsj": {
     "message": "Notification enabled",
@@ -5933,11 +6160,11 @@
     "translation": "Notifications"
   },
   "9fLgJ9": {
-    "translation": "Off track",
     "message": "Off track",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 59]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 59]],
+    "translation": "Off track"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -5954,18 +6181,18 @@
     "translation": "OIDC discovery URL"
   },
   "Fk5NbU": {
-    "translation": "On hold",
     "message": "On hold",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 61]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 61]],
+    "translation": "On hold"
   },
   "+1LTay": {
-    "translation": "On track",
     "message": "On track",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 55]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 55]],
+    "translation": "On track"
   },
   "QnzD50": {
     "message": "On-premise",
@@ -6012,14 +6239,17 @@
     "translation": "Only board members"
   },
   "1TNIig": {
-    "translation": "Open",
     "message": "Open",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardAnalyticsView.tsx", 184],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 380],
+      ["src/views/board/components/BoardAnalyticsView.tsx", 637],
       ["src/views/board/components/BoardOverview.tsx", 183],
       ["src/views/board/components/Filters.tsx", 185]
-    ]
+    ],
+    "translation": "Open"
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -6075,12 +6305,26 @@
     ],
     "translation": "OSS Friends"
   },
+  "9DAmoB": {
+    "translation": "Other ({0})",
+    "message": "Other ({0})",
+    "placeholders": {
+      "0": ["rest.length"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 270]]
+  },
   "ddrz1m": {
     "message": "Overdue",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardAnalyticsView.tsx", 191],
+      ["src/views/board/components/BoardCalendarView.tsx", 411],
+      ["src/views/board/components/BoardCalendarView.tsx", 441],
       ["src/views/board/components/BoardOverview.tsx", 184],
+      ["src/views/board/components/BoardTimelineView.tsx", 625],
+      ["src/views/board/components/BoardTimelineView.tsx", 693],
       ["src/views/board/components/Filters.tsx", 115]
     ],
     "translation": "Overdue"
@@ -6115,7 +6359,7 @@
     "origin": [
       ["src/components/AdminLayout.tsx", 32],
       ["src/views/admin/MemberDetail.tsx", 275],
-      ["src/views/board/components/BoardTabs.tsx", 26]
+      ["src/views/board/components/BoardTabs.tsx", 31]
     ],
     "translation": "Overview"
   },
@@ -6127,11 +6371,11 @@
     "translation": "Own your data"
   },
   "LtI9AS": {
-    "translation": "Owner",
     "message": "Owner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 358]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 358]],
+    "translation": "Owner"
   },
   "8F1i42": {
     "message": "Page not found",
@@ -6453,18 +6697,19 @@
       ["src/components/FeedbackModal.tsx", 41],
       ["src/components/NewWorkspaceForm.tsx", 110],
       ["src/views/board/components/BoardDropdown.tsx", 86],
-      ["src/views/board/components/BoardListView.tsx", 85],
       ["src/views/board/components/BoardOverview.tsx", 99],
       ["src/views/board/components/BoardOverview.tsx", 490],
       ["src/views/board/components/List.tsx", 74],
-      ["src/views/board/components/NewCardForm.tsx", 193],
+      ["src/views/board/components/NewCardForm.tsx", 194],
       ["src/views/board/components/NewListForm.tsx", 80],
       ["src/views/board/components/NewTemplateForm.tsx", 61],
       ["src/views/board/components/NewTemplateForm.tsx", 77],
+      ["src/views/board/components/TimelineProjectGate.tsx", 25],
       ["src/views/board/components/UpdateBoardSlugForm.tsx", 73],
       ["src/views/board/components/VisibilityButton.tsx", 57],
-      ["src/views/board/index.tsx", 282],
-      ["src/views/board/index.tsx", 352],
+      ["src/views/board/index.tsx", 286],
+      ["src/views/board/index.tsx", 356],
+      ["src/views/board/useBoardCardUpdate.ts", 62],
       ["src/views/boards/components/ImportBoardsForm.tsx", 243],
       ["src/views/boards/components/ImportBoardsForm.tsx", 395],
       ["src/views/card/components/AttachmentThumbnails.tsx", 74],
@@ -6533,7 +6778,7 @@
     "origin": [
       ["src/views/board/components/CardContextDuplicateModal.tsx", 78],
       ["src/views/board/components/CardContextMoveListModal.tsx", 42],
-      ["src/views/board/index.tsx", 393],
+      ["src/views/board/index.tsx", 397],
       ["src/views/card/components/Dropdown.tsx", 54],
       ["src/views/card/components/Dropdown.tsx", 73],
       ["src/views/public/board/CardModal.tsx", 45],
@@ -6549,6 +6794,13 @@
       ["src/views/board/components/CardContextDuplicateModal.tsx", 193]
     ],
     "translation": "Position in list (0 = first, leave empty for end)"
+  },
+  "1xwZj/": {
+    "translation": "Previous month",
+    "message": "Previous month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardCalendarView.tsx", 187]]
   },
   "aHKcKc": {
     "message": "Previous page",
@@ -6650,12 +6902,33 @@
     "origin": [["src/views/admin/components/MemberEditForm.tsx", 41]],
     "translation": "Profile updated"
   },
+  "uJDm2H": {
+    "translation": "Progress by list",
+    "message": "Progress by list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 231]]
+  },
   "e0NrBM": {
-    "translation": "Project",
     "message": "Project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 326]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 326]],
+    "translation": "Project"
+  },
+  "a89B+q": {
+    "translation": "Project boards add a timeline with dependencies and milestones, plus a status, owner and dates on the Overview.",
+    "message": "Project boards add a timeline with dependencies and milestones, plus a status, owner and dates on the Overview.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/TimelineProjectGate.tsx", 37]]
+  },
+  "EFgvCt": {
+    "translation": "Project end",
+    "message": "Project end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 521]]
   },
   "kx7EfK": {
     "message": "Project fields and the Timeline view are now available.",
@@ -6672,18 +6945,25 @@
     "translation": "Project fields and the Timeline view are now hidden."
   },
   "6Q4xcO": {
-    "translation": "Project owner",
     "message": "Project owner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 366]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 366]],
+    "translation": "Project owner"
+  },
+  "36Tbz+": {
+    "translation": "Project start",
+    "message": "Project start",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 518]]
   },
   "FTgy4l": {
-    "translation": "Project status",
     "message": "Project status",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 340]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 340]],
+    "translation": "Project status"
   },
   "+z9xdk": {
     "message": "Promote",
@@ -6719,6 +6999,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 47]],
     "translation": "Publishing"
+  },
+  "+mYkHS": {
+    "translation": "Quarters",
+    "message": "Quarters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 309]]
   },
   "bfgr/e": {
     "message": "Question",
@@ -6866,11 +7153,11 @@
     "translation": "Remove member"
   },
   "2BBAtB": {
-    "translation": "Remove resource",
     "message": "Remove resource",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 538]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 538]],
+    "translation": "Remove resource"
   },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
@@ -6970,11 +7257,11 @@
     "translation": "removed the due date"
   },
   "Nr8PQg": {
-    "translation": "removed the milestone flag",
     "message": "removed the milestone flag",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 161]]
+    "origin": [["src/views/card/components/ActivityList.tsx", 161]],
+    "translation": "removed the milestone flag"
   },
   "4kgcyZ": {
     "message": "removed the start date",
@@ -7268,14 +7555,14 @@
     "translation": "Search by name or email"
   },
   "JTYvAw": {
-    "translation": "Search cards",
     "message": "Search cards",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardSearch.tsx", 46],
       ["src/views/board/components/BoardSearch.tsx", 47]
-    ]
+    ],
+    "translation": "Search cards"
   },
   "wu2MpS": {
     "message": "Search cards by title or number",
@@ -7494,11 +7781,11 @@
     "translation": "Set start date"
   },
   "8enUYo": {
-    "translation": "Set status",
     "message": "Set status",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 348]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 348]],
+    "translation": "Set status"
   },
   "XQ9dQp": {
     "message": "Set temporary password",
@@ -7744,12 +8031,19 @@
     "origin": [["src/views/onboarding/select-plan/index.tsx", 77]],
     "translation": "Solo"
   },
+  "pcmJjW": {
+    "translation": "Some cards start before the cards blocking them are due. Conflicting dependencies are shown in red.",
+    "message": "Some cards start before the cards blocking them are due. Conflicting dependencies are shown in red.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 764]]
+  },
   "C6+ZRl": {
-    "translation": "Someone",
     "message": "Someone",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 739]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 739]],
+    "translation": "Someone"
   },
   "J9+zIR": {
     "message": "Something went wrong during activation. Please try again.",
@@ -7782,11 +8076,11 @@
     "translation": "Star on Github"
   },
   "tXkhj/": {
-    "translation": "Start",
     "message": "Start",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardListView.tsx", 200]]
+    "origin": [["src/views/board/components/BoardListView.tsx", 162]],
+    "translation": "Start"
   },
   "veIDCY": {
     "message": "Start 14 day free trial",
@@ -7907,6 +8201,13 @@
     "origin": [["src/components/UserMenu.tsx", 144]],
     "translation": "System"
   },
+  "4hJhzz": {
+    "translation": "Table",
+    "message": "Table",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 347]]
+  },
   "KM6m8p": {
     "message": "Team",
     "placeholders": {},
@@ -7957,8 +8258,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 628],
-      ["src/views/board/index.tsx", 664]
+      ["src/views/board/index.tsx", 632],
+      ["src/views/board/index.tsx", 668]
     ],
     "translation": "Template"
   },
@@ -8442,6 +8743,20 @@
     "origin": [["src/views/card/components/Dropdown.tsx", 66]],
     "translation": "Ticket ID copied to clipboard"
   },
+  "cklVjM": {
+    "translation": "Timeline",
+    "message": "Timeline",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTabs.tsx", 46]]
+  },
+  "5LExOz": {
+    "translation": "Timeline is available on project boards",
+    "message": "Timeline is available on project boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/TimelineProjectGate.tsx", 34]]
+  },
   "MHrjPM": {
     "message": "Title",
     "placeholders": {},
@@ -8473,6 +8788,17 @@
     ],
     "translation": "To Do"
   },
+  "ecUA8p": {
+    "translation": "Today",
+    "message": "Today",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/components/BoardCalendarView.tsx", 197],
+      ["src/views/board/components/BoardTimelineView.tsx", 333],
+      ["src/views/board/components/BoardTimelineView.tsx", 416]
+    ]
+  },
   "4gAX8s": {
     "message": "Toggle menu",
     "placeholders": {},
@@ -8487,12 +8813,22 @@
     "origin": [["src/views/settings/IntegrationsSettings.tsx", 19]],
     "translation": "Token is required"
   },
+  "72c5Qo": {
+    "translation": "Total",
+    "message": "Total",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 637]]
+  },
   "hP4HGX": {
-    "translation": "Total cards",
     "message": "Total cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 181]]
+    "origin": [
+      ["src/views/board/components/BoardAnalyticsView.tsx", 173],
+      ["src/views/board/components/BoardOverview.tsx", 181]
+    ],
+    "translation": "Total cards"
   },
   "eEQyz+": {
     "message": "Track all card changes with detailed activity history.",
@@ -8502,11 +8838,11 @@
     "translation": "Track all card changes with detailed activity history."
   },
   "N/UWd5": {
-    "translation": "Track status, an owner, and start and end dates by making this a project board.",
     "message": "Track status, an owner, and start and end dates by making this a project board.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 139]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 139]],
+    "translation": "Track status, an owner, and start and end dates by making this a project board."
   },
   "dtbpdR": {
     "message": "Trello",
@@ -8622,7 +8958,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardDropdown.tsx", 120],
-      ["src/views/board/index.tsx", 391],
+      ["src/views/board/index.tsx", 395],
       ["src/views/card/components/Dropdown.tsx", 52],
       ["src/views/public/board/CardModal.tsx", 43],
       ["src/views/public/board/index.tsx", 84]
@@ -8633,7 +8969,7 @@
     "message": "Unable to create card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 190]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 191]],
     "translation": "Unable to create card"
   },
   "mHhffx": {
@@ -8880,7 +9216,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardDropdown.tsx", 85],
-      ["src/views/board/components/BoardOverview.tsx", 95]
+      ["src/views/board/components/BoardOverview.tsx", 95],
+      ["src/views/board/components/TimelineProjectGate.tsx", 24]
     ],
     "translation": "Unable to update board"
   },
@@ -8924,8 +9261,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardListView.tsx", 84],
-      ["src/views/board/index.tsx", 351],
+      ["src/views/board/index.tsx", 355],
+      ["src/views/board/useBoardCardUpdate.ts", 58],
       ["src/views/card/components/CompletionToggle.tsx", 42],
       ["src/views/card/components/MilestoneToggle.tsx", 40],
       ["src/views/card/useCardEditor.ts", 77]
@@ -8980,7 +9317,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/List.tsx", 73],
-      ["src/views/board/index.tsx", 281],
+      ["src/views/board/index.tsx", 285],
       ["src/views/card/components/ListSelector.tsx", 54]
     ],
     "translation": "Unable to update list"
@@ -9027,11 +9364,11 @@
     "translation": "Unable to update profile"
   },
   "8BGEBY": {
-    "translation": "Unable to update resources",
     "message": "Unable to update resources",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 486]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 486]],
+    "translation": "Unable to update resources"
   },
   "TFv5tM": {
     "message": "Unable to update role",
@@ -9075,6 +9412,13 @@
     "comments": [],
     "origin": [["src/views/board/components/BoardDropdown.tsx", 167]],
     "translation": "Unarchive board"
+  },
+  "EbMPZJ": {
+    "translation": "Unassigned",
+    "message": "Unassigned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 68]]
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -9233,6 +9577,16 @@
     "comments": [],
     "origin": [["src/views/board/components/List.tsx", 177]],
     "translation": "Unmark as Done list"
+  },
+  "cJ44lA": {
+    "translation": "Unscheduled",
+    "message": "Unscheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/components/BoardCalendarView.tsx", 215],
+      ["src/views/board/components/BoardCalendarView.tsx", 332]
+    ]
   },
   "SMaFdc": {
     "message": "Unsubscribe",
@@ -9660,12 +10014,35 @@
     ],
     "translation": "Webhooks"
   },
+  "HwxVFF": {
+    "translation": "Week of",
+    "message": "Week of",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 218]]
+  },
+  "761fxX": {
+    "translation": "Week of {0}",
+    "message": "Week of {0}",
+    "placeholders": {
+      "0": ["format(hovered.start, \"d MMM\", { locale: dateLocale })"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 615]]
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 64]],
     "translation": "Week start day"
+  },
+  "HgM/A8": {
+    "translation": "Weeks",
+    "message": "Weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 307]]
   },
   "9eF5oV": {
     "message": "Welcome back",
@@ -9675,11 +10052,11 @@
     "translation": "Welcome back"
   },
   "btEDDU": {
-    "translation": "What is this board for? Add scope, goals, and how the team works here.",
     "message": "What is this board for? Add scope, goals, and how the team works here.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 234]]
+    "origin": [["src/views/board/components/BoardOverview.tsx", 234]],
+    "translation": "What is this board for? Add scope, goals, and how the team works here."
   },
   "xEbBrW": {
     "message": "What license are you using?",
@@ -9716,6 +10093,13 @@
     "origin": [["src/views/home/components/Faqs.tsx", 22]],
     "translation": "Why make an open source Trello?"
   },
+  "r7zbuM": {
+    "translation": "Workload by assignee",
+    "message": "Workload by assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 239]]
+  },
   "pmUArF": {
     "message": "Workspace",
     "placeholders": {},
@@ -9727,7 +10111,7 @@
       ["src/views/admin/WorkspaceDetail.tsx", 187],
       ["src/views/admin/Workspaces.tsx", 49],
       ["src/views/board/components/BoardAccessForm.tsx", 109],
-      ["src/views/board/index.tsx", 628],
+      ["src/views/board/index.tsx", 632],
       ["src/views/boards/index.tsx", 57],
       ["src/views/members/index.tsx", 284],
       ["src/views/public/board/index.tsx", 125],
@@ -10025,8 +10409,8 @@
       ["src/views/board/components/List.tsx", 146],
       ["src/views/board/components/UpdateBoardSlugButton.tsx", 57],
       ["src/views/board/components/VisibilityButton.tsx", 72],
-      ["src/views/board/index.tsx", 696],
-      ["src/views/board/index.tsx", 791],
+      ["src/views/board/index.tsx", 702],
+      ["src/views/board/index.tsx", 836],
       ["src/views/boards/components/BoardsList.tsx", 71],
       ["src/views/boards/index.tsx", 68],
       ["src/views/boards/index.tsx", 89]
@@ -10303,5 +10687,12 @@
     "comments": [],
     "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 147]],
     "translation": "YouTube URL"
+  },
+  "ACjxWW": {
+    "translation": "Zoom",
+    "message": "Zoom",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardTimelineView.tsx", 302]]
   }
 }

@@ -22,7 +22,7 @@ const { createInnerTRPCContext } = await import("../src/trpc");
 
 type Seed = Awaited<ReturnType<typeof seedTestData>>;
 
-describe("board router: search, completion filter, resources, activity", () => {
+describe("board router: filters, resources, activity, card links", () => {
   let db: TestDbClient;
   let seed: Seed;
   let boardPublicId: string;
@@ -172,5 +172,53 @@ describe("board router: search, completion filter, resources, activity", () => {
     const card = await newCard("Temporary");
     await cards().delete({ cardPublicId: card.publicId });
     expect(await boards().activity({ boardPublicId })).toEqual([]);
+  });
+
+  it("returns blocking links between the board's cards in stored direction", async () => {
+    const design = await newCard("Design");
+    const build = await newCard("Build");
+    const release = await newCard("Release");
+
+    // Created from the blocked card's side; stored as design -> build.
+    await cards().addLink({
+      cardPublicId: build.publicId,
+      targetCardPublicId: design.publicId,
+      type: "blocked_by",
+    });
+    const relates = await cards().addLink({
+      cardPublicId: build.publicId,
+      targetCardPublicId: release.publicId,
+      type: "relates_to",
+    });
+
+    const links = await boards().cardLinks({ boardPublicId });
+    expect(links).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "blocks",
+          sourceCardPublicId: design.publicId,
+          targetCardPublicId: build.publicId,
+        }),
+        expect.objectContaining({ type: "relates_to" }),
+      ]),
+    );
+    expect(links).toHaveLength(2);
+
+    // Removed links and links to deleted cards drop out.
+    await cards().removeLink({
+      cardPublicId: build.publicId,
+      linkPublicId: relates.publicId,
+    });
+    await cards().delete({ cardPublicId: design.publicId });
+    expect(await boards().cardLinks({ boardPublicId })).toEqual([]);
+  });
+
+  it("exposes card creation dates for analytics", async () => {
+    const before = Date.now();
+    await newCard("Fresh");
+    const board = await boards().byId({ boardPublicId });
+    const createdAt = board.lists[0]?.cards[0]?.createdAt;
+    expect(createdAt).toBeInstanceOf(Date);
+    expect(createdAt!.getTime()).toBeGreaterThanOrEqual(before - 60_000);
   });
 });

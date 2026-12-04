@@ -18,9 +18,8 @@ import Avatar from "~/components/Avatar";
 import Badge from "~/components/Badge";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
-import { usePopup } from "~/providers/popup";
-import { api } from "~/utils/api";
 import { getAvatarUrl } from "~/utils/helpers";
+import { useBoardCardUpdate } from "../useBoardCardUpdate";
 
 type Board = NonNullable<GetBoardByIdOutput>;
 type BoardCard = Board["lists"][number]["cards"][number];
@@ -46,50 +45,13 @@ export default function BoardListView({
   onAddCard,
 }: BoardListViewProps) {
   const { dateLocale } = useLocalisation();
-  const { showPopup } = usePopup();
-  const utils = api.useUtils();
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState<{ key: SortKey; direction: SortDirection }>({
     key: "manual",
     direction: "asc",
   });
 
-  const toggleComplete = api.card.update.useMutation({
-    onMutate: async (args) => {
-      await utils.board.byId.cancel();
-      const previous = utils.board.byId.getData(queryParams);
-      utils.board.byId.setData(queryParams, (old) =>
-        old
-          ? {
-              ...old,
-              lists: old.lists.map((list) => ({
-                ...list,
-                cards: list.cards.map((card) =>
-                  card.publicId === args.cardPublicId
-                    ? {
-                        ...card,
-                        completedAt: args.completed ? new Date() : null,
-                      }
-                    : card,
-                ),
-              })),
-            }
-          : old,
-      );
-      return { previous };
-    },
-    onError: (_error, _args, context) => {
-      utils.board.byId.setData(queryParams, context?.previous);
-      showPopup({
-        header: t`Unable to update card`,
-        message: t`Please try again later, or contact customer support.`,
-        icon: "error",
-      });
-    },
-    onSettled: async () => {
-      await utils.board.byId.invalidate(queryParams);
-    },
-  });
+  const { updateCard } = useBoardCardUpdate(queryParams);
 
   const sortCards = useMemo(() => {
     return (cards: BoardCard[]) => {
@@ -286,8 +248,7 @@ export default function BoardListView({
                             aria-pressed={isComplete}
                             onClick={(e) => {
                               e.stopPropagation();
-                              toggleComplete.mutate({
-                                cardPublicId: card.publicId,
+                              updateCard(card.publicId, {
                                 completed: !isComplete,
                               });
                             }}

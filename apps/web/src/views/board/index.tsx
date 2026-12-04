@@ -38,14 +38,17 @@ import { api } from "~/utils/api";
 import { formatToArray } from "~/utils/helpers";
 import CardModal from "~/views/card/CardModal";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
-import { parseBoardTab } from "./boardTabs";
+import { FILTERABLE_TABS, parseBoardTab } from "./boardTabs";
 import { BoardAccessForm } from "./components/BoardAccessForm";
+import BoardAnalyticsView from "./components/BoardAnalyticsView";
+import BoardCalendarView from "./components/BoardCalendarView";
 import BoardDropdown from "./components/BoardDropdown";
 import BoardListView from "./components/BoardListView";
 import BoardMembersButton from "./components/BoardMembersButton";
 import BoardOverview from "./components/BoardOverview";
 import BoardSearch from "./components/BoardSearch";
 import BoardTabs from "./components/BoardTabs";
+import BoardTimelineView from "./components/BoardTimelineView";
 import Card from "./components/Card";
 import { CardContextDueDateModal } from "./components/CardContextDueDateModal";
 import { CardContextDuplicateModal } from "./components/CardContextDuplicateModal";
@@ -60,6 +63,7 @@ import List from "./components/List";
 import { NewCardForm } from "./components/NewCardForm";
 import { NewListForm } from "./components/NewListForm";
 import { NewTemplateForm } from "./components/NewTemplateForm";
+import TimelineProjectGate from "./components/TimelineProjectGate";
 import { UpdateBoardSlugForm } from "./components/UpdateBoardSlugForm";
 import VisibilityButton from "./components/VisibilityButton";
 
@@ -675,8 +679,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                   isAdmin={workspace.role === "admin"}
                 />
                 <BoardMembersButton isLoading={!boardData} />
-                {boardData && activeTab !== "overview" && <BoardSearch />}
-                {boardData && activeTab !== "overview" && (
+                {boardData && FILTERABLE_TABS.includes(activeTab) && (
+                  <BoardSearch />
+                )}
+                {boardData && FILTERABLE_TABS.includes(activeTab) && (
                   <Filters
                     labels={boardData.labels}
                     members={boardData.workspace.members.filter(
@@ -728,7 +734,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
         {!isTemplate && boardId && (
           <div className="z-10 -mt-3 mb-4 border-b border-light-300 px-6 dark:border-dark-300 md:-mt-4 md:px-8">
-            <BoardTabs boardPublicId={boardId} activeTab={activeTab} />
+            <BoardTabs
+              boardPublicId={boardId}
+              activeTab={activeTab}
+              isProject={boardData?.isProject ?? false}
+            />
           </div>
         )}
 
@@ -755,6 +765,41 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 openModal("NEW_CARD");
               }}
             />
+          </div>
+        )}
+
+        {activeTab === "timeline" &&
+          boardData &&
+          (boardData.isProject ? (
+            <div className="z-0 flex min-h-0 flex-1 flex-col">
+              <BoardTimelineView
+                board={boardData}
+                queryParams={queryParams}
+                canEditCard={!!canEditCard}
+                onOpenCard={openCardModal}
+              />
+            </div>
+          ) : (
+            <TimelineProjectGate
+              boardPublicId={boardData.publicId}
+              canEditBoard={!!canEditBoard}
+            />
+          ))}
+
+        {activeTab === "calendar" && boardData && (
+          <div className="z-0 flex min-h-0 flex-1 flex-col">
+            <BoardCalendarView
+              board={boardData}
+              queryParams={queryParams}
+              canEditCard={!!canEditCard}
+              onOpenCard={openCardModal}
+            />
+          </div>
+        )}
+
+        {activeTab === "analytics" && boardData && (
+          <div className="z-0 min-h-0 flex-1 overflow-y-auto">
+            <BoardAnalyticsView board={boardData} />
           </div>
         )}
 

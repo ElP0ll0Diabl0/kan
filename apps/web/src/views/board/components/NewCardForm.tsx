@@ -149,6 +149,7 @@ export function NewCardForm({
               startDate: args.startDate ?? null,
               completedAt: list.isDone ? new Date() : null,
               isMilestone: false,
+              createdAt: new Date(),
               cardNumber: null,
               comments: [],
               checklists: [],

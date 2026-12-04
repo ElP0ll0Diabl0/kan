@@ -5,6 +5,7 @@ import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as boardResourceRepo from "@kan/db/repository/boardResource.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardLinkRepo from "@kan/db/repository/cardLink.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
@@ -28,6 +29,7 @@ import {
   projectStatusSchema,
   boardActivityItemSchema,
   boardResourceSchema,
+  boardCardLinkSchema,
 } from "../schemas";
 import {
   assertBoardPermission,
@@ -1060,6 +1062,49 @@ export const boardRouter = createTRPCRouter({
             : null,
         })),
       );
+    }),
+  cardLinks: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "List card links on a board",
+        method: "GET",
+        path: "/boards/{boardPublicId}/card-links",
+        description:
+          "Returns active links (dependencies, relations, duplicates) between cards on a board",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(z.object({ boardPublicId: z.string().min(12) }))
+    .output(z.array(boardCardLinkSchema))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+
+      if (!board)
+        throw new TRPCError({
+          message: `Board with public ID ${input.boardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:view",
+      );
+
+      return cardLinkRepo.getForBoard(ctx.db, board.id);
     }),
   resources: protectedProcedure
     .meta({
