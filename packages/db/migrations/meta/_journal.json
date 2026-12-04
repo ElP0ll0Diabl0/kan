@@ -344,6 +344,13 @@
       "when": 1796384505468,
       "tag": "20261204114145_AddMilestonesAndBoardResources",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796401963041,
+      "tag": "20261204163243_AddRoleTemplatesAndGlobalWebhooks",
+      "breakpoints": true
     }
   ]
 }

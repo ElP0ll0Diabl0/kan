@@ -27,6 +27,7 @@ import {
 } from "@kan/shared";
 
 import * as permissionRepo from "./permission.repo";
+import * as roleTemplateRepo from "./roleTemplate.repo";
 
 // System role definitions
 const SYSTEM_ROLES: {
@@ -97,7 +98,9 @@ export const create = async (
     });
 
   if (workspace) {
-    // Create system roles for the workspace
+    // Create system roles for the workspace, using the admin-defined default
+    // role template where it covers a role and the built-in defaults otherwise.
+    const template = await roleTemplateRepo.getDefault(db);
     let adminRoleId: number | null = null;
     for (const roleData of SYSTEM_ROLES) {
       const role = await permissionRepo.createRole(db, {
@@ -106,7 +109,9 @@ export const create = async (
         description: roleData.description,
         hierarchyLevel: roleData.hierarchyLevel,
         isSystem: true,
-        permissions: [...getDefaultPermissions(roleData.name)] as Permission[],
+        permissions: (template?.permissions[roleData.name] ?? [
+          ...getDefaultPermissions(roleData.name),
+        ]) as Permission[],
       });
       if (roleData.name === "admin" && role) {
         adminRoleId = role.id;

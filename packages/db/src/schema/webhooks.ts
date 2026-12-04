@@ -31,9 +31,12 @@ export type WebhookEvent = (typeof webhookEvents)[number];
 export const workspaceWebhooks = pgTable("workspace_webhooks", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   publicId: varchar("publicId", { length: 12 }).notNull().unique(),
-  workspaceId: bigint("workspaceId", { mode: "number" })
-    .notNull()
-    .references(() => workspaces.id, { onDelete: "cascade" }),
+  // null = a global (instance-wide) webhook, managed in the admin area, that
+  // receives events from every workspace.
+  workspaceId: bigint("workspaceId", { mode: "number" }).references(
+    () => workspaces.id,
+    { onDelete: "cascade" },
+  ),
   name: varchar("name", { length: 255 }).notNull(),
   url: varchar("url", { length: 2048 }).notNull(),
   secret: text("secret"),

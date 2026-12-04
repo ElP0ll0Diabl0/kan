@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, isNull, or } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import { workspaceWebhooks } from "@kan/db/schema";
@@ -14,7 +14,8 @@ function parseEvents(raw: string): WebhookEvent[] {
 export const create = async (
   db: dbClient,
   webhookInput: {
-    workspaceId: number;
+    /** null creates a global webhook (admin only). */
+    workspaceId: number | null;
     name: string;
     url: string;
     secret?: string;
@@ -141,7 +142,8 @@ export const getAllByWorkspaceId = async (
 };
 
 /**
- * Returns active webhooks with secrets for server-side delivery (HMAC signing).
+ * Returns active webhooks with secrets for server-side delivery (HMAC signing):
+ * the workspace's own webhooks plus every active global webhook.
  * DO NOT expose this via tRPC or any client-facing endpoint.
  * Use getAllByWorkspaceId (which omits secrets) for the admin list endpoint.
  */
@@ -152,14 +154,47 @@ export const getActiveByWorkspaceId = async (
   const results = await db.query.workspaceWebhooks.findMany({
     columns: {
       publicId: true,
+      workspaceId: true,
       url: true,
       secret: true,
       events: true,
     },
     where: and(
-      eq(workspaceWebhooks.workspaceId, workspaceId),
+      or(
+        eq(workspaceWebhooks.workspaceId, workspaceId),
+        isNull(workspaceWebhooks.workspaceId),
+      ),
       eq(workspaceWebhooks.active, true),
     ),
+  });
+
+  return results.map(({ workspaceId: ownerId, ...webhook }) => ({
+    ...webhook,
+    isGlobal: ownerId === null,
+    events: parseEvents(webhook.events),
+  }));
+};
+
+/**
+ * Every webhook on the instance (global and per-workspace) for the admin
+ * area, without secrets.
+ */
+export const getAllForAdmin = async (db: dbClient) => {
+  const results = await db.query.workspaceWebhooks.findMany({
+    columns: {
+      publicId: true,
+      name: true,
+      url: true,
+      events: true,
+      active: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+    with: {
+      workspace: { columns: { publicId: true, name: true } },
+      createdByUser: { columns: { name: true, email: true } },
+    },
+    orderBy: desc(workspaceWebhooks.createdAt),
   });
 
   return results.map((webhook) => ({
