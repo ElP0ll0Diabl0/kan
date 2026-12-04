@@ -41,6 +41,8 @@ const boardDetailCardSchema = z.object({
   index: z.number(),
   cardNumber: z.number().nullable(),
   dueDate: z.date().nullable(),
+  startDate: z.date().nullable(),
+  completedAt: z.date().nullable(),
   labels: z.array(labelSchema),
   members: z.array(boardCardMemberSchema),
   attachments: z.array(z.object({ publicId: z.string() })),
@@ -49,13 +51,27 @@ const boardDetailCardSchema = z.object({
 });
 
 // ─── board.byId ──────────────────────────────────────────────
+export const projectStatusSchema = z.enum([
+  "on_track",
+  "at_risk",
+  "off_track",
+  "on_hold",
+  "complete",
+]);
+
 export const boardDetailSchema = z.object({
   publicId: z.string(),
   name: z.string(),
+  description: z.string().nullable(),
   slug: z.string(),
-  visibility: z.string(),
+  visibility: z.enum(["private", "public"]),
   isArchived: z.boolean(),
   favorite: z.boolean(),
+  isProject: z.boolean(),
+  projectStatus: projectStatusSchema.nullable(),
+  projectStartDate: z.date().nullable(),
+  projectEndDate: z.date().nullable(),
+  projectOwner: z.object({ publicId: z.string() }).nullable(),
   workspace: z.object({
     publicId: z.string(),
     cardPrefix: z.string(),
@@ -67,6 +83,7 @@ export const boardDetailSchema = z.object({
       publicId: z.string(),
       name: z.string(),
       index: z.number(),
+      isDone: z.boolean(),
       cards: z.array(boardDetailCardSchema),
     }),
   ),
@@ -85,6 +102,8 @@ const boardSlugCardSchema = z.object({
   description: z.string().nullable(),
   index: z.number(),
   dueDate: z.date().nullable(),
+  startDate: z.date().nullable(),
+  completedAt: z.date().nullable(),
   labels: z.array(labelSchema),
   attachments: z.array(z.object({ publicId: z.string() })),
   checklists: z.array(checklistResponseSchema),
@@ -108,6 +127,7 @@ export const boardBySlugSchema = z.object({
       publicId: z.string(),
       name: z.string(),
       index: z.number(),
+      isDone: z.boolean(),
       cards: z.array(boardSlugCardSchema),
     }),
   ),

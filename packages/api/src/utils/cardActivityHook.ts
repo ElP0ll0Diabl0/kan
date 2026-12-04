@@ -92,6 +92,8 @@ async function deliverGranularWebhook(
       title: true,
       description: true,
       dueDate: true,
+      startDate: true,
+      completedAt: true,
       listId: true,
     },
     with: {
@@ -126,6 +128,8 @@ async function deliverGranularWebhook(
         title: card.title,
         description: card.description,
         dueDate: card.dueDate?.toISOString() ?? null,
+        startDate: card.startDate?.toISOString() ?? null,
+        completedAt: card.completedAt?.toISOString() ?? null,
         listId: card.list.publicId,
         boardId: card.list.board.publicId,
       },
@@ -245,6 +249,35 @@ async function hydrateActivityContext(
         to: input.toDueDate?.toISOString() ?? null,
       },
     };
+  }
+
+  if (input.fromStartDate !== undefined || input.toStartDate !== undefined) {
+    payload.data.changes = {
+      ...(payload.data.changes ?? {}),
+      startDate: {
+        from: input.fromStartDate?.toISOString() ?? null,
+        to: input.toStartDate?.toISOString() ?? null,
+      },
+    };
+  }
+
+  if (input.relatedCardId !== undefined) {
+    const relatedCardId = input.relatedCardId;
+    lookups.push(
+      db.query.cards
+        .findFirst({
+          columns: { publicId: true, title: true },
+          where: eq(cards.id, relatedCardId),
+        })
+        .then((row) => {
+          if (row)
+            payload.data.relatedCard = {
+              id: row.publicId,
+              title: row.title,
+              linkType: input.linkType ?? null,
+            };
+        }),
+    );
   }
 
   if (input.fromTitle !== undefined || input.toTitle !== undefined) {

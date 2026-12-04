@@ -1,4 +1,6 @@
 import { relations } from "drizzle-orm";
+import { sql } from "drizzle-orm";
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import {
   bigint,
   bigserial,
@@ -9,6 +11,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -49,6 +52,13 @@ export const activityTypes = [
   "card.updated.dueDate.updated",
   "card.updated.dueDate.removed",
   "card.archived",
+  "card.updated.startDate.added",
+  "card.updated.startDate.updated",
+  "card.updated.startDate.removed",
+  "card.completed",
+  "card.uncompleted",
+  "card.updated.link.added",
+  "card.updated.link.removed",
 ] as const;
 
 export type ActivityType = (typeof activityTypes)[number];
@@ -80,9 +90,18 @@ export const cards = pgTable(
       () => imports.id,
     ),
     dueDate: timestamp("dueDate"),
+    startDate: timestamp("startDate"),
+    // Set when the card is marked complete (manually, or by moving it into a
+    // list flagged isDone); cleared when it is reopened.
+    completedAt: timestamp("completedAt"),
+    completedBy: uuid("completedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),
+    index("card_due_date_idx").on(table.dueDate),
+    index("card_completed_at_idx").on(table.completedAt),
   ],
 ).enableRLS();
 
@@ -110,9 +129,17 @@ export const cardsRelations = relations(cards, ({ one, many }) => ({
     relationName: "cardsImport",
   }),
   comments: many(comments),
-  activities: many(cardActivities),
+  // Named because card_activity also references card via relatedCardId.
+  activities: many(cardActivities, { relationName: "cardActivitiesCard" }),
   checklists: many(checklists),
   attachments: many(cardAttachments),
+  completedBy: one(users, {
+    fields: [cards.completedBy],
+    references: [users.id],
+    relationName: "cardsCompletedByUser",
+  }),
+  outgoingLinks: many(cardLinks, { relationName: "cardLinksSourceCard" }),
+  incomingLinks: many(cardLinks, { relationName: "cardLinksTargetCard" }),
 }));
 
 export const cardActivities = pgTable("card_activity", {
@@ -153,6 +180,15 @@ export const cardActivities = pgTable("card_activity", {
   toComment: text("toComment"),
   fromDueDate: timestamp("fromDueDate"),
   toDueDate: timestamp("toDueDate"),
+  fromStartDate: timestamp("fromStartDate"),
+  toStartDate: timestamp("toStartDate"),
+  // For card.updated.link.*: the card on the other end of the link and the
+  // link type as seen from this card (e.g. "blocked_by").
+  relatedCardId: bigint("relatedCardId", { mode: "number" }).references(
+    (): AnyPgColumn => cards.id,
+    { onDelete: "set null" },
+  ),
+  linkType: varchar("linkType", { length: 32 }),
   sourceBoardId: bigint("sourceBoardId", { mode: "number" }).references(
     () => boards.id,
     { onDelete: "set null" },
@@ -208,6 +244,11 @@ export const cardActivitiesRelations = relations(cardActivities, ({ one }) => ({
     fields: [cardActivities.attachmentId],
     references: [cardAttachments.id],
     relationName: "cardActivitiesAttachment",
+  }),
+  relatedCard: one(cards, {
+    fields: [cardActivities.relatedCardId],
+    references: [cards.id],
+    relationName: "cardActivitiesRelatedCard",
   }),
 }));
 
@@ -335,3 +376,59 @@ export const cardAttachmentsRelations = relations(
     }),
   }),
 );
+
+/**
+ * Directed link types as stored. "blocked_by" and "duplicated_by" are not
+ * stored; they are the same rows read from the target card's side.
+ */
+export const cardLinkTypes = ["blocks", "relates_to", "duplicates"] as const;
+export type CardLinkType = (typeof cardLinkTypes)[number];
+export const cardLinkTypeEnum = pgEnum("card_link_type", cardLinkTypes);
+
+export const cardLinks = pgTable(
+  "card_link",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    type: cardLinkTypeEnum("type").notNull(),
+    sourceCardId: bigint("sourceCardId", { mode: "number" })
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    targetCardId: bigint("targetCardId", { mode: "number" })
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+    deletedBy: uuid("deletedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+  },
+  (table) => [
+    index("card_link_source_idx").on(table.sourceCardId),
+    index("card_link_target_idx").on(table.targetCardId),
+    uniqueIndex("card_link_unique_active_idx")
+      .on(table.sourceCardId, table.targetCardId, table.type)
+      .where(sql`${table.deletedAt} IS NULL`),
+  ],
+).enableRLS();
+
+export const cardLinksRelations = relations(cardLinks, ({ one }) => ({
+  sourceCard: one(cards, {
+    fields: [cardLinks.sourceCardId],
+    references: [cards.id],
+    relationName: "cardLinksSourceCard",
+  }),
+  targetCard: one(cards, {
+    fields: [cardLinks.targetCardId],
+    references: [cards.id],
+    relationName: "cardLinksTargetCard",
+  }),
+  createdBy: one(users, {
+    fields: [cardLinks.createdBy],
+    references: [users.id],
+    relationName: "cardLinksCreatedByUser",
+  }),
+}));

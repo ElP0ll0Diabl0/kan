@@ -6,6 +6,22 @@
     "origin": [["src/views/card/components/Comment.tsx", 153]],
     "translation": " (editado)"
   },
+  "h47p9L": {
+    "translation": "",
+    "message": "—",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 140]
+    ]
+  },
+  "w3hFsJ": {
+    "translation": "",
+    "message": "— optional, for single-tenant bots",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 137]]
+  },
   "lGjicL": {
     "message": ", or see our",
     "placeholders": {},
@@ -19,7 +35,7 @@
       "0": ["isTemplate ? \"Templates\" : \"Boards\""]
     },
     "comments": [],
-    "origin": [["src/views/boards/index.tsx", 53]],
+    "origin": [["src/views/boards/index.tsx", 62]],
     "translation": "{0}"
   },
   "JArWcF": {
@@ -33,8 +49,8 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/boards/index.tsx", 48],
-      ["src/views/card/index.tsx", 317]
+      ["src/views/boards/index.tsx", 57],
+      ["src/views/card/index.tsx", 227]
     ],
     "translation": "{0} | {1}"
   },
@@ -44,7 +60,7 @@
       "0": ["boardName ?? \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 59]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 74]],
     "translation": "{0} se ha añadido a tus favoritos."
   },
   "bDI6VI": {
@@ -53,7 +69,7 @@
       "0": ["boardName ?? \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 60]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 75]],
     "translation": "{0} se ha eliminado de tus favoritos."
   },
   "CJukzS": {
@@ -62,7 +78,7 @@
       "0": ["labelPublicIds.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 462]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 461]],
     "translation": "{0} etiquetas"
   },
   "9x4DAL": {
@@ -71,7 +87,7 @@
       "0": ["isTemplate ? \"Template\" : \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 557]],
+    "origin": [["src/views/board/index.tsx", 623]],
     "translation": "{0} no encontrado"
   },
   "0xWkkH": {
@@ -98,6 +114,16 @@
     "comments": [],
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 207]],
     "translation": "/mes"
+  },
+  "8V/PlL": {
+    "translation": "",
+    "message": "•••••••• (leave empty to keep current)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 277],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 127]
+    ]
   },
   "be30i9": {
     "message": "$0",
@@ -162,6 +188,15 @@
     "origin": [["src/pages/404.tsx", 11]],
     "translation": "404 - Página no encontrada | kan.bn"
   },
+  "hJFVgV": {
+    "translation": "",
+    "message": "A password reset link has been emailed to {email}.",
+    "placeholders": {
+      "email": ["email"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 48]]
+  },
   "/rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
     "placeholders": {},
@@ -169,11 +204,18 @@
     "origin": [["src/views/home/index.tsx", 71]],
     "translation": "Una aplicación kanban potente y flexible que te ayuda a organizar el trabajo, hacer seguimiento del progreso y obtener resultados, todo en un solo lugar."
   },
+  "LuXP9q": {
+    "translation": "",
+    "message": "Access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 155]]
+  },
   "AeXO77": {
     "message": "Account",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 41]],
+    "origin": [["src/components/SettingsLayout.tsx", 46]],
     "translation": "Cuenta"
   },
   "TKFUnX": {
@@ -194,11 +236,22 @@
     ],
     "translation": "Gestor de cuenta"
   },
+  "ELDxRa": {
+    "translation": "",
+    "message": "Actionable adaptive cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 177]]
+  },
   "7L01XJ": {
     "message": "Actions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/providers/keyboard-shortcuts.tsx", 56]],
+    "origin": [
+      ["src/providers/keyboard-shortcuts.tsx", 56],
+      ["src/views/admin/MemberDetail.tsx", 323],
+      ["src/views/admin/WorkspaceDetail.tsx", 227]
+    ],
     "translation": "Acciones"
   },
   "JEt3q7": {
@@ -220,7 +273,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/boards/index.tsx", 26],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 101],
+      ["src/views/admin/MemberDetail.tsx", 257],
+      ["src/views/admin/WorkspaceDetail.tsx", 190],
+      ["src/views/boards/index.tsx", 27],
       ["src/views/settings/components/NewWebhookModal.tsx", 321],
       ["src/views/settings/components/WebhookList.tsx", 106]
     ],
@@ -231,7 +287,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/index.tsx", 468],
+      ["src/views/card/CardModal.tsx", 358],
+      ["src/views/card/CardModal.tsx", 373],
+      ["src/views/card/index.tsx", 400],
+      ["src/views/card/index.tsx", 415],
       ["src/views/public/board/CardModal.tsx", 205]
     ],
     "translation": "Actividad"
@@ -252,6 +311,18 @@
     "origin": [["src/views/home/components/Features.tsx", 110]],
     "translation": "Registros de actividad"
   },
+  "m16xKo": {
+    "translation": "",
+    "message": "Add",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 167],
+      ["src/views/admin/components/AddMembershipModal.tsx", 163],
+      ["src/views/admin/components/MemberBoardScope.tsx", 117],
+      ["src/views/board/components/BoardAccessForm.tsx", 215]
+    ]
+  },
   "UGCIzB": {
     "message": "Add / edit label",
     "placeholders": {},
@@ -263,14 +334,14 @@
     "message": "Add a card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/List.tsx", 136]],
+    "origin": [["src/views/board/components/List.tsx", 163]],
     "translation": "Añadir una tarjeta"
   },
   "qtE5nt": {
     "message": "Add an item...",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/NewChecklistItemForm.tsx", 141]],
+    "origin": [["src/views/card/components/NewChecklistItemForm.tsx", 146]],
     "translation": "Añadir un elemento..."
   },
   "Gxxi5J": {
@@ -290,18 +361,25 @@
     ],
     "translation": "Añadir comentario... (escribe '/' para abrir comandos o '@' para mencionar)"
   },
+  "Rop0cs": {
+    "translation": "",
+    "message": "Add connection",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 325]]
+  },
   "gL/7jw": {
     "message": "Add description... (type '/' to open commands or '@' to mention)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Editor.tsx", 482]],
+    "origin": [["src/components/Editor.tsx", 487]],
     "translation": "Añadir descripción... (escribe '/' para abrir comandos o '@' para mencionar)"
   },
   "abUZlY": {
     "message": "Add details...",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 169]],
+    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 208]],
     "translation": "Añadir detalles..."
   },
   "lyqwgn": {
@@ -314,22 +392,62 @@
     ],
     "translation": "Añadir etiqueta"
   },
+  "VzGJRl": {
+    "translation": "",
+    "message": "Add link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 228]]
+  },
   "PCIlOO": {
     "message": "Add member",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 72],
+      ["src/views/admin/WorkspaceDetail.tsx", 210],
       ["src/views/card/components/MemberSelector.tsx", 135],
       ["src/views/members/components/InviteMemberForm.tsx", 230]
     ],
     "translation": "Añadir miembro"
   },
+  "CHuFxZ": {
+    "translation": "",
+    "message": "Add OIDC identity providers (Entra, Okta, Auth0, etc.). Connections take effect within ~30 seconds — no redeploy needed. The environment-configured OIDC provider, if any, continues to work alongside these.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 117]]
+  },
+  "40Nn/k": {
+    "translation": "",
+    "message": "Add role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 141]]
+  },
+  "c66yQa": {
+    "translation": "",
+    "message": "Add the Kan app in Microsoft Teams and send the bot a message to start receiving notifications there. You must be signed in to Kan with your Microsoft account.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 259]]
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 125]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 175]],
     "translation": "Añadir a favoritos"
+  },
+  "6WyFzX": {
+    "translation": "",
+    "message": "Add to workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMembershipModal.tsx", 72],
+      ["src/views/admin/MemberDetail.tsx", 306]
+    ]
   },
   "cWXW+7": {
     "message": "Add webhook",
@@ -345,42 +463,42 @@
       "labelList": ["labelList"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 102]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 109]],
     "translation": "añadió {0} etiquetas: <0>{labelList}</0>"
   },
   "h4VV67": {
     "message": "added a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 132]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 139]],
     "translation": "añadió una lista de verificación"
   },
   "O83K21": {
     "message": "added a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 135]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 142]],
     "translation": "añadió un elemento de lista de verificación"
   },
   "T21jY/": {
     "message": "added a label to the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 128]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 135]],
     "translation": "añadió una etiqueta a la tarjeta"
   },
   "rs7L54": {
     "message": "added a member to the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 130]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 137]],
     "translation": "añadió un miembro a la tarjeta"
   },
   "5y6qY8": {
     "message": "added an attachment",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 140]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 147]],
     "translation": "añadió un archivo adjunto"
   },
   "CujNX4": {
@@ -389,7 +507,7 @@
       "0": ["truncate(filename)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 278]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 292]],
     "translation": "añadió un archivo adjunto <0>{0}</0>"
   },
   "wakO3W": {
@@ -398,7 +516,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 208]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 222]],
     "translation": "añadió la lista de verificación <0>{0}</0>"
   },
   "E0t3jO": {
@@ -407,7 +525,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 232]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 246]],
     "translation": "añadió el elemento de lista de verificación <0>{0}</0>"
   },
   "b5FKyH": {
@@ -416,15 +534,32 @@
       "0": ["truncate(label)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 192]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 206]],
     "translation": "añadió la etiqueta <0>{0}</0>"
+  },
+  "eOsegI": {
+    "translation": "",
+    "message": "added link: {relation} <0>{cardTitle}</0>",
+    "placeholders": {
+      "relation": ["relation"],
+      "cardTitle": ["cardTitle"]
+    },
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 380]]
   },
   "pL78ec": {
     "message": "Added to favorites",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 56]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 71]],
     "translation": "Añadido a favoritos"
+  },
+  "uVX6Vk": {
+    "translation": "",
+    "message": "Added to workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 89]]
   },
   "14Xi3Z": {
     "message": "Adding a new member will cost an additional {price} ({billingType}) per seat.",
@@ -447,8 +582,79 @@
     "message": "Admin",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 213]],
+    "origin": [
+      ["src/components/AdminLayout.tsx", 60],
+      ["src/components/SideNavigation.tsx", 227],
+      ["src/components/SideNavigation.tsx", 246],
+      ["src/views/admin/components/AddMemberModal.tsx", 146],
+      ["src/views/admin/components/AddMembershipModal.tsx", 142],
+      ["src/views/admin/components/InviteMemberModal.tsx", 210],
+      ["src/views/admin/components/InviteMemberModal.tsx", 268],
+      ["src/views/admin/components/MemberBoardScope.tsx", 76],
+      ["src/views/admin/components/MemberBoardScope.tsx", 102],
+      ["src/views/admin/MemberDetail.tsx", 363],
+      ["src/views/admin/Members.tsx", 130],
+      ["src/views/admin/WorkspaceDetail.tsx", 289],
+      ["src/views/board/components/BoardAccessForm.tsx", 163],
+      ["src/views/board/components/BoardAccessForm.tsx", 201]
+    ],
     "translation": "Administrador"
+  },
+  "qwI/GR": {
+    "translation": "",
+    "message": "Admin | {0}",
+    "placeholders": {
+      "0": ["data.name", "data.name ?? data.email"]
+    },
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 175],
+      ["src/views/admin/WorkspaceDetail.tsx", 95]
+    ]
+  },
+  "yqKLKn": {
+    "translation": "",
+    "message": "Admin | Integrations",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Integrations.tsx", 37]]
+  },
+  "FtUBiE": {
+    "translation": "",
+    "message": "Admin | Members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Members.tsx", 34]]
+  },
+  "oh9F88": {
+    "translation": "",
+    "message": "Admin | Notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationRules.tsx", 92]]
+  },
+  "hMbu8i": {
+    "translation": "",
+    "message": "Admin | Notifications | {0}",
+    "placeholders": {
+      "0": ["i18n._(meta.label)"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 128]]
+  },
+  "fBgoUv": {
+    "translation": "",
+    "message": "Admin | Overview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Overview.tsx", 18]]
+  },
+  "b6ilQq": {
+    "translation": "",
+    "message": "Admin | Workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Workspaces.tsx", 29]]
   },
   "3pIq39": {
     "message": "Admin roles",
@@ -521,6 +727,20 @@
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 79]],
     "translation": "Todas las funciones de Teams +"
   },
+  "hNJoXX": {
+    "translation": "",
+    "message": "All workspace members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 114]]
+  },
+  "EfJ8kO": {
+    "translation": "",
+    "message": "Allow workspace creation",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 234]]
+  },
   "Z3krJD": {
     "message": "Allow workspace members to see each other's email addresses",
     "placeholders": {},
@@ -532,6 +752,16 @@
       ]
     ],
     "translation": "Permitir que los miembros del espacio de trabajo vean las direcciones de correo electrónico de los demás"
+  },
+  "gwPMvj": {
+    "translation": "",
+    "message": "Already a member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 130],
+      ["src/views/admin/components/AddMembershipModal.tsx", 126]
+    ]
   },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
@@ -547,22 +777,36 @@
     "message": "An error occurred while connecting your GitHub account.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 107]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 130]],
     "translation": "Ocurrió un error al conectar tu cuenta de GitHub."
+  },
+  "bsFXGN": {
+    "translation": "",
+    "message": "An error occurred while disconnecting Microsoft Teams.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 90]]
   },
   "Dz63YI": {
     "message": "An error occurred while disconnecting your GitHub account.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 130]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 153]],
     "translation": "Ocurrió un error al desconectar tu cuenta de GitHub."
   },
   "WmPhYW": {
     "message": "An error occurred while disconnecting your Trello account.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 87]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 110]],
     "translation": "Se produjo un error al desconectar tu cuenta de Trello."
+  },
+  "JlPEeD": {
+    "translation": "",
+    "message": "An invitation email has been sent. Board access will be granted when they accept.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 103]]
   },
   "ZXSPJt": {
     "message": "An unexpected error occurred. Please try again later.",
@@ -592,7 +836,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 65],
+      ["src/components/SettingsLayout.tsx", 70],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 237]
     ],
     "translation": "API"
@@ -646,6 +890,13 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 75]],
     "translation": "Solicitantes"
   },
+  "dDm+v7": {
+    "translation": "",
+    "message": "Application (client) ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 108]]
+  },
   "yb/fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -657,14 +908,17 @@
     "message": "Archive board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 114]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 164]],
     "translation": "Archivar tablero"
   },
   "TdfEV7": {
     "message": "Archived",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/index.tsx", 27]],
+    "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 190],
+      ["src/views/boards/index.tsx", 28]
+    ],
     "translation": "Archivado"
   },
   "lo8xBK": {
@@ -713,7 +967,7 @@
     "message": "Are you sure you want to delete this card?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/DeleteCardConfirmation.tsx", 75]],
+    "origin": [["src/views/card/components/DeleteCardConfirmation.tsx", 81]],
     "translation": "¿Estás seguro de que quieres eliminar esta tarjeta?"
   },
   "Fpci8b": {
@@ -748,14 +1002,37 @@
     ],
     "translation": "¿Estás seguro de que quieres eliminar tu cuenta?"
   },
+  "FaiqVC": {
+    "translation": "",
+    "message": "Assign members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/ChecklistItemMemberSelector.tsx", 111]
+    ]
+  },
   "PyYD/v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
       "0": ["truncate(displayName)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 172]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 186]],
     "translation": "asignó <0>{0}</0> a la tarjeta"
+  },
+  "jtVHxi": {
+    "translation": "",
+    "message": "Assigned a task",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 47]]
+  },
+  "RUFXpZ": {
+    "translation": "",
+    "message": "Assigned to a card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 35]]
   },
   "JUce1S": {
     "message": "Assignees",
@@ -773,6 +1050,13 @@
     "origin": [["src/views/card/components/AttachmentUpload.tsx", 45]],
     "translation": "Archivo adjunto subido"
   },
+  "6K92Uh": {
+    "translation": "",
+    "message": "Automatic user and group provisioning from your identity provider will be configurable here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Integrations.tsx", 68]]
+  },
   "1rWxEw": {
     "message": "Awaiting Customer",
     "placeholders": {},
@@ -787,12 +1071,67 @@
     "origin": [["src/views/onboarding/workspace-details/index.tsx", 296]],
     "translation": "Atrás"
   },
+  "VCoEm+": {
+    "translation": "",
+    "message": "Back to login",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 105]]
+  },
+  "jSX4vw": {
+    "translation": "",
+    "message": "Back to members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 182]]
+  },
+  "azuf/e": {
+    "translation": "",
+    "message": "Back to notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 137]]
+  },
+  "IWTC0l": {
+    "translation": "",
+    "message": "Back to workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 102]]
+  },
   "KNKCTb": {
     "message": "Backlog",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 23]],
     "translation": "Pendientes"
+  },
+  "9kwf8d": {
+    "translation": "",
+    "message": "Ban",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 146],
+      ["src/views/admin/MemberDetail.tsx", 241]
+    ]
+  },
+  "VtTT7k": {
+    "translation": "",
+    "message": "Ban this user?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 144]]
+  },
+  "w4GrA7": {
+    "translation": "",
+    "message": "Banned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 257],
+      ["src/views/admin/Members.tsx", 134]
+    ]
   },
   "Vt50G1": {
     "message": "Basic Kanban",
@@ -862,7 +1201,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 58],
+      ["src/components/SettingsLayout.tsx", 63],
       ["src/views/boards/components/TemplateBoards.tsx", 68],
       ["src/views/settings/BillingSettings.tsx", 88]
     ],
@@ -874,6 +1213,34 @@
     "comments": [],
     "origin": [["src/views/settings/BillingSettings.tsx", 98]],
     "translation": "Portal de facturación"
+  },
+  "TBn8TI": {
+    "translation": "",
+    "message": "blocked by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 369]]
+  },
+  "++lIxB": {
+    "translation": "",
+    "message": "Blocked by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 57]]
+  },
+  "080QZf": {
+    "translation": "",
+    "message": "blocks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 367]]
+  },
+  "7s3WlU": {
+    "translation": "",
+    "message": "Blocks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 55]]
   },
   "4RoY9J": {
     "message": "Blog Post",
@@ -887,11 +1254,30 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 530],
-      ["src/views/card/index.tsx", 317],
+      ["src/views/admin/WorkspaceDetail.tsx", 149],
+      ["src/views/board/index.tsx", 596],
+      ["src/views/card/index.tsx", 227],
       ["src/views/public/board/index.tsx", 125]
     ],
     "translation": "Tablero"
+  },
+  "KpDzAl": {
+    "translation": "",
+    "message": "Board access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 218],
+      ["src/views/admin/MemberDetail.tsx", 408],
+      ["src/views/board/components/BoardAccessForm.tsx", 77]
+    ]
+  },
+  "9KDysO": {
+    "translation": "",
+    "message": "Board access granted",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 107]]
   },
   "YhvWXb": {
     "message": "Board analytics",
@@ -906,8 +1292,22 @@
     "message": "Board archived",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 46]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 51]],
     "translation": "Tablero archivado"
+  },
+  "tKo0Sh": {
+    "translation": "",
+    "message": "Board members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 124]]
+  },
+  "QPYIW+": {
+    "translation": "",
+    "message": "Board Members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardMembersButton.tsx", 25]]
   },
   "wewm3j": {
     "message": "Board name cannot exceed 100 characters",
@@ -943,7 +1343,7 @@
     "message": "Board unarchived",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 46]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 51]],
     "translation": "Tablero desarchivado"
   },
   "Xid3K6": {
@@ -965,6 +1365,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardDropdown.tsx", 111],
       ["src/views/board/components/UpdateBoardSlugButton.tsx", 82],
       ["src/views/public/board/index.tsx", 79]
     ],
@@ -999,7 +1400,11 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SideNavigation.tsx", 97],
+      ["src/components/SideNavigation.tsx", 109],
+      ["src/views/admin/Overview.tsx", 12],
+      ["src/views/admin/WorkspaceDetail.tsx", 124],
+      ["src/views/admin/WorkspaceDetail.tsx", 142],
+      ["src/views/admin/Workspaces.tsx", 58],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 73]
     ],
     "translation": "Tableros"
@@ -1010,6 +1415,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/BoardsList.tsx", 66]],
     "translation": "Los tableros que archives aparecerán aquí."
+  },
+  "KI/e4V": {
+    "translation": "",
+    "message": "Bot credentials",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 85]]
   },
   "ZDo4HN": {
     "message": "Brainstorming",
@@ -1032,13 +1444,20 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 64]],
     "translation": "Reporte de error"
   },
+  "FKAipz": {
+    "translation": "",
+    "message": "Callback URL:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 139]]
+  },
   "t6FvJH": {
     "message": "Can add comments",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 146],
-      ["src/views/settings/components/RolePermissions.tsx", 35]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 151],
+      ["src/views/settings/components/RolePermissions.tsx", 60]
     ],
     "translation": "Puede añadir comentarios"
   },
@@ -1048,7 +1467,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 131],
-      ["src/views/settings/components/RolePermissions.tsx", 20]
+      ["src/views/settings/components/RolePermissions.tsx", 40]
     ],
     "translation": "Puede crear tableros"
   },
@@ -1057,8 +1476,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 141],
-      ["src/views/settings/components/RolePermissions.tsx", 30]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 146],
+      ["src/views/settings/components/RolePermissions.tsx", 55]
     ],
     "translation": "Puede crear tarjetas"
   },
@@ -1067,10 +1486,20 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 136],
-      ["src/views/settings/components/RolePermissions.tsx", 25]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 141],
+      ["src/views/settings/components/RolePermissions.tsx", 50]
     ],
     "translation": "Puede crear listas"
+  },
+  "HyJW1N": {
+    "translation": "",
+    "message": "Can create templates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 136],
+      ["src/views/settings/components/RolePermissions.tsx", 45]
+    ]
   },
   "pXVFJy": {
     "message": "Can delete boards",
@@ -1078,7 +1507,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 133],
-      ["src/views/settings/components/RolePermissions.tsx", 22]
+      ["src/views/settings/components/RolePermissions.tsx", 42]
     ],
     "translation": "Puede eliminar tableros"
   },
@@ -1087,8 +1516,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 143],
-      ["src/views/settings/components/RolePermissions.tsx", 32]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 148],
+      ["src/views/settings/components/RolePermissions.tsx", 57]
     ],
     "translation": "Puede eliminar tarjetas"
   },
@@ -1097,8 +1526,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 148],
-      ["src/views/settings/components/RolePermissions.tsx", 37]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 153],
+      ["src/views/settings/components/RolePermissions.tsx", 62]
     ],
     "translation": "Puede eliminar comentarios"
   },
@@ -1107,10 +1536,20 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 138],
-      ["src/views/settings/components/RolePermissions.tsx", 27]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 143],
+      ["src/views/settings/components/RolePermissions.tsx", 52]
     ],
     "translation": "Puede eliminar listas"
+  },
+  "Y3wUrC": {
+    "translation": "",
+    "message": "Can delete templates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 138],
+      ["src/views/settings/components/RolePermissions.tsx", 47]
+    ]
   },
   "Cmudpi": {
     "message": "Can delete workspace",
@@ -1118,7 +1557,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 127],
-      ["src/views/settings/components/RolePermissions.tsx", 16]
+      ["src/views/settings/components/RolePermissions.tsx", 36]
     ],
     "translation": "Puede eliminar espacio de trabajo"
   },
@@ -1128,7 +1567,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 132],
-      ["src/views/settings/components/RolePermissions.tsx", 21]
+      ["src/views/settings/components/RolePermissions.tsx", 41]
     ],
     "translation": "Puede editar tableros"
   },
@@ -1137,8 +1576,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 142],
-      ["src/views/settings/components/RolePermissions.tsx", 31]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 147],
+      ["src/views/settings/components/RolePermissions.tsx", 56]
     ],
     "translation": "Puede editar tarjetas"
   },
@@ -1147,8 +1586,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 147],
-      ["src/views/settings/components/RolePermissions.tsx", 36]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 152],
+      ["src/views/settings/components/RolePermissions.tsx", 61]
     ],
     "translation": "Puede editar comentarios"
   },
@@ -1157,8 +1596,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 137],
-      ["src/views/settings/components/RolePermissions.tsx", 26]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 142],
+      ["src/views/settings/components/RolePermissions.tsx", 51]
     ],
     "translation": "Puede editar listas"
   },
@@ -1167,10 +1606,20 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 152],
-      ["src/views/settings/components/RolePermissions.tsx", 41]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 157],
+      ["src/views/settings/components/RolePermissions.tsx", 66]
     ],
     "translation": "Puede editar roles y permisos de miembros"
+  },
+  "m5JJVq": {
+    "translation": "",
+    "message": "Can edit templates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 137],
+      ["src/views/settings/components/RolePermissions.tsx", 46]
+    ]
   },
   "iLbjv+": {
     "message": "Can edit workspace",
@@ -1178,7 +1627,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 126],
-      ["src/views/settings/components/RolePermissions.tsx", 15]
+      ["src/views/settings/components/RolePermissions.tsx", 35]
     ],
     "translation": "Puede editar espacio de trabajo"
   },
@@ -1187,8 +1636,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 151],
-      ["src/views/settings/components/RolePermissions.tsx", 40]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 156],
+      ["src/views/settings/components/RolePermissions.tsx", 65]
     ],
     "translation": "Puede invitar miembros"
   },
@@ -1198,7 +1647,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 128],
-      ["src/views/settings/components/RolePermissions.tsx", 17]
+      ["src/views/settings/components/RolePermissions.tsx", 37]
     ],
     "translation": "Puede gestionar la configuración del espacio de trabajo"
   },
@@ -1207,8 +1656,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 153],
-      ["src/views/settings/components/RolePermissions.tsx", 42]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 158],
+      ["src/views/settings/components/RolePermissions.tsx", 67]
     ],
     "translation": "Puede eliminar miembros"
   },
@@ -1218,7 +1667,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 130],
-      ["src/views/settings/components/RolePermissions.tsx", 19]
+      ["src/views/settings/components/RolePermissions.tsx", 39]
     ],
     "translation": "Puede ver tableros"
   },
@@ -1227,8 +1676,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 140],
-      ["src/views/settings/components/RolePermissions.tsx", 29]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 145],
+      ["src/views/settings/components/RolePermissions.tsx", 54]
     ],
     "translation": "Puede ver tarjetas"
   },
@@ -1237,8 +1686,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 145],
-      ["src/views/settings/components/RolePermissions.tsx", 34]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 150],
+      ["src/views/settings/components/RolePermissions.tsx", 59]
     ],
     "translation": "Puede ver comentarios"
   },
@@ -1247,8 +1696,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 135],
-      ["src/views/settings/components/RolePermissions.tsx", 24]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 140],
+      ["src/views/settings/components/RolePermissions.tsx", 49]
     ],
     "translation": "Puede ver listas"
   },
@@ -1257,10 +1706,30 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 150],
-      ["src/views/settings/components/RolePermissions.tsx", 39]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 155],
+      ["src/views/settings/components/RolePermissions.tsx", 64]
     ],
     "translation": "Puede ver miembros"
+  },
+  "km83DQ": {
+    "translation": "",
+    "message": "Can view settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 160],
+      ["src/views/settings/components/RolePermissions.tsx", 69]
+    ]
+  },
+  "ZUxscD": {
+    "translation": "",
+    "message": "Can view templates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 135],
+      ["src/views/settings/components/RolePermissions.tsx", 44]
+    ]
   },
   "SNfg0e": {
     "message": "Can view workspace",
@@ -1268,7 +1737,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 125],
-      ["src/views/settings/components/RolePermissions.tsx", 14]
+      ["src/views/settings/components/RolePermissions.tsx", 34]
     ],
     "translation": "Puede ver el espacio de trabajo"
   },
@@ -1279,10 +1748,17 @@
     "origin": [
       ["src/components/DeleteLabelConfirmation.tsx", 49],
       ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 176],
+      ["src/views/admin/components/AddMemberModal.tsx", 153],
+      ["src/views/admin/components/AddMembershipModal.tsx", 149],
+      ["src/views/admin/components/ConfirmDialog.tsx", 40],
+      ["src/views/admin/components/InviteMemberModal.tsx", 279],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 318],
+      ["src/views/admin/NotificationEditor.tsx", 162],
       ["src/views/board/components/CardContextDuplicateModal.tsx", 267],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 44],
+      ["src/views/card/components/CardLinks.tsx", 259],
       ["src/views/card/components/Comment.tsx", 195],
-      ["src/views/card/components/DeleteCardConfirmation.tsx", 86],
+      ["src/views/card/components/DeleteCardConfirmation.tsx", 92],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 64],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 77],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 55],
@@ -1296,6 +1772,8 @@
       ["src/views/settings/components/DeleteAccountConfirmation.tsx", 88],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 75],
       ["src/views/settings/components/DeleteWorkspaceConfirmation.tsx", 98],
+      ["src/views/settings/components/RolePermissions.tsx", 374],
+      ["src/views/settings/components/RolePermissions.tsx", 433],
       ["src/views/settings/components/UpgradeToProConfirmation.tsx", 108]
     ],
     "translation": "Cancelar"
@@ -1304,8 +1782,22 @@
     "message": "Card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/index.tsx", 317]],
+    "origin": [["src/views/card/index.tsx", 227]],
     "translation": "Tarjeta"
+  },
+  "3wkdHQ": {
+    "translation": "",
+    "message": "Card created",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 65]]
+  },
+  "Y0l5JN": {
+    "translation": "",
+    "message": "Card deleted",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 83]]
   },
   "sU2uWc": {
     "message": "Card duplicated",
@@ -1316,13 +1808,28 @@
     ],
     "translation": "Tarjeta duplicada"
   },
+  "vLemks": {
+    "translation": "",
+    "message": "Card events",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 116]]
+  },
+  "wmwvU1": {
+    "translation": "",
+    "message": "Card moved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 77]]
+  },
   "fEY2vP": {
     "message": "Card not found",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/index.tsx", 376],
-      ["src/views/card/index.tsx", 413]
+      ["src/views/card/CardModal.tsx", 190],
+      ["src/views/card/index.tsx", 286],
+      ["src/views/card/index.tsx", 332]
     ],
     "translation": "Tarjeta no encontrada"
   },
@@ -1330,19 +1837,33 @@
     "message": "Card title",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 328]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 327]],
     "translation": "Título de la tarjeta"
+  },
+  "4630Pc": {
+    "translation": "",
+    "message": "Card updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 71]]
   },
   "rQXTmd": {
     "message": "Card URL copied to clipboard",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 308],
+      ["src/views/board/index.tsx", 356],
       ["src/views/card/components/Dropdown.tsx", 47],
       ["src/views/public/board/CardModal.tsx", 38]
     ],
     "translation": "URL de la tarjeta copiada al portapapeles"
+  },
+  "Ccpbzh": {
+    "translation": "",
+    "message": "Cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Overview.tsx", 13]]
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -1377,10 +1898,19 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 303],
-      ["src/views/card/components/ActivityList.tsx", 317]
+      ["src/views/card/components/ActivityList.tsx", 317],
+      ["src/views/card/components/ActivityList.tsx", 331]
     ],
     "translation": "cambió la fecha de vencimiento a <0>{formattedDate}</0>"
+  },
+  "L2uRGA": {
+    "translation": "",
+    "message": "changed the start date to <0>{formattedDate}</0>",
+    "placeholders": {
+      "formattedDate": ["formattedDate"]
+    },
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 353]]
   },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
@@ -1425,14 +1955,21 @@
     "translation": "Elige un plan"
   },
   "5EMoSo": {
-    "translation": "Elegir plan",
     "message": "Choose plan",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/views/members/components/InviteMemberForm.tsx", 336],
       ["src/views/settings/BillingSettings.tsx", 80]
-    ]
+    ],
+    "translation": "Elegir plan"
+  },
+  "C/nPxP": {
+    "translation": "",
+    "message": "Choose who in the workspace can access this board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 80]]
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -1485,14 +2022,32 @@
     ],
     "translation": "Haz clic en el enlace que hemos enviado a {magicLinkRecipient} para iniciar sesión."
   },
+  "b9Y4up": {
+    "translation": "",
+    "message": "Client ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 262]]
+  },
+  "4uVADI": {
+    "translation": "",
+    "message": "Client secret",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 268],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 119]
+    ]
+  },
   "yz7wBu": {
     "message": "Close",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/Dashboard.tsx", 281],
-      ["src/views/card/index.tsx", 367],
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 172],
+      ["src/components/Dashboard.tsx", 314],
+      ["src/views/card/CardModal.tsx", 181],
+      ["src/views/card/index.tsx", 277],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 179],
       ["src/views/settings/components/NewApiKeyModal.tsx", 136]
     ],
     "translation": "Cerrar"
@@ -1525,16 +2080,27 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/Integrations.tsx", 26],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 184],
       ["src/views/home/components/Features.tsx", 67],
       ["src/views/settings/components/UpgradeToProConfirmation.tsx", 88]
     ],
     "translation": "Próximamente"
+  },
+  "NgVWi5": {
+    "translation": "",
+    "message": "Comma-separated; defaults to openid,email,profile.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 284]]
   },
   "VbyRUy": {
     "message": "Comments",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/card/CardModal.tsx", 372],
+      ["src/views/card/index.tsx", 414],
       ["src/views/home/components/Features.tsx", 105],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 156]
     ],
@@ -1561,11 +2127,22 @@
     "origin": [["src/views/pricing/components/Pricing.tsx", 70]],
     "translation": "Control y propiedad completos:"
   },
+  "qqWcBV": {
+    "translation": "",
+    "message": "Completed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/components/Card.tsx", 95],
+      ["src/views/card/components/CardLinks.tsx", 179],
+      ["src/views/card/components/CompletionToggle.tsx", 74]
+    ]
+  },
   "Lt+ZP3": {
     "message": "completed a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 137]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 144]],
     "translation": "completó un elemento de la lista de verificación"
   },
   "29sSki": {
@@ -1574,7 +2151,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 249]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 263]],
     "translation": "completó el elemento de la lista de verificación <0>{0}</0>"
   },
   "tOZp9v": {
@@ -1583,6 +2160,13 @@
     "comments": [],
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 82]],
     "translation": "Roles de usuario y permisos configurables"
+  },
+  "YanN1V": {
+    "translation": "",
+    "message": "Configure instance-level integrations here, so connections can be managed from the UI rather than environment variables.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Integrations.tsx", 41]]
   },
   "t0dTPm": {
     "message": "Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.",
@@ -1598,6 +2182,27 @@
     "origin": [["src/views/settings/PermissionsSettings.tsx", 56]],
     "translation": "Configura qué acciones están permitidas para cada rol del espacio de trabajo. Estos permisos se aplican a todos los miembros con ese rol."
   },
+  "UuwnE7": {
+    "translation": "",
+    "message": "Configured in the database (managed here).",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 16]]
+  },
+  "QuEfM1": {
+    "translation": "",
+    "message": "Configured via environment variables.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 17]]
+  },
+  "7VpPHA": {
+    "translation": "",
+    "message": "Confirm",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 198]]
+  },
   "86XI28": {
     "message": "Confirm your email preferences:",
     "placeholders": {},
@@ -1610,6 +2215,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/auth/reset-password/index.tsx", 131],
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 188]
     ],
     "translation": "Confirma tu nueva contraseña"
@@ -1625,14 +2231,14 @@
     "message": "Connect GitHub",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 212]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 235]],
     "translation": "Conectar GitHub"
   },
   "nk7caK": {
     "message": "Connect Trello",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 162]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 185]],
     "translation": "Conectar Trello"
   },
   "sDLCvT": {
@@ -1646,15 +2252,29 @@
     "message": "Connect your GitHub account to import projects.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 191]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 214]],
     "translation": "Conecta tu cuenta de GitHub para importar proyectos."
   },
   "5eZwRW": {
     "message": "Connect your Trello account to import boards.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 149]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 172]],
     "translation": "Conecta tu cuenta de Trello para importar tableros."
+  },
+  "QHcLEN": {
+    "translation": "",
+    "message": "Connected",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 206]]
+  },
+  "5S4dlg": {
+    "translation": "",
+    "message": "Connected users",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 192]]
   },
   "jfC/xh": {
     "message": "Contact",
@@ -1705,16 +2325,19 @@
     "message": "Continue with ",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 442]],
+    "origin": [["src/components/AuthForm.tsx", 478]],
     "translation": "Continuar con "
   },
   "gkzAEM": {
     "message": "Continue with {0}",
     "placeholders": {
-      "0": ["key === \"oidc\" ? oidcProviderName : provider.name"]
+      "0": ["conn.name", "key === \"oidc\" ? oidcProviderName : provider.name"]
     },
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 360]],
+    "origin": [
+      ["src/components/AuthForm.tsx", 380],
+      ["src/components/AuthForm.tsx", 400]
+    ],
     "translation": "Continuar con {0}"
   },
   "va/3u1": {
@@ -1731,12 +2354,64 @@
     "origin": [["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 47]],
     "translation": "Convertir en enlace"
   },
+  "CDCA27": {
+    "translation": "",
+    "message": "Convert to project board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 152]]
+  },
+  "wJC0HZ": {
+    "translation": "",
+    "message": "Convert to regular board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 151]]
+  },
+  "zlZhb6": {
+    "translation": "",
+    "message": "Converted to a project board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 61]]
+  },
+  "Jglb3J": {
+    "translation": "",
+    "message": "Converted to a regular board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 62]]
+  },
+  "6V3Ea3": {
+    "translation": "",
+    "message": "Copied",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 89]]
+  },
+  "he3ygx": {
+    "translation": "",
+    "message": "Copy",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/MemberSecuritySection.tsx", 162],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 151]
+    ]
+  },
   "5RkSzq": {
     "message": "Copy board link",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/components/UpdateBoardSlugButton.tsx", 87]],
     "translation": "Copiar enlace del tablero"
+  },
+  "jfMmzD": {
+    "translation": "",
+    "message": "Copy board URL",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 141]]
   },
   "F0YmUY": {
     "message": "Copy card link",
@@ -1795,6 +2470,15 @@
     ],
     "translation": "Funciones principales"
   },
+  "0OFdqc": {
+    "translation": "",
+    "message": "Create \"{newCardTitle}\" and link it",
+    "placeholders": {
+      "newCardTitle": ["newCardTitle"]
+    },
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 326]]
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -1804,14 +2488,21 @@
     "origin": [["src/views/boards/components/NewBoardForm.tsx", 166]],
     "translation": "Crear {0}"
   },
+  "i4f+Gb": {
+    "translation": "",
+    "message": "Create a workspace to get started.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Dashboard.tsx", 255]]
+  },
   "vgdzLf": {
     "message": "Create another",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/components/LabelForm.tsx", 213],
-      ["src/views/board/components/NewCardForm.tsx", 527],
-      ["src/views/board/components/NewListForm.tsx", 141]
+      ["src/views/board/components/NewCardForm.tsx", 526],
+      ["src/views/board/components/NewListForm.tsx", 142]
     ],
     "translation": "Crear otro"
   },
@@ -1826,7 +2517,7 @@
     "message": "Create card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 537]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 536]],
     "translation": "Crear tarjeta"
   },
   "d33Usy": {
@@ -1835,6 +2526,13 @@
     "comments": [],
     "origin": [["src/views/card/components/NewChecklistForm.tsx", 135]],
     "translation": "Crear lista de verificación"
+  },
+  "O7sXbf": {
+    "translation": "",
+    "message": "Create connection",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 315]]
   },
   "zKY5xi": {
     "message": "Create invite link",
@@ -1854,7 +2552,7 @@
     "message": "Create list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewListForm.tsx", 153]],
+    "origin": [["src/views/board/components/NewListForm.tsx", 154]],
     "translation": "Crear lista"
   },
   "VKoDQD": {
@@ -1865,7 +2563,7 @@
     "comments": [],
     "origin": [
       ["src/views/boards/components/BoardsList.tsx", 80],
-      ["src/views/boards/index.tsx", 41]
+      ["src/views/boards/index.tsx", 48]
     ],
     "translation": "Crear nuevo {0}"
   },
@@ -1881,7 +2579,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/NewCardForm.tsx", 424],
+      ["src/views/board/components/NewCardForm.tsx", 423],
       ["src/views/card/components/LabelSelector.tsx", 101]
     ],
     "translation": "Crear nueva etiqueta"
@@ -1891,10 +2589,17 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 92],
-      ["src/views/board/index.tsx", 671]
+      ["src/views/board/index.tsx", 94],
+      ["src/views/board/index.tsx", 731]
     ],
     "translation": "Crear nueva lista"
+  },
+  "j710Ty": {
+    "translation": "",
+    "message": "Create role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 381]]
   },
   "A5hiCy": {
     "message": "Create template",
@@ -1915,8 +2620,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/components/Dashboard.tsx", 268],
       ["src/components/NewWorkspaceForm.tsx", 227],
-      ["src/components/WorkspaceMenu.tsx", 160]
+      ["src/components/WorkspaceMenu.tsx", 165]
     ],
     "translation": "Crear espacio de trabajo"
   },
@@ -1924,14 +2630,19 @@
     "message": "Created",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/WebhookList.tsx", 238]],
+    "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 132],
+      ["src/views/admin/WorkspaceDetail.tsx", 161],
+      ["src/views/admin/Workspaces.tsx", 61],
+      ["src/views/settings/components/WebhookList.tsx", 238]
+    ],
     "translation": "Creado"
   },
   "f8lDFq": {
     "message": "created the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 124]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 131]],
     "translation": "creó la tarjeta"
   },
   "J5nbej": {
@@ -2068,6 +2779,17 @@
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 104]],
     "translation": "Gestor de cuenta dedicado"
   },
+  "nBXcNO": {
+    "translation": "",
+    "message": "Default subject",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 168],
+      ["src/views/admin/NotificationEditor.tsx", 180],
+      ["src/views/admin/NotificationRules.tsx", 139]
+    ]
+  },
   "P8Cunr": {
     "message": "Default username",
     "placeholders": {},
@@ -2086,11 +2808,13 @@
       ["src/components/DeleteLabelConfirmation.tsx", 51],
       ["src/components/LabelForm.tsx", 228],
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 52],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 203],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 47],
-      ["src/views/card/components/DeleteCardConfirmation.tsx", 92],
+      ["src/views/card/components/DeleteCardConfirmation.tsx", 98],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 67],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 83],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 82],
+      ["src/views/settings/components/RolePermissions.tsx", 447],
       ["src/views/settings/components/WebhookList.tsx", 140]
     ],
     "translation": "Eliminar"
@@ -2110,7 +2834,7 @@
     "message": "Delete board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 136]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 186]],
     "translation": "Eliminar tablero"
   },
   "nabda1": {
@@ -2134,15 +2858,34 @@
     "message": "Delete list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/List.tsx", 147]],
+    "origin": [["src/views/board/components/List.tsx", 191]],
     "translation": "Eliminar lista"
+  },
+  "efjzvW": {
+    "translation": "",
+    "message": "Delete role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/settings/components/RolePermissions.tsx", 179],
+      ["src/views/settings/components/RolePermissions.tsx", 422]
+    ]
   },
   "DFjdv0": {
     "message": "Delete template",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 136]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 186]],
     "translation": "Eliminar plantilla"
+  },
+  "6AoPcb": {
+    "translation": "",
+    "message": "Delete the \"{0}\" role? Any members with this role will be reassigned to the Member role.",
+    "placeholders": {
+      "0": ["formatRoleLabel(role.name)"]
+    },
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 425]]
   },
   "snMaH4": {
     "message": "Delete webhook",
@@ -2168,14 +2911,14 @@
     "message": "deleted a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 134]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 141]],
     "translation": "eliminó una lista de verificación"
   },
   "W5r8Qh": {
     "message": "deleted a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 139]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 146]],
     "translation": "eliminó un elemento de la lista de verificación"
   },
   "BMkVQ3": {
@@ -2184,7 +2927,7 @@
       "0": ["truncate(fromTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 224]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 238]],
     "translation": "eliminó la lista de verificación <0>{0}</0>"
   },
   "CHZ1jC": {
@@ -2193,8 +2936,29 @@
       "0": ["truncate(fromTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 267]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 281]],
     "translation": "eliminó el elemento de la lista de verificación <0>{0}</0>"
+  },
+  "5HYWB0": {
+    "translation": "",
+    "message": "Department",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberEditForm.tsx", 87]]
+  },
+  "pfz+xn": {
+    "translation": "",
+    "message": "Dependencies & links",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 162]]
+  },
+  "Fxf4jq": {
+    "translation": "",
+    "message": "Description (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 367]]
   },
   "f8fH8W": {
     "message": "Design",
@@ -2203,18 +2967,39 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 45]],
     "translation": "Diseño"
   },
+  "QbALhR": {
+    "translation": "",
+    "message": "Directory (tenant) ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 135]]
+  },
+  "DoxhyO": {
+    "translation": "",
+    "message": "Disallow workspace creation",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 233]]
+  },
   "Odv3J6": {
     "message": "Disconnect GitHub",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 223]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 246]],
     "translation": "Desconectar GitHub"
+  },
+  "Uo5jQc": {
+    "translation": "",
+    "message": "Disconnect Teams",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 267]]
   },
   "YBBifR": {
     "message": "Disconnect Trello",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 177]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 200]],
     "translation": "Desconectar Trello"
   },
   "1sRmLC": {
@@ -2228,7 +3013,10 @@
     "message": "Display name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/AccountSettings.tsx", 36]],
+    "origin": [
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 225],
+      ["src/views/settings/AccountSettings.tsx", 36]
+    ],
     "translation": "Nombre para mostrar"
   },
   "MlyjJu": {
@@ -2306,9 +3094,11 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardAccessForm.tsx", 223],
       ["src/views/board/components/CardContextDueDateModal.tsx", 36],
       ["src/views/board/components/CardContextLabelsModal.tsx", 48],
       ["src/views/board/components/CardContextMembersModal.tsx", 68],
+      ["src/views/board/components/List.tsx", 137],
       ["src/views/boards/components/TemplateBoards.tsx", 17],
       ["src/views/boards/components/TemplateBoards.tsx", 23],
       ["src/views/boards/components/TemplateBoards.tsx", 29],
@@ -2317,6 +3107,13 @@
       ["src/views/boards/components/TemplateBoards.tsx", 61]
     ],
     "translation": "Hecho"
+  },
+  "Xn+lKN": {
+    "translation": "",
+    "message": "Done list: cards moved here are marked complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/List.tsx", 134]]
   },
   "R3FsF4": {
     "message": "Download failed",
@@ -2331,8 +3128,9 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/Filters.tsx", 171],
-      ["src/views/board/components/NewCardForm.tsx", 479],
-      ["src/views/card/index.tsx", 153]
+      ["src/views/board/components/NewCardForm.tsx", 478],
+      ["src/views/card/CardModal.tsx", 282],
+      ["src/views/card/index.tsx", 160]
     ],
     "translation": "Fecha de vencimiento"
   },
@@ -2383,6 +3181,34 @@
     ],
     "translation": "Duplicar tarjeta"
   },
+  "5MUqJ+": {
+    "translation": "",
+    "message": "duplicated by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 373]]
+  },
+  "BJttny": {
+    "translation": "",
+    "message": "Duplicated by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 63]]
+  },
+  "nhunt6": {
+    "translation": "",
+    "message": "duplicates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 371]]
+  },
+  "cheWPw": {
+    "translation": "",
+    "message": "Duplicates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 61]]
+  },
   "06EQqT": {
     "message": "Duplicating…",
     "placeholders": {},
@@ -2392,24 +3218,39 @@
     ],
     "translation": "Duplicando…"
   },
+  "ymv9ZH": {
+    "translation": "",
+    "message": "e.g. Company Entra ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 229]]
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 42],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 174],
+      ["src/views/admin/MemberDetail.tsx", 276],
       ["src/views/settings/components/WebhookList.tsx", 132]
     ],
     "translation": "Editar"
+  },
+  "N6j2JH": {
+    "translation": "",
+    "message": "Edit {0}",
+    "placeholders": {
+      "0": ["i18n._(meta.label)"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/NotificationRules.tsx", 144]]
   },
   "tIdipJ": {
     "message": "Edit board URL",
     "placeholders": {},
     "comments": [],
-    "origin": [
-      ["src/views/board/components/BoardDropdown.tsx", 105],
-      ["src/views/board/components/UpdateBoardSlugForm.tsx", 116]
-    ],
+    "origin": [["src/views/board/components/UpdateBoardSlugForm.tsx", 116]],
     "translation": "Editar URL del tablero"
   },
   "rF8SEQ": {
@@ -2418,6 +3259,13 @@
     "comments": [],
     "origin": [["src/views/card/components/Comment.tsx", 111]],
     "translation": "Editar comentario"
+  },
+  "nDekZG": {
+    "translation": "",
+    "message": "Edit connection",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 222]]
   },
   "dgr4Kq": {
     "message": "Edit label",
@@ -2431,10 +3279,17 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 162],
-      ["src/views/members/index.tsx", 236]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 169],
+      ["src/views/members/index.tsx", 248]
     ],
     "translation": "Editar permisos"
+  },
+  "bs+sVd": {
+    "translation": "",
+    "message": "Edit role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 358]]
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -2464,11 +3319,24 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 44]],
     "translation": "Editando"
   },
+  "uBAxNB": {
+    "translation": "",
+    "message": "Editor",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 267],
+      ["src/views/admin/components/MemberBoardScope.tsx", 75],
+      ["src/views/admin/components/MemberBoardScope.tsx", 101],
+      ["src/views/board/components/BoardAccessForm.tsx", 162],
+      ["src/views/board/components/BoardAccessForm.tsx", 200]
+    ]
+  },
   "b/LfJo": {
     "message": "email",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 443]],
+    "origin": [["src/components/AuthForm.tsx", 479]],
     "translation": "email"
   },
   "O3oNi5": {
@@ -2476,10 +3344,28 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 143],
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 140],
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 181],
+      ["src/views/admin/NotificationRules.tsx", 154],
       ["src/views/members/components/InviteMemberForm.tsx", 245],
       ["src/views/settings/AccountSettings.tsx", 43]
     ],
     "translation": "Email"
+  },
+  "v4watY": {
+    "translation": "",
+    "message": "Email a password reset link or set a temporary password for this user.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 105]]
+  },
+  "hswOxs": {
+    "translation": "",
+    "message": "Email domain (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 292]]
   },
   "aW3TOw": {
     "message": "Email notifications",
@@ -2503,6 +3389,125 @@
     "comments": [],
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 73]],
     "translation": "Visibilidad del email"
+  },
+  "JO1+oV": {
+    "translation": "",
+    "message": "Emails a card's assigned members when a comment is added.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 54]]
+  },
+  "nz5fbc": {
+    "translation": "",
+    "message": "Emails a member when they're @mentioned in a comment or description.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 60]]
+  },
+  "3mkjp8": {
+    "translation": "",
+    "message": "Emails a member when they're assigned a checklist task.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 48]]
+  },
+  "NkRixh": {
+    "translation": "",
+    "message": "Emails a member when they're assigned to a card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 36]]
+  },
+  "HYb0oI": {
+    "translation": "",
+    "message": "Emails a member when they're removed from a card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 42]]
+  },
+  "F/o6IT": {
+    "translation": "",
+    "message": "Emails a user when their workspace role changes.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 102]]
+  },
+  "EZdx/J": {
+    "translation": "",
+    "message": "Emails a user when they're added to a workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 90]]
+  },
+  "MvT3CK": {
+    "translation": "",
+    "message": "Emails a user when they're granted access to a restricted board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 108]]
+  },
+  "vZUk5w": {
+    "translation": "",
+    "message": "Emails a user when they're removed from a workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 96]]
+  },
+  "Yj6oU5": {
+    "translation": "",
+    "message": "Emails assigned members when a card is created.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 66]]
+  },
+  "BUi0YC": {
+    "translation": "",
+    "message": "Emails assigned members when a card is deleted.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 84]]
+  },
+  "YOzsfE": {
+    "translation": "",
+    "message": "Emails assigned members when a card is moved to another list.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 78]]
+  },
+  "C49HJA": {
+    "translation": "",
+    "message": "Emails assigned members when a card's title, description or due date changes.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 72]]
+  },
+  "jeVBnE": {
+    "translation": "",
+    "message": "Enable email and/or Microsoft Teams notifications for each event, and optionally override the subject line. These are the global defaults; individual workspaces can override them from the workspace's page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationRules.tsx", 96]]
+  },
+  "WcCYK1": {
+    "translation": "",
+    "message": "Enable Teams notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 150],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 159]
+    ]
+  },
+  "RxzN1M": {
+    "translation": "",
+    "message": "Enabled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 169],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 301],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 306]
+    ]
   },
   "bFREhu": {
     "message": "End of list",
@@ -2538,12 +3543,33 @@
     "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 131]],
     "translation": "Introduce un título personalizado"
   },
+  "s0AmK0": {
+    "translation": "",
+    "message": "Enter credentials below to manage the bot from here instead.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 90]]
+  },
   "rQRXo8": {
     "message": "Enter new secret to update",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/components/NewWebhookModal.tsx", 258]],
     "translation": "Ingrese el nuevo secreto para actualizar"
+  },
+  "2hO0G0": {
+    "translation": "",
+    "message": "Enter the bot's client secret",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 128]]
+  },
+  "ao/UQe": {
+    "translation": "",
+    "message": "Enter the client secret",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 278]]
   },
   "fR9laE": {
     "message": "Enter your current password",
@@ -2567,14 +3593,14 @@
     "message": "Enter your email address",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 407]],
+    "origin": [["src/components/AuthForm.tsx", 443]],
     "translation": "Introduce tu dirección de email"
   },
   "n9V+ps": {
     "message": "Enter your name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 395]],
+    "origin": [["src/components/AuthForm.tsx", 431]],
     "translation": "Introduce tu nombre"
   },
   "0StR7t": {
@@ -2582,6 +3608,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/auth/reset-password/index.tsx", 118],
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 174]
     ],
     "translation": "Introduce tu nueva contraseña"
@@ -2590,7 +3617,7 @@
     "message": "Enter your password",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 421]],
+    "origin": [["src/components/AuthForm.tsx", 457]],
     "translation": "Introduce tu contraseña"
   },
   "GpB8YV": {
@@ -2627,7 +3654,7 @@
     "message": "Error connecting GitHub",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 106]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 129]],
     "translation": "Error al conectar GitHub"
   },
   "cji2nM": {
@@ -2673,14 +3700,21 @@
     "message": "Error disconnecting GitHub",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 129]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 152]],
     "translation": "Error al desconectar GitHub"
+  },
+  "30h66a": {
+    "translation": "",
+    "message": "Error disconnecting Teams",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 89]]
   },
   "lKAvEd": {
     "message": "Error disconnecting Trello",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 86]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 109]],
     "translation": "Error al desconectar Trello"
   },
   "rarRW/": {
@@ -2854,8 +3888,15 @@
       "0": ["provider.at(0)?.toUpperCase() + provider.slice(1)"]
     },
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 296]],
+    "origin": [["src/components/AuthForm.tsx", 303]],
     "translation": "No se pudo iniciar sesión con {0}. Por favor, inténtalo de nuevo."
+  },
+  "oeF+HP": {
+    "translation": "",
+    "message": "Failed to sign in. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/AuthForm.tsx", 317]]
   },
   "5ntVtp": {
     "message": "Failed to test webhook",
@@ -2995,11 +4036,11 @@
     "translation": "Gratis"
   },
   "8LLt89": {
-    "translation": "Gratis (1 miembro)",
     "message": "Free (1 member)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/BillingSettings.tsx", 31]]
+    "origin": [["src/views/settings/BillingSettings.tsx", 31]],
+    "translation": "Gratis (1 miembro)"
   },
   "uP4V6I": {
     "message": "Free for everyone",
@@ -3014,7 +4055,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/InviteMemberForm.tsx", 307],
-      ["src/views/members/index.tsx", 303]
+      ["src/views/members/index.tsx", 317]
     ],
     "translation": "Plan gratuito"
   },
@@ -3057,6 +4098,13 @@
     "origin": [["src/providers/keyboard-shortcuts.tsx", 54]],
     "translation": "General"
   },
+  "ziAjHi": {
+    "translation": "",
+    "message": "Generate",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 159]]
+  },
   "ZDIydz": {
     "message": "Get started",
     "placeholders": {},
@@ -3094,7 +4142,7 @@
     "message": "Get started by creating a new list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 656]],
+    "origin": [["src/views/board/index.tsx", 716]],
     "translation": "Comienza creando una nueva lista"
   },
   "oW13KZ": {
@@ -3131,7 +4179,7 @@
     "comments": [],
     "origin": [
       ["src/views/home/components/Footer.tsx", 37],
-      ["src/views/settings/IntegrationsSettings.tsx", 186]
+      ["src/views/settings/IntegrationsSettings.tsx", 209]
     ],
     "translation": "GitHub"
   },
@@ -3139,15 +4187,24 @@
     "message": "GitHub connected",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 99]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 122]],
     "translation": "GitHub conectado"
   },
   "/bBVaD": {
     "message": "GitHub disconnected",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 122]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 145]],
     "translation": "GitHub desconectado"
+  },
+  "2GT3Hf": {
+    "translation": "",
+    "message": "Global",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 139]
+    ]
   },
   "7eMo+U": {
     "message": "Go Home",
@@ -3171,7 +4228,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SideNavigation.tsx", 105],
+      ["src/components/SideNavigation.tsx", 117],
       ["src/pages/404.tsx", 44]
     ],
     "translation": "Ir a tableros"
@@ -3187,21 +4244,21 @@
     "message": "Go to members",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SideNavigation.tsx", 129]],
+    "origin": [["src/components/SideNavigation.tsx", 143]],
     "translation": "Ir a miembros"
   },
   "1WuwiM": {
     "message": "Go to settings",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SideNavigation.tsx", 141]],
+    "origin": [["src/components/SideNavigation.tsx", 156]],
     "translation": "Ir a configuración"
   },
   "csFbe+": {
     "message": "Go to templates",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SideNavigation.tsx", 117]],
+    "origin": [["src/components/SideNavigation.tsx", 130]],
     "translation": "Ir a plantillas"
   },
   "SUvm1Y": {
@@ -3231,11 +4288,24 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "7LB4sZ": {
+    "translation": "",
+    "message": "Grant access to restricted boards. Workspace-access boards are open to all members.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 221]]
+  },
   "O1wAlQ": {
     "message": "Guest",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 215]],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 148],
+      ["src/views/admin/components/AddMembershipModal.tsx", 144],
+      ["src/views/admin/components/InviteMemberModal.tsx", 212],
+      ["src/views/admin/MemberDetail.tsx", 365],
+      ["src/views/admin/WorkspaceDetail.tsx", 291]
+    ],
     "translation": "Invitado"
   },
   "CB/NpV": {
@@ -3351,7 +4421,7 @@
     "message": "Import",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/index.tsx", 73]],
+    "origin": [["src/views/boards/index.tsx", 82]],
     "translation": "Importar"
   },
   "2MPcep": {
@@ -3435,7 +4505,10 @@
     "message": "Inactive",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/WebhookList.tsx", 106]],
+    "origin": [
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 101],
+      ["src/views/settings/components/WebhookList.tsx", 106]
+    ],
     "translation": "Inactivo"
   },
   "6mbe4b": {
@@ -3445,12 +4518,34 @@
     "origin": [["src/views/pricing/components/Pricing.tsx", 28]],
     "translation": "Individuales"
   },
+  "/FilKH": {
+    "translation": "",
+    "message": "Insert Placeholders",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 203]]
+  },
+  "VYlqoJ": {
+    "translation": "",
+    "message": "Instance admin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 249]]
+  },
+  "mVCFOu": {
+    "translation": "",
+    "message": "Instance admins can always create workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 220]]
+  },
   "nbfdhU": {
     "message": "Integrations",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 77],
+      ["src/components/AdminLayout.tsx", 42],
+      ["src/components/SettingsLayout.tsx", 82],
       ["src/views/home/components/Features.tsx", 121]
     ],
     "translation": "Integraciones"
@@ -3485,11 +4580,22 @@
     "origin": [["src/views/invite/index.tsx", 105]],
     "translation": "Invitación no válida"
   },
+  "oNCcm2": {
+    "translation": "",
+    "message": "Invitation sent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 99]]
+  },
   "MFKlMB": {
     "message": "Invite",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 322]],
+    "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 286],
+      ["src/views/admin/Members.tsx", 53],
+      ["src/views/members/index.tsx", 336]
+    ],
     "translation": "Invitar"
   },
   "KLJ4eD": {
@@ -3528,17 +4634,18 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 139],
       ["src/views/card/components/MemberSelector.tsx", 115],
       ["src/views/members/components/InviteMemberForm.tsx", 344]
     ],
     "translation": "Invitar miembro"
   },
   "M2zwdn": {
-    "translation": "Invitar miembros requiere un plan Team o Pro. Serás redirigido para actualizar tu espacio de trabajo.",
     "message": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/components/InviteMemberForm.tsx", 310]]
+    "origin": [["src/views/members/components/InviteMemberForm.tsx", 310]],
+    "translation": "Invitar miembros requiere un plan Team o Pro. Serás redirigido para actualizar tu espacio de trabajo."
   },
   "qPP4lD": {
     "message": "Inviting members requires a Team Plan. You'll be redirected to upgrade your workspace.",
@@ -3564,6 +4671,16 @@
     "comments": [],
     "origin": [["src/views/invite/index.tsx", 91]],
     "translation": "Unirse al espacio de trabajo | kan.bn"
+  },
+  "2gMuHR": {
+    "translation": "",
+    "message": "Joined",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 262],
+      ["src/views/admin/Members.tsx", 71]
+    ]
   },
   "wM8xd8": {
     "message": "Junior",
@@ -3610,8 +4727,9 @@
     "origin": [
       ["src/views/board/components/CardContextLabelsModal.tsx", 31],
       ["src/views/board/components/Filters.tsx", 155],
-      ["src/views/board/components/NewCardForm.tsx", 428],
-      ["src/views/card/index.tsx", 133]
+      ["src/views/board/components/NewCardForm.tsx", 427],
+      ["src/views/card/CardModal.tsx", 248],
+      ["src/views/card/index.tsx", 128]
     ],
     "translation": "Etiquetas"
   },
@@ -3684,12 +4802,33 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 96]],
     "translation": "Aprendizaje"
   },
+  "EPsiEX": {
+    "translation": "",
+    "message": "Leave blank to fall back to the built-in subject.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 184]]
+  },
+  "Ojysa/": {
+    "translation": "",
+    "message": "Leave blank to fall back to the built-in template. Placeholders like {{actorName}} are replaced when the email is sent.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 240]]
+  },
   "vifyyw": {
     "message": "Legal",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/home/components/Footer.tsx", 131]],
     "translation": "Legal"
+  },
+  "/I0OHJ": {
+    "translation": "",
+    "message": "Let users act on notifications directly from the Teams card (e.g. assign, comment, move). Requires bot SSO and an invoke handler.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 180]]
   },
   "iQmbPb": {
     "message": "License",
@@ -3733,13 +4872,28 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardDropdown.tsx", 110],
       ["src/views/board/components/UpdateBoardSlugButton.tsx", 80],
-      ["src/views/board/index.tsx", 306],
+      ["src/views/board/index.tsx", 354],
       ["src/views/card/components/Dropdown.tsx", 45],
       ["src/views/public/board/CardModal.tsx", 36],
       ["src/views/public/board/index.tsx", 77]
     ],
     "translation": "Enlace copiado"
+  },
+  "Yu2q+K": {
+    "translation": "",
+    "message": "Link type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 238]]
+  },
+  "Yl87rQ": {
+    "translation": "",
+    "message": "linked a card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 157]]
   },
   "2BBAbc": {
     "message": "List",
@@ -3747,7 +4901,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CardContextDuplicateModal.tsx", 117],
-      ["src/views/card/index.tsx", 124]
+      ["src/views/card/CardModal.tsx", 239],
+      ["src/views/card/index.tsx", 119]
     ],
     "translation": "Lista"
   },
@@ -3755,7 +4910,7 @@
     "message": "List name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewListForm.tsx", 129]],
+    "origin": [["src/views/board/components/NewListForm.tsx", 130]],
     "translation": "Nombre de la lista"
   },
   "h16FyT": {
@@ -3769,7 +4924,7 @@
     "message": "Load more activities",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 579]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 671]],
     "translation": "Cargar más actividades"
   },
   "0qyZ4b": {
@@ -3777,7 +4932,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 180]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 187]
     ],
     "translation": "Cargando permisos..."
   },
@@ -3785,8 +4940,22 @@
     "message": "Loading...",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 579]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 671]],
     "translation": "Cargando..."
+  },
+  "Pwqkdw": {
+    "translation": "",
+    "message": "Loading…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 89],
+      ["src/views/admin/components/AddMembershipModal.tsx", 89],
+      ["src/views/admin/components/InviteMemberModal.tsx", 170],
+      ["src/views/admin/components/InviteMemberModal.tsx", 226],
+      ["src/views/admin/Members.tsx", 82],
+      ["src/views/admin/Workspaces.tsx", 72]
+    ]
   },
   "N/bcWA": {
     "message": "Login | kan.bn",
@@ -3823,19 +4992,40 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 18]],
     "translation": "Prioridad baja"
   },
+  "hATHWi": {
+    "translation": "",
+    "message": "Lowercase slug; used in the callback URL and cannot be changed later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 234]]
+  },
   "JnWJXY": {
     "message": "magic link",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 443]],
+    "origin": [["src/components/AuthForm.tsx", 479]],
     "translation": "enlace mágico"
+  },
+  "ySllXD": {
+    "translation": "",
+    "message": "Make admin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 213]]
   },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 94]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 130]],
     "translation": "Crear plantilla"
+  },
+  "BOdM/3": {
+    "translation": "",
+    "message": "Manage access to restricted boards. Workspace-access boards are open to all workspace members.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberBoardScope.tsx", 149]]
   },
   "hB02vO": {
     "message": "Manage members",
@@ -3847,11 +5037,25 @@
     ],
     "translation": "Gestionar miembros"
   },
+  "S9p8th": {
+    "translation": "",
+    "message": "Mark as Done list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/List.tsx", 176]]
+  },
+  "SDF1oV": {
+    "translation": "",
+    "message": "Mark complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CompletionToggle.tsx", 74]]
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 138]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 145]],
     "translation": "marcó un elemento de la lista de verificación como incompleto"
   },
   "jl3aEJ": {
@@ -3860,8 +5064,15 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 258]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 272]],
     "translation": "marcó el elemento de la lista de verificación <0>{0}</0> como incompleto"
+  },
+  "7cuI7F": {
+    "translation": "",
+    "message": "marked the card complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 155]]
   },
   "vo2a+a": {
     "message": "Marketing",
@@ -3885,40 +5096,68 @@
     "translation": "Prioridad media"
   },
   "NwiNTb": {
-    "translation": "miembro",
     "message": "member",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/BillingSettings.tsx", 40]]
+    "origin": [["src/views/settings/BillingSettings.tsx", 40]],
+    "translation": "miembro"
   },
   "OvoEq7": {
     "message": "Member",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 55],
-      ["src/views/card/components/ActivityList.tsx", 88],
-      ["src/views/members/index.tsx", 214]
+      ["src/views/admin/components/AddMemberModal.tsx", 147],
+      ["src/views/admin/components/AddMembershipModal.tsx", 143],
+      ["src/views/admin/components/InviteMemberModal.tsx", 211],
+      ["src/views/admin/MemberDetail.tsx", 364],
+      ["src/views/admin/WorkspaceDetail.tsx", 290],
+      ["src/views/card/components/ActivityList.tsx", 56],
+      ["src/views/card/components/ActivityList.tsx", 95]
     ],
     "translation": "Miembro"
   },
+  "VjLOlk": {
+    "translation": "",
+    "message": "Member added",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 53],
+      ["src/views/admin/components/InviteMemberModal.tsx", 99]
+    ]
+  },
+  "deUR+U": {
+    "translation": "",
+    "message": "Member removed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 99],
+      ["src/views/admin/WorkspaceDetail.tsx", 66]
+    ]
+  },
   "GnG6Oy": {
-    "translation": "miembros",
     "message": "members",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/BillingSettings.tsx", 40]]
+    "origin": [["src/views/settings/BillingSettings.tsx", 40]],
+    "translation": "miembros"
   },
   "wlQNTg": {
     "message": "Members",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SideNavigation.tsx", 121],
+      ["src/components/AdminLayout.tsx", 34],
+      ["src/components/SideNavigation.tsx", 135],
+      ["src/views/admin/WorkspaceDetail.tsx", 203],
+      ["src/views/admin/Workspaces.tsx", 55],
       ["src/views/board/components/Filters.tsx", 147],
-      ["src/views/board/components/NewCardForm.tsx", 386],
-      ["src/views/card/index.tsx", 143],
-      ["src/views/members/index.tsx", 275],
+      ["src/views/board/components/NewCardForm.tsx", 385],
+      ["src/views/card/CardModal.tsx", 259],
+      ["src/views/card/index.tsx", 138],
+      ["src/views/members/index.tsx", 289],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 81]
     ],
     "translation": "Miembros"
@@ -3929,8 +5168,22 @@
       "0": ["workspace.name ?? t`Workspace`"]
     },
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 270]],
+    "origin": [["src/views/members/index.tsx", 284]],
     "translation": "Miembros | {0}"
+  },
+  "6et+m6": {
+    "translation": "",
+    "message": "Members with this role were moved to the Member role.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 405]]
+  },
+  "iaM74K": {
+    "translation": "",
+    "message": "Mention",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 59]]
   },
   "/bZzdR": {
     "message": "Mentions",
@@ -3940,6 +5193,34 @@
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 183]
     ],
     "translation": "Menciones"
+  },
+  "xDAtGP": {
+    "translation": "",
+    "message": "Message",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 192]]
+  },
+  "MxACj5": {
+    "translation": "",
+    "message": "Microsoft Teams",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 255]]
+  },
+  "nDLOSk": {
+    "translation": "",
+    "message": "Microsoft Teams is connected. You'll receive enabled notifications in Teams.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 264]]
+  },
+  "NYXzC9": {
+    "translation": "",
+    "message": "Microsoft Teams notifications have been disconnected.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 83]]
   },
   "hty0d5": {
     "message": "Monday",
@@ -3989,14 +5270,14 @@
       "1": ["truncate(toList)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 160]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 174]],
     "translation": "movió la tarjeta de <0>{0}</0> a <1>{1}</1>"
   },
   "T7LJic": {
     "message": "moved the card to another list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 127]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 134]],
     "translation": "movió la tarjeta a otra lista"
   },
   "uEGGDs": {
@@ -4012,12 +5293,20 @@
     "comments": [],
     "origin": [
       ["src/components/LabelForm.tsx", 135],
+      ["src/views/admin/components/MemberEditForm.tsx", 76],
       ["src/views/board/components/NewTemplateForm.tsx", 118],
       ["src/views/boards/components/NewBoardForm.tsx", 134],
       ["src/views/settings/components/NewWebhookModal.tsx", 227],
       ["src/views/settings/components/WebhookList.tsx", 214]
     ],
     "translation": "Nombre"
+  },
+  "27wOB8": {
+    "translation": "",
+    "message": "name@company.com",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 149]]
   },
   "UxKoFf": {
     "message": "Navigation",
@@ -4038,7 +5327,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/boards/index.tsx", 95],
+      ["src/views/boards/index.tsx", 104],
       ["src/views/home/components/Features.tsx", 73]
     ],
     "translation": "Nuevo"
@@ -4063,7 +5352,7 @@
     "message": "New card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 311]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 310]],
     "translation": "Nueva tarjeta"
   },
   "cWcxrL": {
@@ -4072,6 +5361,13 @@
     "comments": [],
     "origin": [["src/views/card/components/NewChecklistForm.tsx", 103]],
     "translation": "Nueva lista de verificación"
+  },
+  "ASnGmQ": {
+    "translation": "",
+    "message": "New comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 53]]
   },
   "WYwN1G": {
     "message": "New import",
@@ -4092,10 +5388,17 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/NewListForm.tsx", 113],
-      ["src/views/board/index.tsx", 620]
+      ["src/views/board/components/NewListForm.tsx", 114],
+      ["src/views/board/index.tsx", 678]
     ],
     "translation": "Nueva lista"
+  },
+  "lBUst1": {
+    "translation": "",
+    "message": "New OIDC connection",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 222]]
   },
   "+MdEsf": {
     "message": "New password is required",
@@ -4114,6 +5417,13 @@
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 36]
     ],
     "translation": "La nueva contraseña debe ser diferente de la contraseña actual"
+  },
+  "/NTSwh": {
+    "translation": "",
+    "message": "New role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 358]]
   },
   "G1Gw0v": {
     "message": "New template",
@@ -4150,6 +5460,13 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 50]],
     "translation": "Newsletter"
   },
+  "/dqduX": {
+    "translation": "",
+    "message": "Next page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AdminPagination.tsx", 42]]
+  },
   "HeFWjW": {
     "message": "Next Steps",
     "placeholders": {},
@@ -4166,6 +5483,13 @@
     "origin": [["src/views/boards/components/BoardsList.tsx", 63]],
     "translation": "No hay {0}"
   },
+  "aXFOuf": {
+    "translation": "",
+    "message": "No activity yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 580]]
+  },
   "tlhgDC": {
     "message": "No archived boards",
     "placeholders": {},
@@ -4177,8 +5501,22 @@
     "message": "No authentication methods are currently available",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 374]],
+    "origin": [["src/components/AuthForm.tsx", 410]],
     "translation": "No hay métodos de autenticación disponibles actualmente"
+  },
+  "kxzoKw": {
+    "translation": "",
+    "message": "No board members yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 129]]
+  },
+  "DhLN1b": {
+    "translation": "",
+    "message": "No boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 172]]
   },
   "2Bu8xj": {
     "message": "No boards found",
@@ -4186,6 +5524,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/ImportBoardsForm.tsx", 432]],
     "translation": "No se encontraron tableros"
+  },
+  "Mm72la": {
+    "translation": "",
+    "message": "No comments yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CommentsList.tsx", 185]]
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -4226,15 +5571,29 @@
     "message": "No lists",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 652]],
+    "origin": [["src/views/board/index.tsx", 712]],
     "translation": "Sin listas"
   },
   "fvLNDy": {
     "message": "No lists have been created yet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 657]],
+    "origin": [["src/views/board/index.tsx", 717]],
     "translation": "Aún no se han creado listas"
+  },
+  "qRyiNn": {
+    "translation": "",
+    "message": "No matching cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 313]]
+  },
+  "UwvrGq": {
+    "translation": "",
+    "message": "No members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 238]]
   },
   "i30J2U": {
     "message": "No projects found",
@@ -4242,6 +5601,20 @@
     "comments": [],
     "origin": [["src/views/boards/components/ImportBoardsForm.tsx", 283]],
     "translation": "No se encontraron proyectos"
+  },
+  "48mUFH": {
+    "translation": "",
+    "message": "No restricted boards in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 231]]
+  },
+  "RLcSOF": {
+    "translation": "",
+    "message": "No restricted boards in this workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberBoardScope.tsx", 158]]
   },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
@@ -4256,8 +5629,25 @@
     "message": "No roles found for this workspace yet.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 110]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 147]],
     "translation": "Aún no se encontraron roles para este espacio de trabajo."
+  },
+  "qpC74J": {
+    "translation": "",
+    "message": "No users found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 94],
+      ["src/views/admin/Members.tsx", 92]
+    ]
+  },
+  "Olk9nH": {
+    "translation": "",
+    "message": "No users have linked the Teams bot yet. Users connect by signing in with Microsoft, then messaging the Kan bot in Teams.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 231]]
   },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
@@ -4266,12 +5656,78 @@
     "origin": [["src/views/settings/components/WebhookList.tsx", 196]],
     "translation": "No hay webhooks configurados. Agregue un webhook para recibir notificaciones."
   },
+  "/XvL19": {
+    "translation": "",
+    "message": "No workspaces found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMembershipModal.tsx", 94],
+      ["src/views/admin/components/InviteMemberModal.tsx", 176],
+      ["src/views/admin/Workspaces.tsx", 82]
+    ]
+  },
+  "HsDKDC": {
+    "translation": "",
+    "message": "No workspaces yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Dashboard.tsx", 251]]
+  },
+  "qIbE8P": {
+    "translation": "",
+    "message": "Not a member of any workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 334],
+      ["src/views/admin/MemberDetail.tsx", 412]
+    ]
+  },
+  "m99IoZ": {
+    "translation": "",
+    "message": "Not configured.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 18]]
+  },
+  "h7jJsj": {
+    "translation": "",
+    "message": "Notification enabled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 155]]
+  },
+  "MW458X": {
+    "translation": "",
+    "message": "Notification saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 73]]
+  },
+  "iDNBZe": {
+    "translation": "",
+    "message": "Notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/AdminLayout.tsx", 37],
+      ["src/views/admin/WorkspaceDetail.tsx", 320]
+    ]
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 78]],
     "translation": "Oferta"
+  },
+  "M65eIa": {
+    "translation": "",
+    "message": "OIDC discovery URL",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 253]]
   },
   "QnzD50": {
     "message": "On-premise",
@@ -4310,11 +5766,18 @@
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 88]],
     "translation": "Una vez que elimines tu espacio de trabajo, no hay vuelta atrás. Esta acción no se puede deshacer."
   },
+  "+7m6tk": {
+    "translation": "",
+    "message": "Only board members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 115]]
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceMenu.tsx", 34]],
+    "origin": [["src/components/WorkspaceMenu.tsx", 38]],
     "translation": "Abrir menú de comandos"
   },
   "cFQEU/": {
@@ -4344,7 +5807,7 @@
     "message": "or",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 385]],
+    "origin": [["src/components/AuthForm.tsx", 421]],
     "translation": "o"
   },
   "ZqDqbi": {
@@ -4371,12 +5834,38 @@
     "origin": [["src/views/board/components/Filters.tsx", 112]],
     "translation": "Atrasado"
   },
+  "iCOVQO": {
+    "translation": "",
+    "message": "Override",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 204]
+    ]
+  },
+  "x/C2V8": {
+    "translation": "",
+    "message": "Override the global notification defaults for this workspace. \"Use global\" inherits the instance-wide setting.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 323]]
+  },
   "P6dJdq": {
     "message": "Overrides cleared",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/PermissionsSettings.tsx", 25]],
     "translation": "Anulaciones eliminadas"
+  },
+  "6/dCYd": {
+    "translation": "",
+    "message": "Overview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/AdminLayout.tsx", 32],
+      ["src/views/admin/MemberDetail.tsx", 275]
+    ]
   },
   "SPLN9O": {
     "message": "Own your data",
@@ -4399,12 +5888,26 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 82]],
     "translation": "Tiempo parcial"
   },
+  "Oam+5S": {
+    "translation": "",
+    "message": "Password & security",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 101]]
+  },
   "nG7mus": {
     "message": "Password already set",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 271]],
+    "origin": [["src/components/Dashboard.tsx", 304]],
     "translation": "Contraseña ya establecida"
+  },
+  "IA88GB": {
+    "translation": "",
+    "message": "Password authentication is disabled on this instance (NEXT_PUBLIC_ALLOW_CREDENTIALS).",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 106]]
   },
   "IrZaAn": {
     "message": "Password Changed",
@@ -4415,18 +5918,25 @@
     ],
     "translation": "Contraseña cambiada"
   },
+  "IxmVWx": {
+    "translation": "",
+    "message": "Password copied to clipboard.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 90]]
+  },
   "r6BgwX": {
     "message": "Password is required to login.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 263]],
+    "origin": [["src/components/AuthForm.tsx", 270]],
     "translation": "Se requiere contraseña para iniciar sesión."
   },
   "tTbref": {
     "message": "Password is required to sign up.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 262]],
+    "origin": [["src/components/AuthForm.tsx", 269]],
     "translation": "Se requiere contraseña para registrarse."
   },
   "vwGkYB": {
@@ -4434,9 +5944,24 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/auth/reset-password/index.tsx", 21],
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 23]
     ],
     "translation": "La contraseña debe tener al menos 8 caracteres"
+  },
+  "8hWLoE": {
+    "translation": "",
+    "message": "Password must be at least 8 characters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 167]]
+  },
+  "Hw2MHB": {
+    "translation": "",
+    "message": "Password set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 64]]
   },
   "Xlkxmi": {
     "message": "Password Set",
@@ -4447,11 +5972,19 @@
     ],
     "translation": "Contraseña Establecida"
   },
+  "ogtYkT": {
+    "translation": "",
+    "message": "Password updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 63]]
+  },
   "lpIMne": {
     "message": "Passwords do not match",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/auth/reset-password/index.tsx", 25],
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 30]
     ],
     "translation": "Las contraseñas no coinciden"
@@ -4460,7 +5993,7 @@
     "message": "Paused",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 222]],
+    "origin": [["src/views/members/index.tsx", 234]],
     "translation": "Pausado"
   },
   "UbYdrA": {
@@ -4477,7 +6010,7 @@
     "message": "Pending",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 222]],
+    "origin": [["src/views/members/index.tsx", 234]],
     "translation": "Pendiente"
   },
   "oVBq1w": {
@@ -4510,14 +6043,21 @@
     "message": "Permission",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 119]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 156]],
     "translation": "Permiso"
+  },
+  "Xpw8aE": {
+    "translation": "",
+    "message": "Permission updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 77]]
   },
   "9cDpsw": {
     "message": "Permissions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 53]],
+    "origin": [["src/components/SettingsLayout.tsx", 58]],
     "translation": "Permisos"
   },
   "Jgaz7E": {
@@ -4554,11 +6094,15 @@
     "translation": "Elige un plan para comenzar. Todos los planes de pago incluyen una prueba gratuita de 14 días."
   },
   "GdgCoi": {
-    "translation": "Plan",
     "message": "Plan",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/BillingSettings.tsx", 66]]
+    "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 117],
+      ["src/views/admin/Workspaces.tsx", 52],
+      ["src/views/settings/BillingSettings.tsx", 66]
+    ],
+    "translation": "Plan"
   },
   "Iqh0Uv": {
     "message": "Planned",
@@ -4591,6 +6135,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/auth/reset-password/index.tsx", 22],
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 25]
     ],
     "translation": "Por favor, confirma tu nueva contraseña"
@@ -4599,21 +6144,21 @@
     "message": "Please enter a valid email address",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 411]],
+    "origin": [["src/components/AuthForm.tsx", 447]],
     "translation": "Por favor, introduce una dirección de correo electrónico válida"
   },
   "CJ3zUq": {
     "message": "Please enter a valid name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 399]],
+    "origin": [["src/components/AuthForm.tsx", 435]],
     "translation": "Por favor, introduce un nombre válido"
   },
   "7b2yuC": {
     "message": "Please enter a valid password",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 426]],
+    "origin": [["src/components/AuthForm.tsx", 462]],
     "translation": "Por favor, introduce una contraseña válida"
   },
   "jEw0Mr": {
@@ -4648,41 +6193,45 @@
       ["src/components/DeleteLabelConfirmation.tsx", 26],
       ["src/components/FeedbackModal.tsx", 41],
       ["src/components/NewWorkspaceForm.tsx", 110],
-      ["src/views/board/components/BoardDropdown.tsx", 68],
-      ["src/views/board/components/NewCardForm.tsx", 193],
-      ["src/views/board/components/NewListForm.tsx", 79],
+      ["src/views/board/components/BoardDropdown.tsx", 83],
+      ["src/views/board/components/List.tsx", 74],
+      ["src/views/board/components/NewCardForm.tsx", 192],
+      ["src/views/board/components/NewListForm.tsx", 80],
       ["src/views/board/components/NewTemplateForm.tsx", 61],
       ["src/views/board/components/NewTemplateForm.tsx", 77],
       ["src/views/board/components/UpdateBoardSlugForm.tsx", 73],
       ["src/views/board/components/VisibilityButton.tsx", 57],
-      ["src/views/board/index.tsx", 218],
-      ["src/views/board/index.tsx", 274],
+      ["src/views/board/index.tsx", 254],
+      ["src/views/board/index.tsx", 322],
       ["src/views/boards/components/ImportBoardsForm.tsx", 243],
       ["src/views/boards/components/ImportBoardsForm.tsx", 395],
       ["src/views/card/components/AttachmentThumbnails.tsx", 74],
-      ["src/views/card/components/ChecklistItemRow.tsx", 67],
-      ["src/views/card/components/ChecklistItemRow.tsx", 95],
+      ["src/views/card/components/CardLinks.tsx", 113],
+      ["src/views/card/components/ChecklistItemMemberSelector.tsx", 72],
+      ["src/views/card/components/ChecklistItemRow.tsx", 106],
+      ["src/views/card/components/ChecklistItemRow.tsx", 134],
       ["src/views/card/components/ChecklistNameInput.tsx", 47],
-      ["src/views/card/components/Checklists.tsx", 81],
+      ["src/views/card/components/Checklists.tsx", 85],
       ["src/views/card/components/Comment.tsx", 93],
-      ["src/views/card/components/DeleteCardConfirmation.tsx", 52],
+      ["src/views/card/components/CompletionToggle.tsx", 43],
+      ["src/views/card/components/DeleteCardConfirmation.tsx", 53],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 38],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 46],
-      ["src/views/card/components/DueDateSelector.tsx", 64],
+      ["src/views/card/components/DueDateSelector.tsx", 79],
       ["src/views/card/components/LabelSelector.tsx", 75],
       ["src/views/card/components/ListSelector.tsx", 55],
       ["src/views/card/components/MemberSelector.tsx", 82],
       ["src/views/card/components/NewChecklistForm.tsx", 71],
-      ["src/views/card/components/NewChecklistItemForm.tsx", 90],
+      ["src/views/card/components/NewChecklistItemForm.tsx", 95],
       ["src/views/card/components/NewCommentForm.tsx", 37],
-      ["src/views/card/index.tsx", 232],
-      ["src/views/card/index.tsx", 245],
+      ["src/views/card/useCardEditor.ts", 78],
+      ["src/views/card/useCardEditor.ts", 91],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 28],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 42],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 65],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 93],
       ["src/views/members/components/InviteMemberForm.tsx", 99],
-      ["src/views/members/index.tsx", 66],
+      ["src/views/members/index.tsx", 80],
       ["src/views/onboarding/workspace-details/index.tsx", 119],
       ["src/views/onboarding/workspace-details/index.tsx", 168],
       ["src/views/settings/components/Avatar.tsx", 200],
@@ -4707,6 +6256,13 @@
     ],
     "translation": "Por favor, inténtalo de nuevo más tarde."
   },
+  "wCrU7D": {
+    "translation": "",
+    "message": "Please try again, or copy the URL from your browser.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 118]]
+  },
   "fuwKpE": {
     "message": "Please try again.",
     "placeholders": {},
@@ -4714,7 +6270,7 @@
     "origin": [
       ["src/views/board/components/CardContextDuplicateModal.tsx", 76],
       ["src/views/board/components/CardContextMoveListModal.tsx", 42],
-      ["src/views/board/index.tsx", 315],
+      ["src/views/board/index.tsx", 363],
       ["src/views/card/components/Dropdown.tsx", 54],
       ["src/views/card/components/Dropdown.tsx", 73],
       ["src/views/public/board/CardModal.tsx", 45],
@@ -4730,6 +6286,13 @@
       ["src/views/board/components/CardContextDuplicateModal.tsx", 193]
     ],
     "translation": "Posición en la lista (0 = primero, dejar vacío para el final)"
+  },
+  "aHKcKc": {
+    "translation": "",
+    "message": "Previous page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AdminPagination.tsx", 33]]
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -4786,7 +6349,7 @@
     "message": "Pro Plan",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 300]],
+    "origin": [["src/views/members/index.tsx", 314]],
     "translation": "Plan Pro"
   },
   "Qtzfdk": {
@@ -4795,6 +6358,13 @@
     "comments": [],
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 294]],
     "translation": "Plan Pro ∞"
+  },
+  "vERlcd": {
+    "translation": "",
+    "message": "Profile",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberEditForm.tsx", 71]]
   },
   "0rPv1T": {
     "message": "Profile image updated",
@@ -4809,6 +6379,48 @@
     "comments": [],
     "origin": [["src/views/settings/AccountSettings.tsx", 30]],
     "translation": "Foto de perfil"
+  },
+  "srPuxS": {
+    "translation": "",
+    "message": "Profile updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberEditForm.tsx", 41]]
+  },
+  "kx7EfK": {
+    "translation": "",
+    "message": "Project fields and the Timeline view are now available.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 64]]
+  },
+  "o7ml/R": {
+    "translation": "",
+    "message": "Project fields and the Timeline view are now hidden.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 65]]
+  },
+  "+z9xdk": {
+    "translation": "",
+    "message": "Promote",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 132]]
+  },
+  "3J9bVZ": {
+    "translation": "",
+    "message": "Promote to instance admin?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 130]]
+  },
+  "mc1Ldi": {
+    "translation": "",
+    "message": "Provider id",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 233]]
   },
   "7d1a0d": {
     "message": "Public",
@@ -4845,6 +6457,13 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 96]],
     "translation": "Victoria rápida"
   },
+  "jPSk57": {
+    "translation": "",
+    "message": "Reason (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 445]]
+  },
   "6EWT6T": {
     "message": "Recruitment",
     "placeholders": {},
@@ -4852,12 +6471,33 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 73]],
     "translation": "Reclutamiento"
   },
+  "H34HUq": {
+    "translation": "",
+    "message": "Register this redirect URI at your IdP:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 247]]
+  },
   "ekCRTP": {
     "message": "Rejected",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 35]],
     "translation": "Rechazado"
+  },
+  "gypU1r": {
+    "translation": "",
+    "message": "relates to",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 375]]
+  },
+  "e1uM3O": {
+    "translation": "",
+    "message": "Relates to",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 59]]
   },
   "qlAIQ1": {
     "message": "Remote",
@@ -4871,22 +6511,74 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/MemberBoardScope.tsx", 89],
+      ["src/views/admin/MemberDetail.tsx", 161],
+      ["src/views/admin/MemberDetail.tsx", 384],
+      ["src/views/admin/WorkspaceDetail.tsx", 308],
+      ["src/views/admin/WorkspaceDetail.tsx", 333],
+      ["src/views/board/components/BoardAccessForm.tsx", 175],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 58]
     ],
     "translation": "Eliminar"
+  },
+  "OkoR6N": {
+    "translation": "",
+    "message": "Remove {0}?",
+    "placeholders": {
+      "0": ["removeTarget.label"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 331]]
+  },
+  "kL4wuJ": {
+    "translation": "",
+    "message": "Remove access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 139]]
+  },
+  "ffL5Y0": {
+    "translation": "",
+    "message": "Remove admin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 213]]
+  },
+  "oWLxbV": {
+    "translation": "",
+    "message": "Remove from {0}?",
+    "placeholders": {
+      "0": ["dialog.workspaceName"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 159]]
   },
   "T/pF0Z": {
     "message": "Remove from favorites",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 124]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 174]],
     "translation": "Eliminar de favoritos"
+  },
+  "OnOAZT": {
+    "translation": "",
+    "message": "Remove instance admin access?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 137]]
+  },
+  "484LKL": {
+    "translation": "",
+    "message": "Remove link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 203]]
   },
   "99VIgC": {
     "message": "Remove member",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 245]],
+    "origin": [["src/views/members/index.tsx", 257]],
     "translation": "Eliminar miembro"
   },
   "BZkYSt": {
@@ -4896,28 +6588,35 @@
       "labelList": ["labelList"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 116]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 123]],
     "translation": "eliminó {0} etiquetas: <0>{labelList}</0>"
+  },
+  "06h0Pa": {
+    "translation": "",
+    "message": "removed a card link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 158]]
   },
   "kQwvU8": {
     "message": "removed a label from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 129]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 136]],
     "translation": "eliminó una etiqueta de la tarjeta"
   },
   "uck1tz": {
     "message": "removed a member from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 131]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 138]],
     "translation": "eliminó un miembro de la tarjeta"
   },
   "KEim/+": {
     "message": "removed an attachment",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 141]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 148]],
     "translation": "eliminó un adjunto"
   },
   "zwTiVn": {
@@ -4926,15 +6625,29 @@
       "0": ["truncate(filename)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 288]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 302]],
     "translation": "eliminó un adjunto <0>{0}</0>"
+  },
+  "HG27F3": {
+    "translation": "",
+    "message": "Removed from a card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 41]]
   },
   "Qh7QmR": {
     "message": "Removed from favorites",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 57]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 72]],
     "translation": "Eliminado de favoritos"
+  },
+  "EbAx3L": {
+    "translation": "",
+    "message": "Removed from workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 95]]
   },
   "YVT40D": {
     "message": "removed label <0>{0}</0>",
@@ -4942,24 +6655,48 @@
       "0": ["truncate(label)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 200]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 214]],
     "translation": "eliminó la etiqueta <0>{0}</0>"
+  },
+  "0euW7L": {
+    "translation": "",
+    "message": "removed link: {relation} <0>{cardTitle}</0>",
+    "placeholders": {
+      "relation": ["relation"],
+      "cardTitle": ["cardTitle"]
+    },
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 384]]
   },
   "aHRWVI": {
     "message": "removed the due date",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 144],
-      ["src/views/card/components/ActivityList.tsx", 324]
+      ["src/views/card/components/ActivityList.tsx", 151],
+      ["src/views/card/components/ActivityList.tsx", 338]
     ],
     "translation": "eliminó la fecha de vencimiento"
+  },
+  "4kgcyZ": {
+    "translation": "",
+    "message": "removed the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 154]]
+  },
+  "9Rieyw": {
+    "translation": "",
+    "message": "Rename role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 169]]
   },
   "NypLoL": {
     "message": "renamed a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 133]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 140]],
     "translation": "renombró una lista de verificación"
   },
   "3ZjRJY": {
@@ -4968,7 +6705,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 216]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 230]],
     "translation": "renombró la lista de verificación <0>{0}</0>"
   },
   "NH54UR": {
@@ -4977,8 +6714,15 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 240]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 254]],
     "translation": "renombró el elemento de la lista de verificación a <0>{0}</0>"
+  },
+  "2RErHX": {
+    "translation": "",
+    "message": "reopened the card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 156]]
   },
   "Yx0Ud8": {
     "message": "Requested",
@@ -4997,14 +6741,42 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 89]],
     "translation": "Investigación"
   },
+  "wJZvNq": {
+    "translation": "",
+    "message": "Reset email sent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 47]]
+  },
+  "RfwZxd": {
+    "translation": "",
+    "message": "Reset password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 149]]
+  },
+  "S57AHL": {
+    "translation": "",
+    "message": "Reset password | kan.bn",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 82]]
+  },
   "e4hPSt": {
     "message": "Reset to role defaults",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 245]
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 252]
     ],
     "translation": "Restablecer a valores predeterminados del rol"
+  },
+  "slOprG": {
+    "translation": "",
+    "message": "Reset your password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 92]]
   },
   "FmN5me": {
     "message": "Resolution",
@@ -5019,6 +6791,16 @@
     "comments": [],
     "origin": [["src/views/home/components/Footer.tsx", 114]],
     "translation": "Recursos"
+  },
+  "rNDhLF": {
+    "translation": "",
+    "message": "Restricted",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 186],
+      ["src/views/board/components/BoardAccessForm.tsx", 110]
+    ]
   },
   "5k0NLb": {
     "message": "Review",
@@ -5043,14 +6825,49 @@
     "message": "Role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 344]],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 139],
+      ["src/views/admin/components/AddMembershipModal.tsx", 135],
+      ["src/views/admin/MemberDetail.tsx", 247],
+      ["src/views/admin/MemberDetail.tsx", 317],
+      ["src/views/admin/Members.tsx", 65],
+      ["src/views/admin/WorkspaceDetail.tsx", 221],
+      ["src/views/members/index.tsx", 358]
+    ],
     "translation": "Rol"
+  },
+  "Egotu0": {
+    "translation": "",
+    "message": "Role created",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 297]]
+  },
+  "191uYD": {
+    "translation": "",
+    "message": "Role deleted",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 404]]
+  },
+  "iSfzXo": {
+    "translation": "",
+    "message": "Role name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 362]]
   },
   "jQ6I8X": {
     "message": "Role updated",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 58]],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 71],
+      ["src/views/admin/MemberDetail.tsx", 92],
+      ["src/views/admin/WorkspaceDetail.tsx", 55],
+      ["src/views/members/index.tsx", 72],
+      ["src/views/settings/components/RolePermissions.tsx", 316]
+    ],
     "translation": "Rol actualizado"
   },
   "RzxgOE": {
@@ -5091,8 +6908,10 @@
     "comments": [],
     "origin": [
       ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 183],
+      ["src/views/admin/NotificationEditor.tsx", 165],
       ["src/views/card/components/Comment.tsx", 202],
-      ["src/views/settings/components/Avatar.tsx", 290]
+      ["src/views/settings/components/Avatar.tsx", 290],
+      ["src/views/settings/components/RolePermissions.tsx", 381]
     ],
     "translation": "Guardar"
   },
@@ -5100,7 +6919,12 @@
     "message": "Save changes",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 344]],
+    "origin": [
+      ["src/views/admin/components/MemberEditForm.tsx", 110],
+      ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 315],
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 166],
+      ["src/views/settings/components/NewWebhookModal.tsx", 344]
+    ],
     "translation": "Guardar cambios"
   },
   "MdwUGG": {
@@ -5109,6 +6933,20 @@
     "comments": [],
     "origin": [["src/views/home/components/Features.tsx", 116]],
     "translation": "Ahorra tiempo con plantillas de tableros reutilizables."
+  },
+  "NFixwq": {
+    "translation": "",
+    "message": "SCIM provisioning",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Integrations.tsx", 67]]
+  },
+  "N/rFzD": {
+    "translation": "",
+    "message": "Scopes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 283]]
   },
   "cOh+MI": {
     "message": "Screening",
@@ -5124,12 +6962,51 @@
     "origin": [["src/components/CommandPallette.tsx", 105]],
     "translation": "Buscar tableros y tarjetas..."
   },
+  "Bw5X+M": {
+    "translation": "",
+    "message": "Search by name or email",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Members.tsx", 45]]
+  },
+  "wu2MpS": {
+    "translation": "",
+    "message": "Search cards by title or number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 254]]
+  },
+  "vY0WLo": {
+    "translation": "",
+    "message": "Search users",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AddMemberModal.tsx", 81]]
+  },
+  "S2BNQs": {
+    "translation": "",
+    "message": "Search workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMembershipModal.tsx", 81],
+      ["src/views/admin/components/InviteMemberModal.tsx", 162],
+      ["src/views/admin/Workspaces.tsx", 39]
+    ]
+  },
+  "SBTElJ": {
+    "translation": "",
+    "message": "Searching…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 273]]
+  },
   "MpFIca": {
-    "translation": "puestos",
     "message": "seats",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 311]]
+    "origin": [["src/views/members/index.tsx", 325]],
+    "translation": "puestos"
   },
   "e1v+J3": {
     "message": "Secret (optional)",
@@ -5169,6 +7046,20 @@
       ["src/views/board/components/CardContextDuplicateModal.tsx", 131]
     ],
     "translation": "Seleccionar una lista"
+  },
+  "KaUASG": {
+    "translation": "",
+    "message": "Select a member…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 187]]
+  },
+  "z9xdHh": {
+    "translation": "",
+    "message": "Select a tab",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/AdminLayout.tsx", 78]]
   },
   "wgNoIs": {
     "message": "Select all",
@@ -5212,7 +7103,7 @@
     "message": "self-assigned the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 169]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 183]],
     "translation": "se autoasignó la tarjeta"
   },
   "RoafuO": {
@@ -5221,6 +7112,13 @@
     "comments": [],
     "origin": [["src/components/FeedbackModal.tsx", 116]],
     "translation": "Enviar comentarios"
+  },
+  "Gf+iQp": {
+    "translation": "",
+    "message": "Send reset email",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 116]]
   },
   "eus61c": {
     "message": "Send test",
@@ -5243,6 +7141,13 @@
     "origin": [["src/views/settings/AccountSettings.tsx", 93]],
     "translation": "Establece una contraseña para habilitar el inicio de sesión con contraseña."
   },
+  "GZFvw+": {
+    "translation": "",
+    "message": "Set a temporary password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 133]]
+  },
   "8AbRER": {
     "message": "Set due date",
     "placeholders": {},
@@ -5250,9 +7155,16 @@
     "origin": [
       ["src/views/board/components/CardContextDueDateModal.tsx", 20],
       ["src/views/board/components/CardContextMenu.tsx", 56],
-      ["src/views/card/components/DueDateSelector.tsx", 121]
+      ["src/views/card/components/DueDateSelector.tsx", 136]
     ],
     "translation": "Establecer fecha de vencimiento"
+  },
+  "b5DFtH": {
+    "translation": "",
+    "message": "Set password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 135]]
   },
   "2gHjVM": {
     "message": "Set Password",
@@ -5266,12 +7178,33 @@
     ],
     "translation": "Establecer Contraseña"
   },
+  "bPoqDk": {
+    "translation": "",
+    "message": "Set start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/DueDateSelector.tsx", 136]]
+  },
+  "XQ9dQp": {
+    "translation": "",
+    "message": "Set temporary password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 126]]
+  },
   "Eit43O": {
     "message": "set the due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 142]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 149]],
     "translation": "estableció la fecha de vencimiento"
+  },
+  "9uhBXt": {
+    "translation": "",
+    "message": "set the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 152]]
   },
   "JjEJSy": {
     "message": "Set up your workspace",
@@ -5285,8 +7218,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 102],
-      ["src/components/SideNavigation.tsx", 133]
+      ["src/components/SettingsLayout.tsx", 109],
+      ["src/components/SideNavigation.tsx", 148]
     ],
     "translation": "Configuración"
   },
@@ -5315,7 +7248,7 @@
     "message": "Settings | Integrations",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 138]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 161]],
     "translation": "Configuración | Integraciones"
   },
   "F/FPk/": {
@@ -5346,6 +7279,17 @@
     "origin": [["src/components/UserMenu.tsx", 187]],
     "translation": "Atajos"
   },
+  "Zc8VH2": {
+    "translation": "",
+    "message": "Showing {from}–{to} of {total}",
+    "placeholders": {
+      "from": ["from"],
+      "to": ["to"],
+      "total": ["total"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/components/AdminPagination.tsx", 28]]
+  },
   "5lWFkC": {
     "message": "Sign in",
     "placeholders": {},
@@ -5361,13 +7305,13 @@
     "translation": "Iniciar sesión"
   },
   "jbGGzf": {
-    "translation": "Inicia sesión o crea una cuenta para activar tu licencia de {partnerName}",
     "message": "Sign in or create an account to activate your {partnerName} license",
     "placeholders": {
       "partnerName": ["partnerName"]
     },
     "comments": [],
-    "origin": [["src/pages/partner/activate.tsx", 62]]
+    "origin": [["src/pages/partner/activate.tsx", 62]],
+    "translation": "Inicia sesión o crea una cuenta para activar tu licencia de {partnerName}"
   },
   "4dGN6E": {
     "message": "Sign in or create an account to activate your license",
@@ -5421,7 +7365,7 @@
     "message": "Sign up with ",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 442]],
+    "origin": [["src/components/AuthForm.tsx", 478]],
     "translation": "Registrarse con "
   },
   "m2nk0i": {
@@ -5449,6 +7393,13 @@
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 291]
     ],
     "translation": "SLA"
+  },
+  "L85WcV": {
+    "translation": "",
+    "message": "Slug",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 111]]
   },
   "4Revpc": {
     "message": "Small",
@@ -5517,16 +7468,26 @@
     ],
     "translation": "Iniciar prueba gratuita de 14 días"
   },
+  "WAjFYI": {
+    "translation": "",
+    "message": "Start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/CardModal.tsx", 271],
+      ["src/views/card/index.tsx", 149]
+    ]
+  },
   "4+JaWo": {
-    "translation": "Iniciar prueba gratuita",
     "message": "Start free trial",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SideNavigation.tsx", 225],
-      ["src/components/SideNavigation.tsx", 226],
-      ["src/components/SideNavigation.tsx", 236]
-    ]
+      ["src/components/SideNavigation.tsx", 273],
+      ["src/components/SideNavigation.tsx", 274],
+      ["src/components/SideNavigation.tsx", 284]
+    ],
+    "translation": "Iniciar prueba gratuita"
   },
   "Y8yzGg": {
     "message": "Start free. Upgrade as your team grows. No hidden fees, no contracts.",
@@ -5539,8 +7500,21 @@
     "message": "Status",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/WebhookList.tsx", 232]],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 254],
+      ["src/views/admin/MemberDetail.tsx", 320],
+      ["src/views/admin/WorkspaceDetail.tsx", 158],
+      ["src/views/admin/WorkspaceDetail.tsx", 224],
+      ["src/views/settings/components/WebhookList.tsx", 232]
+    ],
     "translation": "Estado"
+  },
+  "UJmAAK": {
+    "translation": "",
+    "message": "Subject",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 173]]
   },
   "WYDptz": {
     "message": "Subscription Required",
@@ -5554,8 +7528,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AuthForm.tsx", 220],
-      ["src/components/AuthForm.tsx", 237]
+      ["src/components/AuthForm.tsx", 227],
+      ["src/components/AuthForm.tsx", 244]
     ],
     "translation": "Éxito"
   },
@@ -5614,7 +7588,7 @@
     "comments": [],
     "origin": [
       ["src/views/members/components/InviteMemberForm.tsx", 294],
-      ["src/views/members/index.tsx", 302]
+      ["src/views/members/index.tsx", 316]
     ],
     "translation": "Plan de equipo"
   },
@@ -5623,19 +7597,36 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 141],
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 191],
+      ["src/views/admin/NotificationRules.tsx", 162],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 332],
       ["src/views/pricing/components/Pricing.tsx", 46],
       ["src/views/pricing/components/PricingTiers.tsx", 47]
     ],
     "translation": "Equipos"
   },
+  "kJ+DhN": {
+    "translation": "",
+    "message": "Teams disconnected",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 82]]
+  },
+  "CoxEW7": {
+    "translation": "",
+    "message": "Teams settings saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 46]]
+  },
   "/K2CvV": {
     "message": "Template",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 530],
-      ["src/views/board/index.tsx", 566]
+      ["src/views/board/index.tsx", 596],
+      ["src/views/board/index.tsx", 632]
     ],
     "translation": "Plantilla"
   },
@@ -5672,10 +7663,17 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SideNavigation.tsx", 109],
+      ["src/components/SideNavigation.tsx", 122],
       ["src/views/home/components/Features.tsx", 115]
     ],
     "translation": "Plantillas"
+  },
+  "V8nq04": {
+    "translation": "",
+    "message": "Temporary password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 145]]
   },
   "UCLeG0": {
     "message": "Terms of service",
@@ -5746,15 +7744,22 @@
     "message": "The board has been archived.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 48]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 53]],
     "translation": "El tablero ha sido archivado."
   },
   "C6gv54": {
     "message": "The board has been unarchived.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 49]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 54]],
     "translation": "El tablero ha sido desarchivado."
+  },
+  "VYMCFQ": {
+    "translation": "",
+    "message": "The bot configuration has been updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 47]]
   },
   "nKBUeF": {
     "message": "The card has been duplicated.",
@@ -5781,6 +7786,13 @@
     "origin": [["src/views/home/components/Faqs.tsx", 33]],
     "translation": "La principal diferencia entre Kan y Trello es que Kan es de código abierto, lo que permite a cualquiera ver, modificar y contribuir a nuestro código. Nuestra oferta en la nube tampoco ofrece restricciones en las funciones para uso individual, mientras que Trello bloquea funciones básicas como el número de tableros que puedes crear detrás de un muro de pago."
   },
+  "o9G+S0": {
+    "translation": "",
+    "message": "The member has been removed from the workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 67]]
+  },
   "6tDFBe": {
     "message": "The member's permissions have been updated.",
     "placeholders": {},
@@ -5795,8 +7807,19 @@
     "message": "The member's role has been updated.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 59]],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 93],
+      ["src/views/admin/WorkspaceDetail.tsx", 56],
+      ["src/views/members/index.tsx", 73]
+    ],
     "translation": "El rol del miembro se ha actualizado."
+  },
+  "hZEpAV": {
+    "translation": "",
+    "message": "The new role is ready to configure.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 298]]
   },
   "gUX7b+": {
     "message": "The open source <0/> alternative to Trello",
@@ -5811,6 +7834,73 @@
     "comments": [],
     "origin": [["src/pages/404.tsx", 29]],
     "translation": "La página que buscas no existe o ha sido movida."
+  },
+  "rN7yye": {
+    "translation": "",
+    "message": "The role has been updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 317]]
+  },
+  "J6fTTV": {
+    "translation": "",
+    "message": "The temporary password is now active. Share it securely with the user.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 65]]
+  },
+  "BgkYA7": {
+    "translation": "",
+    "message": "The user has been added to the workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/AddMemberModal.tsx", 54],
+      ["src/views/admin/components/AddMembershipModal.tsx", 54],
+      ["src/views/admin/components/InviteMemberModal.tsx", 102]
+    ]
+  },
+  "DGOfxZ": {
+    "translation": "",
+    "message": "The user has been banned.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 83]]
+  },
+  "wnYmA2": {
+    "translation": "",
+    "message": "The user has been removed from the workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 100]]
+  },
+  "T17bqb": {
+    "translation": "",
+    "message": "The user has been unbanned.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 87]]
+  },
+  "2uo428": {
+    "translation": "",
+    "message": "The user's profile has been updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberEditForm.tsx", 42]]
+  },
+  "vwKyUu": {
+    "translation": "",
+    "message": "The user's role has been updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 71]]
+  },
+  "MdMAL0": {
+    "translation": "",
+    "message": "The user's workspace-creation permission has been updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 78]]
   },
   "fQCrjt": {
     "message": "The visibility of your board has been set to {0}.",
@@ -5828,6 +7918,30 @@
     "origin": [["src/components/UserMenu.tsx", 131]],
     "translation": "Tema"
   },
+  "KbrLk+": {
+    "translation": "",
+    "message": "They will be able to sign in again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 153]]
+  },
+  "uEz4sF": {
+    "translation": "",
+    "message": "They will be signed out and unable to access Kan.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 145]]
+  },
+  "StTFjI": {
+    "translation": "",
+    "message": "They will lose access to this workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 160],
+      ["src/views/admin/WorkspaceDetail.tsx", 332]
+    ]
+  },
   "Yf9FAx": {
     "message": "They won't be able to access this workspace.",
     "placeholders": {},
@@ -5844,7 +7958,7 @@
     "origin": [
       ["src/components/DeleteLabelConfirmation.tsx", 44],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 39],
-      ["src/views/card/components/DeleteCardConfirmation.tsx", 78],
+      ["src/views/card/components/DeleteCardConfirmation.tsx", 84],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 59],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 69]
     ],
@@ -5871,12 +7985,33 @@
     "origin": [["src/views/board/components/UpdateBoardSlugForm.tsx", 136]],
     "translation": "Esta URL de tablero ya está en uso"
   },
+  "rhPO/n": {
+    "translation": "",
+    "message": "This grants full access to the admin area for every workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 131]]
+  },
+  "WG+LBb": {
+    "translation": "",
+    "message": "This immediately sets the user's password. Share it securely — they can change it later in Settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 134]]
+  },
   "mTwGOf": {
     "message": "This invitation link is invalid or has expired.",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/invite/index.tsx", 108]],
     "translation": "Este enlace de invitación no es válido o ha caducado."
+  },
+  "7AW8lN": {
+    "translation": "",
+    "message": "This link may have expired. Please request a new password reset.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 72]]
   },
   "vlxQFL": {
     "message": "This member's permissions have been reset to their role defaults.",
@@ -5886,6 +8021,13 @@
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 81]
     ],
     "translation": "Los permisos de este miembro se han restablecido a los valores predeterminados de su rol."
+  },
+  "ROcqIU": {
+    "translation": "",
+    "message": "This password reset link is invalid or has expired.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 99]]
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -5900,6 +8042,13 @@
     "comments": [],
     "origin": [["src/views/onboarding/workspace-details/index.tsx", 85]],
     "translation": "Esta URL está reservada"
+  },
+  "ZFlKxT": {
+    "translation": "",
+    "message": "This user will lose access to the admin area.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 138]]
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -5965,7 +8114,10 @@
     "message": "Title",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 127]],
+    "origin": [
+      ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 127],
+      ["src/views/admin/components/MemberEditForm.tsx", 98]
+    ],
     "translation": "Título"
   },
   "wK4OTM": {
@@ -6014,7 +8166,7 @@
     "comments": [],
     "origin": [
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 218],
-      ["src/views/settings/IntegrationsSettings.tsx", 142]
+      ["src/views/settings/IntegrationsSettings.tsx", 165]
     ],
     "translation": "Trello"
   },
@@ -6022,7 +8174,7 @@
     "message": "Trello disconnected",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 79]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 102]],
     "translation": "Trello desconectado"
   },
   "kxEs5t": {
@@ -6046,11 +8198,18 @@
     "origin": [["src/views/home/components/Logos.tsx", 67]],
     "translation": "Confiado por equipos ágiles<0/>de todo el mundo"
   },
+  "J+cEUY": {
+    "translation": "",
+    "message": "Unable to add board member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 52]]
+  },
   "bZSICm": {
     "message": "Unable to add checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/NewChecklistItemForm.tsx", 89]],
+    "origin": [["src/views/card/components/NewChecklistItemForm.tsx", 94]],
     "translation": "No se pudo agregar el elemento de la lista de verificación"
   },
   "T7DJ2k": {
@@ -6064,8 +8223,36 @@
     "message": "Unable to add label",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/index.tsx", 244]],
+    "origin": [["src/views/card/useCardEditor.ts", 90]],
     "translation": "No se pudo agregar la etiqueta"
+  },
+  "RHGJpb": {
+    "translation": "",
+    "message": "Unable to add member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AddMemberModal.tsx", 61]]
+  },
+  "SYKxoe": {
+    "translation": "",
+    "message": "Unable to add to board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberBoardScope.tsx", 38]]
+  },
+  "Iy73og": {
+    "translation": "",
+    "message": "Unable to add to workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AddMembershipModal.tsx", 61]]
+  },
+  "1WNe++": {
+    "translation": "",
+    "message": "Unable to ban user",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 84]]
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -6086,7 +8273,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 313],
+      ["src/views/board/components/BoardDropdown.tsx", 117],
+      ["src/views/board/index.tsx", 361],
       ["src/views/card/components/Dropdown.tsx", 52],
       ["src/views/public/board/CardModal.tsx", 43],
       ["src/views/public/board/index.tsx", 84]
@@ -6097,7 +8285,7 @@
     "message": "Unable to create card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewCardForm.tsx", 190]],
+    "origin": [["src/views/board/components/NewCardForm.tsx", 189]],
     "translation": "No se pudo crear la tarjeta"
   },
   "mHhffx": {
@@ -6111,8 +8299,15 @@
     "message": "Unable to create list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewListForm.tsx", 78]],
+    "origin": [["src/views/board/components/NewListForm.tsx", 79]],
     "translation": "No se pudo crear la lista"
+  },
+  "8KQkv0": {
+    "translation": "",
+    "message": "Unable to create role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 305]]
   },
   "YcyP2z": {
     "message": "Unable to create template",
@@ -6152,7 +8347,7 @@
     "message": "Unable to delete card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/DeleteCardConfirmation.tsx", 51]],
+    "origin": [["src/views/card/components/DeleteCardConfirmation.tsx", 52]],
     "translation": "No se pudo eliminar la tarjeta"
   },
   "DahTzR": {
@@ -6168,7 +8363,7 @@
     "message": "Unable to delete checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 94]],
+    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 133]],
     "translation": "No se pudo eliminar el elemento de la lista de verificación"
   },
   "2QGEbi": {
@@ -6177,6 +8372,13 @@
     "comments": [],
     "origin": [["src/views/card/components/DeleteCommentConfirmation.tsx", 45]],
     "translation": "No se pudo eliminar el comentario"
+  },
+  "gsCTFm": {
+    "translation": "",
+    "message": "Unable to delete role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 412]]
   },
   "23nvb2": {
     "message": "Unable to delete webhook",
@@ -6196,6 +8398,13 @@
     ],
     "translation": "No se puede duplicar la tarjeta"
   },
+  "Hua5Fa": {
+    "translation": "",
+    "message": "Unable to invite member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 110]]
+  },
   "K7k9u3": {
     "message": "Unable to move card",
     "placeholders": {},
@@ -6203,11 +8412,27 @@
     "origin": [["src/views/board/components/CardContextMoveListModal.tsx", 41]],
     "translation": "No se puede mover la tarjeta"
   },
+  "cutIes": {
+    "translation": "",
+    "message": "Unable to remove board member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 60]]
+  },
+  "2QIUva": {
+    "translation": "",
+    "message": "Unable to remove from board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberBoardScope.tsx", 46]]
+  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/MemberDetail.tsx", 102],
+      ["src/views/admin/WorkspaceDetail.tsx", 72],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 27]
     ],
     "translation": "No se pudo eliminar el miembro"
@@ -6216,8 +8441,15 @@
     "message": "Unable to reorder checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/Checklists.tsx", 80]],
+    "origin": [["src/views/card/components/Checklists.tsx", 84]],
     "translation": "No se pudo reordenar el elemento de la lista de verificación"
+  },
+  "jLtRR6": {
+    "translation": "",
+    "message": "Unable to reset password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 71]]
   },
   "vfRdCZ": {
     "message": "Unable to reset permissions",
@@ -6228,12 +8460,47 @@
     ],
     "translation": "No se pudieron restablecer los permisos"
   },
+  "pz0o2i": {
+    "translation": "",
+    "message": "Unable to save notification",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 81]]
+  },
+  "BFo9IN": {
+    "translation": "",
+    "message": "Unable to save SSO connection",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 46]]
+  },
+  "OCN0Fm": {
+    "translation": "",
+    "message": "Unable to save Teams settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 53]]
+  },
   "A8jqN7": {
     "message": "Unable to send feedback",
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/FeedbackModal.tsx", 40]],
     "translation": "No se pudo enviar el comentario"
+  },
+  "gDLhiD": {
+    "translation": "",
+    "message": "Unable to send reset email",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 54]]
+  },
+  "RUv1wQ": {
+    "translation": "",
+    "message": "Unable to set password",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberSecuritySection.tsx", 73]]
   },
   "Q60WUZ": {
     "message": "Unable to start checkout",
@@ -6252,12 +8519,40 @@
     ],
     "translation": "No se pudo probar el webhook"
   },
+  "/mMJcn": {
+    "translation": "",
+    "message": "Unable to unban user",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 88]]
+  },
   "T7Mywq": {
     "message": "Unable to update board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 67]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 82]],
     "translation": "No se pudo actualizar el tablero"
+  },
+  "dFp5+2": {
+    "translation": "",
+    "message": "Unable to update board access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 45]]
+  },
+  "jMpx4y": {
+    "translation": "",
+    "message": "Unable to update board member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardAccessForm.tsx", 56]]
+  },
+  "QmCoSt": {
+    "translation": "",
+    "message": "Unable to update board role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberBoardScope.tsx", 42]]
   },
   "XpcjLO": {
     "message": "Unable to update board URL",
@@ -6278,8 +8573,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 273],
-      ["src/views/card/index.tsx", 231]
+      ["src/views/board/index.tsx", 321],
+      ["src/views/card/components/CompletionToggle.tsx", 42],
+      ["src/views/card/useCardEditor.ts", 77]
     ],
     "translation": "No se pudo actualizar la tarjeta"
   },
@@ -6294,7 +8590,7 @@
     "message": "Unable to update checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 66]],
+    "origin": [["src/views/card/components/ChecklistItemRow.tsx", 105]],
     "translation": "No se pudo actualizar el elemento de la lista de verificación"
   },
   "fYVH36": {
@@ -6308,7 +8604,7 @@
     "message": "Unable to update due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/DueDateSelector.tsx", 63]],
+    "origin": [["src/views/card/components/DueDateSelector.tsx", 74]],
     "translation": "No se pudo actualizar la fecha de vencimiento"
   },
   "delOXn": {
@@ -6318,12 +8614,20 @@
     "origin": [["src/views/card/components/LabelSelector.tsx", 74]],
     "translation": "No se pudieron actualizar las etiquetas"
   },
+  "sUsUbR": {
+    "translation": "",
+    "message": "Unable to update links",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/CardLinks.tsx", 109]]
+  },
   "I0gAKM": {
     "message": "Unable to update list",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 217],
+      ["src/views/board/components/List.tsx", 73],
+      ["src/views/board/index.tsx", 253],
       ["src/views/card/components/ListSelector.tsx", 54]
     ],
     "translation": "No se pudo actualizar la lista"
@@ -6335,6 +8639,23 @@
     "origin": [["src/views/card/components/MemberSelector.tsx", 81]],
     "translation": "No se pudieron actualizar los miembros"
   },
+  "2c9ryh": {
+    "translation": "",
+    "message": "Unable to update notification",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 47],
+      ["src/views/admin/NotificationRules.tsx", 42]
+    ]
+  },
+  "qNVydT": {
+    "translation": "",
+    "message": "Unable to update permission",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 80]]
+  },
   "GYv20o": {
     "message": "Unable to update permissions",
     "placeholders": {},
@@ -6345,12 +8666,41 @@
     ],
     "translation": "No se pudieron actualizar los permisos"
   },
+  "AYK2Qp": {
+    "translation": "",
+    "message": "Unable to update profile",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/MemberEditForm.tsx", 48]]
+  },
   "TFv5tM": {
     "message": "Unable to update role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 65]],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 72],
+      ["src/views/admin/MemberDetail.tsx", 95],
+      ["src/views/admin/WorkspaceDetail.tsx", 60],
+      ["src/views/members/index.tsx", 79],
+      ["src/views/settings/components/RolePermissions.tsx", 324]
+    ],
     "translation": "No se pudo actualizar el rol"
+  },
+  "k3Zols": {
+    "translation": "",
+    "message": "Unable to update start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/DueDateSelector.tsx", 73]]
+  },
+  "/fmxZP": {
+    "translation": "",
+    "message": "Unable to update task members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/ChecklistItemMemberSelector.tsx", 71]
+    ]
   },
   "V1o9Jo": {
     "message": "Unable to update webhook",
@@ -6363,7 +8713,7 @@
     "message": "Unarchive board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardDropdown.tsx", 114]],
+    "origin": [["src/views/board/components/BoardDropdown.tsx", 164]],
     "translation": "Desarchivar tablero"
   },
   "E8zYtd": {
@@ -6372,15 +8722,32 @@
       "0": ["truncate(displayName)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 183]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 197]],
     "translation": "desasignó a <0>{0}</0> de la tarjeta"
   },
   "hAMddS": {
     "message": "unassigned themselves from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 180]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 194]],
     "translation": "se desasignó a sí mismo de la tarjeta"
+  },
+  "LW4Z2M": {
+    "translation": "",
+    "message": "Unban",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/MemberDetail.tsx", 154],
+      ["src/views/admin/MemberDetail.tsx", 241]
+    ]
+  },
+  "Tcf8CP": {
+    "translation": "",
+    "message": "Unban this user?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 152]]
   },
   "9Xigls": {
     "message": "Under Review",
@@ -6388,6 +8755,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 35]],
     "translation": "En revisión"
+  },
+  "mDueZe": {
+    "translation": "",
+    "message": "Unknown notification event.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 91]]
   },
   "M9p3Vw": {
     "message": "Unlimited activity log",
@@ -6454,11 +8828,11 @@
     "translation": "Listas ilimitadas"
   },
   "uXKtPH": {
-    "translation": "miembros ilimitados",
     "message": "unlimited members",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/BillingSettings.tsx", 35]]
+    "origin": [["src/views/settings/BillingSettings.tsx", 35]],
+    "translation": "miembros ilimitados"
   },
   "mx8+1u": {
     "message": "Unlimited members",
@@ -6480,11 +8854,11 @@
     "translation": "Miembros ilimitados y un nombre de usuario personalizado para el espacio de trabajo para equipos listos para escalar."
   },
   "i5yNAO": {
-    "translation": "Puestos ilimitados",
     "message": "Unlimited seats",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 310]]
+    "origin": [["src/views/members/index.tsx", 324]],
+    "translation": "Puestos ilimitados"
   },
   "Ws+3X+": {
     "message": "Unlimited seats and advanced features for growing teams.",
@@ -6492,6 +8866,13 @@
     "comments": [],
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 75]],
     "translation": "Plazas ilimitadas y funciones avanzadas para equipos en crecimiento."
+  },
+  "bdGISE": {
+    "translation": "",
+    "message": "Unmark as Done list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/List.tsx", 175]]
   },
   "SMaFdc": {
     "message": "Unsubscribe",
@@ -6527,28 +8908,35 @@
     "message": "updated a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 136]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 143]],
     "translation": "actualizó un elemento de la lista de verificación"
   },
   "tGwwnq": {
     "message": "updated the description",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 126]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 133]],
     "translation": "actualizó la descripción"
   },
   "RfgJqw": {
     "message": "updated the due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 143]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 150]],
     "translation": "actualizó la fecha de vencimiento"
+  },
+  "pA21lt": {
+    "translation": "",
+    "message": "updated the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 153]]
   },
   "V3MPSQ": {
     "message": "updated the title",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 125]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 132]],
     "translation": "actualizó el título"
   },
   "zERArS": {
@@ -6557,7 +8945,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 152]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 166]],
     "translation": "actualizó el título a <0>{0}</0>"
   },
   "kwkhPe": {
@@ -6565,7 +8953,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/index.tsx", 287],
+      ["src/views/members/index.tsx", 301],
       ["src/views/onboarding/select-plan/index.tsx", 241]
     ],
     "translation": "Actualizar"
@@ -6650,6 +9038,15 @@
     ],
     "translation": "La URL debe tener al menos 3 caracteres"
   },
+  "wXdxNb": {
+    "translation": "",
+    "message": "Use global",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceNotificationOverrides.tsx", 203]
+    ]
+  },
   "QNtP5M": {
     "message": "Use template",
     "placeholders": {},
@@ -6668,8 +9065,22 @@
     "message": "User",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 338]],
+    "origin": [
+      ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 203],
+      ["src/views/admin/MemberDetail.tsx", 249],
+      ["src/views/admin/Members.tsx", 62],
+      ["src/views/admin/Members.tsx", 130],
+      ["src/views/admin/WorkspaceDetail.tsx", 218],
+      ["src/views/members/index.tsx", 352]
+    ],
     "translation": "Usuario"
+  },
+  "4eimyJ": {
+    "translation": "",
+    "message": "User banned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 83]]
   },
   "tYN21H": {
     "message": "User is already a member of this workspace",
@@ -6677,6 +9088,27 @@
     "comments": [],
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 93]],
     "translation": "El usuario ya es miembro de este espacio de trabajo"
+  },
+  "eW9fDd": {
+    "translation": "",
+    "message": "User not found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 112]]
+  },
+  "UWHofN": {
+    "translation": "",
+    "message": "User unbanned",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 87]]
+  },
+  "Sxm8rQ": {
+    "translation": "",
+    "message": "Users",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Overview.tsx", 11]]
   },
   "vSJd18": {
     "message": "Video",
@@ -6727,11 +9159,27 @@
     "origin": [["src/views/public/board/index.tsx", 187]],
     "translation": "Ver espacio de trabajo"
   },
+  "M/TIv1": {
+    "translation": "",
+    "message": "Viewer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/InviteMemberModal.tsx", 266],
+      ["src/views/admin/components/MemberBoardScope.tsx", 74],
+      ["src/views/admin/components/MemberBoardScope.tsx", 100],
+      ["src/views/board/components/BoardAccessForm.tsx", 161],
+      ["src/views/board/components/BoardAccessForm.tsx", 199]
+    ]
+  },
   "2q/Q7x": {
     "message": "Visibility",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/VisibilityButton.tsx", 103]],
+    "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 152],
+      ["src/views/board/components/VisibilityButton.tsx", 103]
+    ],
     "translation": "Visibilidad"
   },
   "BJbLe4": {
@@ -6846,7 +9294,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 71],
+      ["src/components/SettingsLayout.tsx", 76],
       ["src/views/settings/WebhookSettings.tsx", 28]
     ],
     "translation": "Webhooks"
@@ -6879,6 +9327,13 @@
     "origin": [["src/views/home/components/Faqs.tsx", 30]],
     "translation": "¿Cuál es la diferencia entre Kan y Trello?"
   },
+  "SJ/85s": {
+    "translation": "",
+    "message": "When off, no Teams cards are sent and the bot endpoint returns 404.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 153]]
+  },
   "mVZH9V": {
     "message": "When Trello launched in 2011, it blew everyone away with its carefully designed simplicity, but over the years it lost its magic and grew into something closer to \"Jira Lite\". This project is our attempt to recapture the original magic of Trello's simplicity, in open source.",
     "placeholders": {},
@@ -6898,14 +9353,33 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 47],
-      ["src/views/board/index.tsx", 530],
-      ["src/views/boards/index.tsx", 48],
-      ["src/views/members/index.tsx", 270],
+      ["src/components/SettingsLayout.tsx", 52],
+      ["src/views/admin/components/InviteMemberModal.tsx", 154],
+      ["src/views/admin/MemberDetail.tsx", 314],
+      ["src/views/admin/WorkspaceDetail.tsx", 187],
+      ["src/views/admin/Workspaces.tsx", 49],
+      ["src/views/board/components/BoardAccessForm.tsx", 110],
+      ["src/views/board/index.tsx", 596],
+      ["src/views/boards/index.tsx", 57],
+      ["src/views/members/index.tsx", 284],
       ["src/views/public/board/index.tsx", 125],
       ["src/views/public/boards/index.tsx", 75]
     ],
     "translation": "Espacio de trabajo"
+  },
+  "dJJVVY": {
+    "translation": "",
+    "message": "Workspace & membership events",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 117]]
+  },
+  "1qh5FU": {
+    "translation": "",
+    "message": "Workspace added",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/AddMembershipModal.tsx", 53]]
   },
   "LTGE7Y": {
     "message": "Workspace created successfully. You can upgrade later in settings.",
@@ -6914,6 +9388,13 @@
     "origin": [["src/components/NewWorkspaceForm.tsx", 147]],
     "translation": "Espacio de trabajo creado correctamente. Puedes actualizar más tarde en la configuración.",
     "obsolete": true
+  },
+  "EbfPj6": {
+    "translation": "",
+    "message": "Workspace creation allowed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 231]]
   },
   "UlhdTP": {
     "message": "Workspace deleted",
@@ -6972,6 +9453,13 @@
     ],
     "translation": "Miembros del espacio de trabajo"
   },
+  "sDP8Dy": {
+    "translation": "",
+    "message": "Workspace memberships",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/MemberDetail.tsx", 299]]
+  },
   "CozWO1": {
     "message": "Workspace name",
     "placeholders": {},
@@ -7018,12 +9506,33 @@
     ],
     "translation": "Nombre del espacio de trabajo actualizado"
   },
+  "JYc1v3": {
+    "translation": "",
+    "message": "Workspace not found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 82]]
+  },
   "1hzdxO": {
     "message": "Workspace permissions",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/PermissionsSettings.tsx", 53]],
     "translation": "Permisos del espacio de trabajo"
+  },
+  "7etw3b": {
+    "translation": "",
+    "message": "Workspace role",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/InviteMemberModal.tsx", 203]]
+  },
+  "7P+Nyg": {
+    "translation": "",
+    "message": "Workspace role changed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/notificationEvents.ts", 101]]
   },
   "MN6YzG": {
     "message": "Workspace slug updated",
@@ -7054,6 +9563,24 @@
     "comments": [],
     "origin": [["src/components/NewWorkspaceForm.tsx", 179]],
     "translation": "workspace-url"
+  },
+  "pmt7u4": {
+    "translation": "",
+    "message": "Workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/AdminLayout.tsx", 33],
+      ["src/views/admin/Members.tsx", 68],
+      ["src/views/admin/Overview.tsx", 10]
+    ]
+  },
+  "MZpP2p": {
+    "translation": "",
+    "message": "Write the message body here. Insert placeholders from the dropdown above.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 236]]
   },
   "4kJRen": {
     "message": "Writing",
@@ -7114,19 +9641,27 @@
     "origin": [["src/views/home/components/Faqs.tsx", 127]],
     "translation": "Puedes auto-alojar siguiendo las instrucciones en nuestro <0>repositorio</0>."
   },
+  "V5VWao": {
+    "translation": "",
+    "message": "You don't have access to any workspaces yet. Ask an administrator to add you to one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Dashboard.tsx", 256]]
+  },
   "h2FKMV": {
     "message": "You don't have permission",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/List.tsx", 117],
+      ["src/views/board/components/BoardMembersButton.tsx", 18],
+      ["src/views/board/components/List.tsx", 144],
       ["src/views/board/components/UpdateBoardSlugButton.tsx", 58],
       ["src/views/board/components/VisibilityButton.tsx", 72],
-      ["src/views/board/index.tsx", 604],
       ["src/views/board/index.tsx", 662],
+      ["src/views/board/index.tsx", 722],
       ["src/views/boards/components/BoardsList.tsx", 71],
-      ["src/views/boards/index.tsx", 59],
-      ["src/views/boards/index.tsx", 80]
+      ["src/views/boards/index.tsx", 68],
+      ["src/views/boards/index.tsx", 89]
     ],
     "translation": "No tienes permiso"
   },
@@ -7134,14 +9669,14 @@
     "message": "You have been logged in successfully.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 238]],
+    "origin": [["src/components/AuthForm.tsx", 245]],
     "translation": "Has iniciado sesión correctamente."
   },
   "mchgzf": {
     "message": "You have been signed up successfully.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AuthForm.tsx", 221]],
+    "origin": [["src/components/AuthForm.tsx", 228]],
     "translation": "Te has registrado correctamente."
   },
   "raHesj": {
@@ -7192,7 +9727,7 @@
     "message": "Your account already has a password. You can change it from your account settings.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 273]],
+    "origin": [["src/components/Dashboard.tsx", 306]],
     "translation": "Tu cuenta ya tiene una contraseña. Puedes cambiarla desde la configuración de tu cuenta."
   },
   "GoDLB9": {
@@ -7218,6 +9753,13 @@
     "origin": [["src/views/boards/components/ImportBoardsForm.tsx", 382]],
     "translation": "Tus tableros han sido importados."
   },
+  "e/TJeK": {
+    "translation": "",
+    "message": "Your changes have been saved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/NotificationEditor.tsx", 74]]
+  },
   "LqWW5F": {
     "message": "Your display name has been updated.",
     "placeholders": {},
@@ -7236,21 +9778,21 @@
     "message": "Your GitHub account has been connected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 100]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 123]],
     "translation": "Tu cuenta de GitHub ha sido conectada."
   },
   "AdxYds": {
     "message": "Your GitHub account has been disconnected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 123]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 146]],
     "translation": "Tu cuenta de GitHub ha sido desconectada."
   },
   "PELbXB": {
     "message": "Your GitHub account is connected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 220]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 243]],
     "translation": "Tu cuenta de GitHub está conectada."
   },
   "ygpeZ8": {
@@ -7275,6 +9817,13 @@
       ["src/views/settings/components/ChangePasswordConfirmation.tsx", 95]
     ],
     "translation": "Tu contraseña ha sido cambiada."
+  },
+  "kFDOFz": {
+    "translation": "",
+    "message": "Your password has been reset. You can now sign in.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/auth/reset-password/index.tsx", 64]]
   },
   "EuK5ez": {
     "message": "Your password has been set.",
@@ -7303,14 +9852,14 @@
     "message": "Your Trello account has been disconnected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 80]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 103]],
     "translation": "Tu cuenta de Trello ha sido desconectada."
   },
   "WRsbHO": {
     "message": "Your Trello account is connected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/IntegrationsSettings.tsx", 171]],
+    "origin": [["src/views/settings/IntegrationsSettings.tsx", 194]],
     "translation": "Tu cuenta de Trello está conectada."
   },
   "25fAUC": {

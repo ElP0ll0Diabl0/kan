@@ -1,7 +1,7 @@
 import { and, count, desc, eq, gt, isNull, sql } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
-import { lists } from "@kan/db/schema";
+import { cards, lists } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
@@ -213,6 +213,7 @@ export const getByPublicId = async (db: dbClient, listPublicId: string) => {
       name: true,
       boardId: true,
       index: true,
+      isDone: true,
     },
     where: and(eq(lists.publicId, listPublicId), isNull(lists.deletedAt)),
   });
@@ -242,7 +243,8 @@ export const getWithCardsByPublicId = async (
 export const update = async (
   db: dbClient,
   listInput: {
-    name: string;
+    name?: string;
+    isDone?: boolean;
   },
   args: {
     listPublicId: string;
@@ -250,14 +252,37 @@ export const update = async (
 ) => {
   const [result] = await db
     .update(lists)
-    .set({ name: listInput.name })
+    .set({ name: listInput.name, isDone: listInput.isDone })
     .where(and(eq(lists.publicId, args.listPublicId), isNull(lists.deletedAt)))
     .returning({
+      id: lists.id,
       publicId: lists.publicId,
       name: lists.name,
+      isDone: lists.isDone,
     });
 
   return result;
+};
+
+/**
+ * Marks every open card in a list complete. Used when a list is flagged as a
+ * "Done" list so the cards already sitting in it count as complete.
+ */
+export const completeOpenCards = async (
+  db: dbClient,
+  args: { listId: number; completedBy: string },
+) => {
+  return db
+    .update(cards)
+    .set({ completedAt: new Date(), completedBy: args.completedBy })
+    .where(
+      and(
+        eq(cards.listId, args.listId),
+        isNull(cards.deletedAt),
+        isNull(cards.completedAt),
+      ),
+    )
+    .returning({ id: cards.id });
 };
 
 export const reorder = async (
@@ -419,7 +444,7 @@ export const getWorkspaceAndListIdByListPublicId = async (
   listPublicId: string,
 ) => {
   const result = await db.query.lists.findFirst({
-    columns: { id: true, name: true, createdBy: true },
+    columns: { id: true, name: true, createdBy: true, isDone: true },
     where: and(eq(lists.publicId, listPublicId), isNull(lists.deletedAt)),
     with: {
       board: {
@@ -438,6 +463,7 @@ export const getWorkspaceAndListIdByListPublicId = async (
         publicId: listPublicId,
         name: result.name,
         createdBy: result.createdBy,
+        isDone: result.isDone,
         workspaceId: result.board.workspaceId,
         boardPublicId: result.board.publicId,
         boardName: result.board.name,

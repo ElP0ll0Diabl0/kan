@@ -3,7 +3,9 @@ import { t } from "@lingui/core/macro";
 import { Draggable } from "react-beautiful-dnd";
 import { useForm } from "react-hook-form";
 import {
+  HiCheckCircle,
   HiEllipsisHorizontal,
+  HiOutlineCheckCircle,
   HiOutlinePlusSmall,
   HiOutlineSquaresPlus,
   HiOutlineTrash,
@@ -15,6 +17,7 @@ import Dropdown from "~/components/Dropdown";
 import { Tooltip } from "~/components/Tooltip";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
+import { usePopup } from "~/providers/popup";
 import { api } from "~/utils/api";
 
 interface ListProps {
@@ -28,6 +31,7 @@ interface List {
   publicId: string;
   name: string;
   createdBy?: string | null;
+  isDone?: boolean;
 }
 
 interface FormValues {
@@ -57,6 +61,21 @@ export default function List({
   };
 
   const updateList = api.list.update.useMutation();
+  const utils = api.useUtils();
+  const { showPopup } = usePopup();
+
+  const toggleDone = api.list.update.useMutation({
+    onSuccess: async () => {
+      await utils.board.byId.invalidate();
+    },
+    onError: () => {
+      showPopup({
+        header: t`Unable to update list`,
+        message: t`Please try again later, or contact customer support.`,
+        icon: "error",
+      });
+    },
+  });
 
   const { register, handleSubmit } = useForm<FormValues>({
     defaultValues: {
@@ -111,6 +130,14 @@ export default function List({
                 className="w-full border-0 bg-transparent px-4 pt-1 text-sm font-medium text-neutral-900 focus:ring-0 focus-visible:outline-none dark:text-dark-1000"
               />
             </form>
+            {list.isDone && (
+              <Tooltip content={t`Done list: cards moved here are marked complete`}>
+                <span className="mr-1 inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-green-600/10 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-400">
+                  <HiCheckCircle className="h-3.5 w-3.5" />
+                  {t`Done`}
+                </span>
+              </Tooltip>
+            )}
             <div className="flex items-center">
               <Tooltip
                 content={
@@ -137,6 +164,23 @@ export default function List({
                           action: () => openNewCardForm(list.publicId),
                           icon: (
                             <HiOutlineSquaresPlus className="h-[18px] w-[18px] text-dark-900" />
+                          ),
+                        },
+                      ]
+                    : []),
+                  ...(canEdit
+                    ? [
+                        {
+                          label: list.isDone
+                            ? t`Unmark as Done list`
+                            : t`Mark as Done list`,
+                          action: () =>
+                            toggleDone.mutate({
+                              listPublicId: list.publicId,
+                              isDone: !list.isDone,
+                            }),
+                          icon: (
+                            <HiOutlineCheckCircle className="h-[18px] w-[18px] text-dark-900" />
                           ),
                         },
                       ]

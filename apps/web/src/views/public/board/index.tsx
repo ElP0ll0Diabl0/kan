@@ -227,6 +227,8 @@ export default function PublicBoardView() {
                               comments={card.comments ?? []}
                               attachments={card.attachments}
                               dueDate={card.dueDate ?? null}
+                              startDate={card.startDate ?? null}
+                              completedAt={card.completedAt ?? null}
                             />
                           </Link>
                         );

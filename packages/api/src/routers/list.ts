@@ -8,6 +8,7 @@ import * as listRepo from "@kan/db/repository/list.repo";
 
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { listCreateResponseSchema, listUpdateResponseSchema } from "../schemas";
+import { bulkCreateWithWebhook as bulkCreateCardActivity } from "../utils/cardActivityHook";
 import { assertBoardPermission } from "../utils/permissions";
 
 export const listRouter = createTRPCRouter({
@@ -167,6 +168,7 @@ export const listRouter = createTRPCRouter({
         listPublicId: z.string().min(12),
         name: z.string().min(1).optional(),
         index: z.number().optional(),
+        isDone: z.boolean().optional(),
       }),
     )
     .output(listUpdateResponseSchema)
@@ -200,12 +202,32 @@ export const listRouter = createTRPCRouter({
 
       let result: { name: string; publicId: string } | undefined;
 
-      if (input.name) {
-        result = await listRepo.update(
+      if (input.name || input.isDone !== undefined) {
+        const updated = await listRepo.update(
           ctx.db,
-          { name: input.name },
+          { name: input.name || undefined, isDone: input.isDone },
           { listPublicId: input.listPublicId },
         );
+        result = updated;
+
+        // Flagging a list as "Done" completes the cards already in it.
+        // Unflagging leaves completion untouched: those cards were done.
+        if (updated && input.isDone) {
+          const completed = await listRepo.completeOpenCards(ctx.db, {
+            listId: updated.id,
+            completedBy: userId,
+          });
+          if (completed.length > 0) {
+            await bulkCreateCardActivity(
+              ctx.db,
+              completed.map((card) => ({
+                type: "card.completed" as const,
+                cardId: card.id,
+                createdBy: userId,
+              })),
+            );
+          }
+        }
       }
 
       if (input.index !== undefined) {

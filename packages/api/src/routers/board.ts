@@ -7,6 +7,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
+import * as memberRepo from "@kan/db/repository/member.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { colours } from "@kan/shared/constants";
 import {
@@ -23,6 +24,7 @@ import {
   boardBySlugSchema,
   boardCreateResponseSchema,
   boardUpdateResponseSchema,
+  projectStatusSchema,
 } from "../schemas";
 import {
   assertBoardPermission,
@@ -490,6 +492,12 @@ export const boardRouter = createTRPCRouter({
         visibility: z.enum(["public", "private"]).optional(),
         favorite: z.boolean().optional(),
         isArchived: z.boolean().optional(),
+        description: z.string().max(20000).nullable().optional(),
+        isProject: z.boolean().optional(),
+        projectStatus: projectStatusSchema.nullable().optional(),
+        projectOwnerMemberPublicId: z.string().min(12).nullable().optional(),
+        projectStartDate: z.date().nullable().optional(),
+        projectEndDate: z.date().nullable().optional(),
       }),
     )
     .output(boardUpdateResponseSchema)
@@ -531,7 +539,17 @@ export const boardRouter = createTRPCRouter({
       }
 
       // Handle other updates (name, slug, visibility)
-      const hasOtherUpdates = input.name || input.slug || input.visibility !== undefined || input.isArchived !== undefined;
+      const hasOtherUpdates =
+        input.name ||
+        input.slug ||
+        input.visibility !== undefined ||
+        input.isArchived !== undefined ||
+        input.description !== undefined ||
+        input.isProject !== undefined ||
+        input.projectStatus !== undefined ||
+        input.projectOwnerMemberPublicId !== undefined ||
+        input.projectStartDate !== undefined ||
+        input.projectEndDate !== undefined;
 
       if (!hasOtherUpdates) {
         // Only favorite was updated, return success
@@ -553,12 +571,51 @@ export const boardRouter = createTRPCRouter({
         }
       }
 
+      if (
+        input.projectStartDate &&
+        input.projectEndDate &&
+        input.projectEndDate < input.projectStartDate
+      ) {
+        throw new TRPCError({
+          message: "Project end date must be on or after the start date",
+          code: "BAD_REQUEST",
+        });
+      }
+
+      // The project owner must be an active member of the board's workspace.
+      let projectOwnerId: number | null | undefined;
+      if (input.projectOwnerMemberPublicId === null) {
+        projectOwnerId = null;
+      } else if (input.projectOwnerMemberPublicId) {
+        const owner = await memberRepo.getByPublicId(
+          ctx.db,
+          input.projectOwnerMemberPublicId,
+        );
+        if (
+          !owner ||
+          owner.workspaceId !== board.workspaceId ||
+          owner.deletedAt
+        ) {
+          throw new TRPCError({
+            message: "Project owner must be a member of this workspace",
+            code: "BAD_REQUEST",
+          });
+        }
+        projectOwnerId = owner.id;
+      }
+
       const result = await boardRepo.update(ctx.db, {
         name: input.name,
         slug: input.slug,
         boardPublicId: input.boardPublicId,
         visibility: input.visibility,
         isArchived: input.isArchived,
+        description: input.description,
+        isProject: input.isProject,
+        projectStatus: input.projectStatus,
+        projectOwnerId,
+        projectStartDate: input.projectStartDate,
+        projectEndDate: input.projectEndDate,
       });
 
       if (!result)

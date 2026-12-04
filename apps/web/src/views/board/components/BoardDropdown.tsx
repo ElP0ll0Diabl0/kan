@@ -4,6 +4,7 @@ import {
   HiEllipsisHorizontal,
   HiLink,
   HiOutlineDocumentDuplicate,
+  HiOutlinePresentationChartBar,
   HiOutlineTrash,
   HiOutlineStar,
   HiStar,
@@ -23,6 +24,7 @@ export default function BoardDropdown({
   isFavorite,
   boardName,
   boardUrl,
+  isProject,
 }: {
   isTemplate: boolean;
   isLoading: boolean;
@@ -31,11 +33,13 @@ export default function BoardDropdown({
   isFavorite?: boolean;
   boardName?: string;
   boardUrl?: string;
+  isProject?: boolean;
 }) {
   const router = useRouter();
   const { openModal } = useModal();
   const { showPopup } = usePopup();
-  const { canDeleteBoard, canCreateBoard, canArchiveBoard } = usePermissions();
+  const { canDeleteBoard, canCreateBoard, canArchiveBoard, canEditBoard } =
+    usePermissions();
   const utils = api.useUtils();
 
   const updateBoard = api.board.update.useMutation({
@@ -51,6 +55,16 @@ export default function BoardDropdown({
           icon: "success",
         });
         void router.push(`/boards`);
+      } else if (variables.isProject !== undefined) {
+        showPopup({
+          header: variables.isProject
+            ? t`Converted to a project board`
+            : t`Converted to a regular board`,
+          message: variables.isProject
+            ? t`Project fields and the Timeline view are now available.`
+            : t`Project fields and the Timeline view are now hidden.`,
+          icon: "success",
+        });
       } else if (variables.favorite !== undefined) {
         showPopup({
           header: variables.favorite
@@ -127,6 +141,20 @@ export default function BoardDropdown({
           label: t`Copy board URL`,
           action: handleCopyBoardUrl,
           icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
+        },
+      ]
+      : []),
+    ...(!isTemplate && canEditBoard
+      ? [
+        {
+          label: isProject
+            ? t`Convert to regular board`
+            : t`Convert to project board`,
+          action: () =>
+            updateBoard.mutate({ boardPublicId, isProject: !isProject }),
+          icon: (
+            <HiOutlinePresentationChartBar className="h-[16px] w-[16px] text-dark-900" />
+          ),
         },
       ]
       : []),

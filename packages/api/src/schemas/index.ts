@@ -4,6 +4,7 @@ export {
   boardBySlugSchema,
   boardCreateResponseSchema,
   boardUpdateResponseSchema,
+  projectStatusSchema,
 } from "./board";
 
 export {
@@ -13,7 +14,10 @@ export {
   commentResponseSchema,
   commentDeleteResponseSchema,
   activityItemSchema,
+  cardLinkSchema,
+  cardLinkDirectionalTypes,
 } from "./card";
+export type { CardLinkDirectionalType } from "./card";
 
 export {
   labelSchema,
