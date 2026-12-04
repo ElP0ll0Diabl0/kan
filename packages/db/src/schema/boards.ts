@@ -139,6 +139,43 @@ export const boardsRelations = relations(boards, ({ one, many }) => ({
     references: [workspaceMembers.id],
     relationName: "boardProjectOwner",
   }),
+  resources: many(boardResources),
+}));
+
+/** "Key resources" links shown on a board's Overview tab. */
+export const boardResources = pgTable(
+  "board_resource",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    boardId: bigint("boardId", { mode: "number" })
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 255 }).notNull(),
+    url: text("url").notNull(),
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+    deletedBy: uuid("deletedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+  },
+  (table) => [index("board_resource_board_idx").on(table.boardId)],
+).enableRLS();
+
+export const boardResourcesRelations = relations(boardResources, ({ one }) => ({
+  board: one(boards, {
+    fields: [boardResources.boardId],
+    references: [boards.id],
+    relationName: "boardResourcesBoard",
+  }),
+  createdBy: one(users, {
+    fields: [boardResources.createdBy],
+    references: [users.id],
+    relationName: "boardResourcesCreatedByUser",
+  }),
 }));
 
 export const userBoardFavorites = pgTable(

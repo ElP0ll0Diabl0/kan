@@ -19,6 +19,7 @@ export const cardUpdateResponseSchema = z.object({
   dueDate: z.date().nullable(),
   startDate: z.date().nullable(),
   completedAt: z.date().nullable(),
+  isMilestone: z.boolean(),
 });
 
 // ─── Card links ──────────────────────────────────────────────
@@ -84,6 +85,7 @@ export const cardDetailSchema = z.object({
   dueDate: z.date().nullable(),
   startDate: z.date().nullable(),
   completedAt: z.date().nullable(),
+  isMilestone: z.boolean(),
   createdBy: z.string().nullable(),
   labels: z.array(labelSchema),
   links: z.array(cardLinkSchema),

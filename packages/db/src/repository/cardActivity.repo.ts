@@ -2,7 +2,7 @@ import { and, asc, count, desc, eq, gt, inArray, isNull, lt, or } from "drizzle-
 
 import type { dbClient } from "@kan/db/client";
 import type { ActivityType } from "@kan/db/schema";
-import { cardActivities, comments } from "@kan/db/schema";
+import { cardActivities, cards, comments, lists } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
@@ -271,3 +271,53 @@ export const getPaginatedActivities = async (
 export type PaginatedActivitiesResult = Awaited<
   ReturnType<typeof getPaginatedActivities>
 >;
+
+/**
+ * Most recent activity across every live card on a board, newest first, for
+ * the board Overview feed. Comment bodies are not included.
+ */
+export const getRecentForBoard = async (
+  db: dbClient,
+  boardId: number,
+  limit: number,
+) => {
+  const boardCardIds = db
+    .select({ id: cards.id })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .where(
+      and(
+        eq(lists.boardId, boardId),
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+      ),
+    );
+
+  return db.query.cardActivities.findMany({
+    columns: {
+      publicId: true,
+      type: true,
+      createdAt: true,
+      toTitle: true,
+      fromTitle: true,
+      toDueDate: true,
+      toStartDate: true,
+      linkType: true,
+    },
+    with: {
+      card: { columns: { publicId: true, title: true } },
+      user: { columns: { name: true, email: true, image: true } },
+      fromList: { columns: { name: true } },
+      toList: { columns: { name: true } },
+      label: { columns: { name: true } },
+      member: {
+        columns: { publicId: true },
+        with: { user: { columns: { name: true, email: true } } },
+      },
+      relatedCard: { columns: { publicId: true, title: true } },
+    },
+    where: inArray(cardActivities.cardId, boardCardIds),
+    orderBy: [desc(cardActivities.createdAt), desc(cardActivities.id)],
+    limit,
+  });
+};

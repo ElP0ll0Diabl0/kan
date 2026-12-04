@@ -131,7 +131,9 @@ export default function List({
               />
             </form>
             {list.isDone && (
-              <Tooltip content={t`Done list: cards moved here are marked complete`}>
+              <Tooltip
+                content={t`Done list: cards moved here are marked complete`}
+              >
                 <span className="mr-1 inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-green-600/10 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-400">
                   <HiCheckCircle className="h-3.5 w-3.5" />
                   {t`Done`}
@@ -145,7 +147,7 @@ export default function List({
                 }
               >
                 <button
-                  className="mx-1 inline-flex h-fit items-center rounded-md p-1 px-1 text-sm font-semibold text-dark-50 hover:bg-light-400 disabled:opacity-60 disabled:cursor-not-allowed dark:hover:bg-dark-200"
+                  className="mx-1 inline-flex h-fit items-center rounded-md p-1 px-1 text-sm font-semibold text-dark-50 hover:bg-light-400 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-dark-200"
                   onClick={() => openNewCardForm(list.publicId)}
                   disabled={!canCreateCard}
                 >

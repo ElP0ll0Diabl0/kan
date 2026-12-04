@@ -29,54 +29,56 @@ export default function ChecklistItemMemberSelector({
   const utils = api.useUtils();
   const { showPopup } = usePopup();
 
-  const addOrRemoveItemMember = api.checklist.addOrRemoveItemMember.useMutation({
-    onMutate: async (update) => {
-      await utils.card.byId.cancel({ cardPublicId });
+  const addOrRemoveItemMember = api.checklist.addOrRemoveItemMember.useMutation(
+    {
+      onMutate: async (update) => {
+        await utils.card.byId.cancel({ cardPublicId });
 
-      const previous = utils.card.byId.getData({ cardPublicId });
+        const previous = utils.card.byId.getData({ cardPublicId });
 
-      utils.card.byId.setData({ cardPublicId }, (old) => {
-        if (!old) return old;
+        utils.card.byId.setData({ cardPublicId }, (old) => {
+          if (!old) return old;
 
-        const updatedChecklists = old.checklists.map((cl) => ({
-          ...cl,
-          items: cl.items.map((ci) => {
-            if (ci.publicId !== checklistItemPublicId) return ci;
+          const updatedChecklists = old.checklists.map((cl) => ({
+            ...cl,
+            items: cl.items.map((ci) => {
+              if (ci.publicId !== checklistItemPublicId) return ci;
 
-            const members = ci.members ?? [];
-            const hasMember = members.some(
-              (m) => m.publicId === update.workspaceMemberPublicId,
-            );
+              const members = ci.members ?? [];
+              const hasMember = members.some(
+                (m) => m.publicId === update.workspaceMemberPublicId,
+              );
 
-            return {
-              ...ci,
-              members: hasMember
-                ? members.filter(
-                    (m) => m.publicId !== update.workspaceMemberPublicId,
-                  )
-                : [...members, { publicId: update.workspaceMemberPublicId }],
-            };
-          }),
-        }));
+              return {
+                ...ci,
+                members: hasMember
+                  ? members.filter(
+                      (m) => m.publicId !== update.workspaceMemberPublicId,
+                    )
+                  : [...members, { publicId: update.workspaceMemberPublicId }],
+              };
+            }),
+          }));
 
-        return { ...old, checklists: updatedChecklists } as typeof old;
-      });
+          return { ...old, checklists: updatedChecklists } as typeof old;
+        });
 
-      return { previous };
+        return { previous };
+      },
+      onError: (_error, _vars, ctx) => {
+        if (ctx?.previous)
+          utils.card.byId.setData({ cardPublicId }, ctx.previous);
+        showPopup({
+          header: t`Unable to update task members`,
+          message: t`Please try again later, or contact customer support.`,
+          icon: "error",
+        });
+      },
+      onSettled: async () => {
+        await invalidateCard(utils, cardPublicId);
+      },
     },
-    onError: (_error, _vars, ctx) => {
-      if (ctx?.previous)
-        utils.card.byId.setData({ cardPublicId }, ctx.previous);
-      showPopup({
-        header: t`Unable to update task members`,
-        message: t`Please try again later, or contact customer support.`,
-        icon: "error",
-      });
-    },
-    onSettled: async () => {
-      await invalidateCard(utils, cardPublicId);
-    },
-  });
+  );
 
   const selectedMembers = members.filter((member) => member.selected);
 
@@ -107,7 +109,7 @@ export default function ChecklistItemMemberSelector({
         </div>
       ) : (
         <div
-          className="flex h-6 w-6 items-center justify-center rounded-md text-light-900 opacity-0 transition-opacity hover:bg-light-200 group-hover:opacity-100 dark:text-dark-700 dark:hover:bg-dark-200"
+          className="flex h-6 w-6 items-center justify-center rounded-md text-light-900 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-light-200 dark:text-dark-700 dark:hover:bg-dark-200"
           aria-label={t`Assign members`}
         >
           <HiOutlineUserPlus size={16} />

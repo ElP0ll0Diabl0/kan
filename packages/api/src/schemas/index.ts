@@ -5,6 +5,8 @@ export {
   boardCreateResponseSchema,
   boardUpdateResponseSchema,
   projectStatusSchema,
+  boardResourceSchema,
+  boardActivityItemSchema,
 } from "./board";
 
 export {

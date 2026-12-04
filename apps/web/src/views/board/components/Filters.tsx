@@ -2,6 +2,7 @@ import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
   HiMiniXMark,
+  HiOutlineCheckCircle,
   HiOutlineClock,
   HiOutlineSquare3Stack3D,
   HiOutlineTag,
@@ -67,6 +68,8 @@ const Filters = ({
           labels: [],
           lists: [],
           dueDate: [],
+          status: [],
+          q: [],
         },
       });
     } catch (error) {
@@ -172,6 +175,23 @@ const Filters = ({
       icon: <HiOutlineClock size={16} />,
       items: dueDateItems,
     },
+    {
+      key: "status",
+      label: t`Status`,
+      icon: <HiOutlineCheckCircle size={16} />,
+      items: [
+        {
+          key: "open",
+          value: t`Open`,
+          selected: router.query.status === "open",
+        },
+        {
+          key: "completed",
+          value: t`Completed`,
+          selected: router.query.status === "completed",
+        },
+      ],
+    },
   ];
 
   const handleSelect = async (
@@ -179,6 +199,16 @@ const Filters = ({
     item: { key: string },
   ) => {
     if (groupKey === null) return;
+    // Status is single-choice: picking the active option clears it.
+    if (groupKey === "status") {
+      const { status: current, ...rest } = router.query;
+      await router.push({
+        pathname: router.pathname,
+        query: current === item.key ? rest : { ...rest, status: item.key },
+      });
+      return;
+    }
+
     const currentQuery = router.query[groupKey] ?? [];
     const formattedCurrentQuery = Array.isArray(currentQuery)
       ? currentQuery
@@ -203,6 +233,8 @@ const Filters = ({
     ...formatToArray(router.query.labels),
     ...formatToArray(router.query.lists),
     ...formatToArray(router.query.dueDate),
+    ...formatToArray(router.query.status),
+    ...formatToArray(router.query.q),
   ].length;
 
   return (

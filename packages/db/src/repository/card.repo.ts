@@ -208,6 +208,7 @@ export const update = async (
     startDate?: Date | null;
     completedAt?: Date | null;
     completedBy?: string | null;
+    isMilestone?: boolean;
   },
   args: {
     cardPublicId: string;
@@ -222,6 +223,7 @@ export const update = async (
       startDate: cardInput.startDate,
       completedAt: cardInput.completedAt,
       completedBy: cardInput.completedBy,
+      isMilestone: cardInput.isMilestone,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -233,6 +235,7 @@ export const update = async (
       dueDate: cards.dueDate,
       startDate: cards.startDate,
       completedAt: cards.completedAt,
+      isMilestone: cards.isMilestone,
     });
 
   return result;
@@ -270,6 +273,7 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       dueDate: true,
       startDate: true,
       completedAt: true,
+      isMilestone: true,
     },
     with: {
       list: {
@@ -503,6 +507,7 @@ export const getWithListAndMembersByPublicId = async (
       dueDate: true,
       startDate: true,
       completedAt: true,
+      isMilestone: true,
       createdBy: true,
       cardNumber: true,
     },
@@ -924,6 +929,7 @@ export const reorder = async (
         dueDate: true,
         startDate: true,
         completedAt: true,
+      isMilestone: true,
       },
       where: eq(cards.id, card.id),
     });

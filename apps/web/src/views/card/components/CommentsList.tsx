@@ -54,18 +54,16 @@ const CommentsList = ({
 
   // The newest page is a live query so newly added/edited comments appear
   // automatically when the card is invalidated.
-  const {
-    data: newestPage,
-    isFetching: isFetchingNewest,
-  } = api.card.getActivities.useQuery(
-    {
-      cardPublicId,
-      limit: COMMENTS_PAGE_SIZE,
-      direction: "backward",
-      commentsOnly: true,
-    },
-    { enabled: !!cardPublicId && cardPublicId.length >= 12 },
-  );
+  const { data: newestPage, isFetching: isFetchingNewest } =
+    api.card.getActivities.useQuery(
+      {
+        cardPublicId,
+        limit: COMMENTS_PAGE_SIZE,
+        direction: "backward",
+        commentsOnly: true,
+      },
+      { enabled: !!cardPublicId && cardPublicId.length >= 12 },
+    );
 
   const newestComments = useMemo(
     () => newestPage?.activities ?? [],
@@ -89,7 +87,8 @@ const CommentsList = ({
   useLayoutEffect(() => {
     if (newestComments.length === 0) return;
 
-    const latestId = newestComments[newestComments.length - 1]?.publicId ?? null;
+    const latestId =
+      newestComments[newestComments.length - 1]?.publicId ?? null;
 
     if (!didInitialScrollRef.current) {
       didInitialScrollRef.current = true;
@@ -135,9 +134,7 @@ const CommentsList = ({
         cursor: new Date(oldest.createdAt).toISOString(),
       });
 
-      setOlderComments((prev) =>
-        dedupeById([...nextPage.activities, ...prev]),
-      );
+      setOlderComments((prev) => dedupeById([...nextPage.activities, ...prev]));
       setHasMoreOlder(nextPage.hasMore);
     } finally {
       setIsLoadingOlder(false);

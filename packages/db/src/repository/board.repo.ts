@@ -5,6 +5,7 @@ import {
   desc,
   eq,
   gte,
+  ilike,
   inArray,
   isNotNull,
   isNull,
@@ -349,6 +350,14 @@ const getFilteredCardPublicIds = async (
   return filteredCards.map((card) => card.publicId);
 };
 
+/** Case-insensitive title match; LIKE wildcards in the query are literal. */
+const buildSearchWhere = (search: string | undefined) => {
+  const trimmed = search?.trim();
+  if (!trimmed) return undefined;
+  const escaped = trimmed.replace(/[\\%_]/g, (c) => `\\${c}`);
+  return ilike(cards.title, `%${escaped}%`);
+};
+
 const cardPublicIdFilter = (cardIds: string[] | null) => {
   if (cardIds === null) return undefined;
   // An active filter that matched nothing must return no cards, not all.
@@ -366,6 +375,8 @@ export const getByPublicId = async (
     lists: string[];
     dueDate: DueDateFilter[];
     type: "regular" | "template" | undefined;
+    search?: string;
+    completion?: "open" | "completed";
   },
 ) => {
   const cardIds = await getFilteredCardPublicIds(
@@ -452,6 +463,7 @@ export const getByPublicId = async (
               dueDate: true,
               startDate: true,
               completedAt: true,
+              isMilestone: true,
               cardNumber: true,
             },
             with: {
@@ -527,6 +539,12 @@ export const getByPublicId = async (
               cardPublicIdFilter(cardIds),
               isNull(cards.deletedAt),
               buildDueDateWhere(filters.dueDate),
+              buildSearchWhere(filters.search),
+              filters.completion === "open"
+                ? isNull(cards.completedAt)
+                : filters.completion === "completed"
+                  ? isNotNull(cards.completedAt)
+                  : undefined,
             ),
             orderBy: [asc(cards.index)],
           },
