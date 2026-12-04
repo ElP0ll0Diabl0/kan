@@ -2,6 +2,9 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
+  HiOutlineBars3BottomLeft,
+  HiOutlineCalendarDays,
+  HiOutlineChartBar,
   HiOutlineInformationCircle,
   HiOutlineListBullet,
   HiOutlineViewColumns,
@@ -9,14 +12,16 @@ import {
 import { twMerge } from "tailwind-merge";
 
 import type { BoardTab } from "../boardTabs";
-import { boardTabHref } from "../boardTabs";
+import { boardTabHref, PROJECT_ONLY_TABS } from "../boardTabs";
 
 export default function BoardTabs({
   boardPublicId,
   activeTab,
+  isProject,
 }: {
   boardPublicId: string;
   activeTab: BoardTab;
+  isProject: boolean;
 }) {
   const router = useRouter();
 
@@ -36,14 +41,36 @@ export default function BoardTabs({
       label: t`List`,
       icon: <HiOutlineListBullet className="h-4 w-4" />,
     },
+    {
+      key: "timeline",
+      label: t`Timeline`,
+      icon: <HiOutlineBars3BottomLeft className="h-4 w-4" />,
+    },
+    {
+      key: "calendar",
+      label: t`Calendar`,
+      icon: <HiOutlineCalendarDays className="h-4 w-4" />,
+    },
+    {
+      key: "analytics",
+      label: t`Analytics`,
+      icon: <HiOutlineChartBar className="h-4 w-4" />,
+    },
   ];
+
+  const visibleTabs = tabs.filter(
+    (tab) =>
+      isProject ||
+      !PROJECT_ONLY_TABS.includes(tab.key) ||
+      tab.key === activeTab,
+  );
 
   return (
     <nav
       aria-label={t`Board views`}
       className="-mb-px flex gap-1 overflow-x-auto"
     >
-      {tabs.map((tab) => {
+      {visibleTabs.map((tab) => {
         const isActive = tab.key === activeTab;
         return (
           <Link
