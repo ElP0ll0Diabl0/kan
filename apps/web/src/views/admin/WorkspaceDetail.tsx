@@ -14,6 +14,7 @@ import { getAvatarUrl } from "~/utils/helpers";
 import { AddMemberModal } from "./components/AddMemberModal";
 import { ConfirmDialog } from "./components/ConfirmDialog";
 import { WorkspaceNotificationOverrides } from "./components/WorkspaceNotificationOverrides";
+import { WorkspaceRolePermissions } from "./components/WorkspaceRolePermissions";
 
 type WorkspaceRole = "admin" | "member" | "guest";
 
@@ -313,6 +314,16 @@ export function WorkspaceDetail() {
             })}
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-10">
+        <h2 className="mb-1 text-sm font-semibold text-neutral-900 dark:text-dark-1000">
+          {t`Roles & permissions`}
+        </h2>
+        <p className="mb-4 text-xs text-light-900 dark:text-dark-900">
+          {t`What each role can do in this workspace. Per-member overrides set in the workspace still apply on top.`}
+        </p>
+        <WorkspaceRolePermissions workspacePublicId={workspaceId} />
       </div>
 
       <div className="mt-10">

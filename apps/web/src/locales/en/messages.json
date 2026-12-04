@@ -55,13 +55,13 @@
     "translation": "{0} | {1}"
   },
   "OOQWx4": {
-    "translation": "{0} boards",
     "message": "{0} boards",
     "placeholders": {
       "0": ["selectedBoards.length"]
     },
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 191]]
+    "origin": [["src/views/reports/index.tsx", 191]],
+    "translation": "{0} boards"
   },
   "5z7zXv": {
     "message": "{0} completed",
@@ -71,6 +71,15 @@
     "comments": [],
     "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 441]],
     "translation": "{0} completed"
+  },
+  "7+M2HU": {
+    "translation": "{0} events",
+    "message": "{0} events",
+    "placeholders": {
+      "0": ["webhook.events.length"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 83]]
   },
   "mU+M00": {
     "message": "{0} has been added to your favorites.",
@@ -99,6 +108,15 @@
     "origin": [["src/views/board/components/NewCardForm.tsx", 463]],
     "translation": "{0} labels"
   },
+  "0jddIP": {
+    "translation": "{0} members",
+    "message": "{0} members",
+    "placeholders": {
+      "0": ["workspace.memberCount"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 521]]
+  },
   "9x4DAL": {
     "message": "{0} not found",
     "placeholders": {
@@ -109,14 +127,24 @@
     "translation": "{0} not found"
   },
   "wn1dAR": {
-    "translation": "{0} of {1} cards done",
     "message": "{0} of {1} cards done",
     "placeholders": {
       "0": ["board.completedCount"],
       "1": ["board.cardCount"]
     },
     "comments": [],
-    "origin": [["src/views/reports/RoadmapView.tsx", 224]]
+    "origin": [["src/views/reports/RoadmapView.tsx", 224]],
+    "translation": "{0} of {1} cards done"
+  },
+  "nKNSrl": {
+    "translation": "{0} of {1} events",
+    "message": "{0} of {1} events",
+    "placeholders": {
+      "0": ["value.length"],
+      "1": ["webhookEvents.length"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/components/WebhookEventPicker.tsx", 73]]
   },
   "6aPU2S": {
     "message": "{0} of {1} milestones done",
@@ -137,14 +165,32 @@
     "origin": [["src/views/board/components/BoardAnalyticsView.tsx", 442]],
     "translation": "{0} open"
   },
+  "fvImQM": {
+    "translation": "{0} selected",
+    "message": "{0} selected",
+    "placeholders": {
+      "0": ["selected.size"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 495]]
+  },
+  "4kleup": {
+    "translation": "{0} will stop receiving these events. Its admins will see the webhook disappear from their settings.",
+    "message": "{0} will stop receiving these events. Its admins will see the webhook disappear from their settings.",
+    "placeholders": {
+      "0": ["deleting.workspace.name"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 243]]
+  },
   "/HR/3B": {
-    "translation": "{0}% complete",
     "message": "{0}% complete",
     "placeholders": {
       "0": ["Math.round(row.progress * 100)"]
     },
     "comments": [],
-    "origin": [["src/views/reports/RoadmapView.tsx", 267]]
+    "origin": [["src/views/reports/RoadmapView.tsx", 267]],
+    "translation": "{0}% complete"
   },
   "0xWkkH": {
     "message": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}",
@@ -278,11 +324,18 @@
     "origin": [["src/views/home/index.tsx", 71]],
     "translation": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place."
   },
+  "0yimBh": {
+    "translation": "A template sets what admins, members and guests can do. Apply one to existing workspaces, or make it the default so new workspaces start with it. To change a single workspace, open it from the Workspaces tab.",
+    "message": "A template sets what admins, members and guests can do. Apply one to existing workspaces, or make it the default so new workspaces start with it. To change a single workspace, open it from the Workspaces tab.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 76]]
+  },
   "LuXP9q": {
     "message": "Access",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 155]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 156]],
     "translation": "Access"
   },
   "AeXO77": {
@@ -290,7 +343,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/SettingsLayout.tsx", 46]],
-    "translation": "Account"
+    "translation": "Account",
+    "obsolete": true
   },
   "TKFUnX": {
     "message": "Account deleted",
@@ -310,6 +364,20 @@
     ],
     "translation": "Account manager"
   },
+  "I9vlwt": {
+    "translation": "Account section",
+    "message": "Account section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/AccountLayout.tsx", 79]]
+  },
+  "4NUCPC": {
+    "translation": "Account sections",
+    "message": "Account sections",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/AccountLayout.tsx", 95]]
+  },
   "ELDxRa": {
     "message": "Actionable adaptive cards",
     "placeholders": {},
@@ -323,8 +391,11 @@
     "comments": [],
     "origin": [
       ["src/providers/keyboard-shortcuts.tsx", 56],
+      ["src/views/admin/ApiKeys.tsx", 104],
       ["src/views/admin/MemberDetail.tsx", 323],
-      ["src/views/admin/WorkspaceDetail.tsx", 227]
+      ["src/views/admin/Webhooks.tsx", 121],
+      ["src/views/admin/Webhooks.tsx", 181],
+      ["src/views/admin/WorkspaceDetail.tsx", 228]
     ],
     "translation": "Actions"
   },
@@ -349,7 +420,10 @@
     "origin": [
       ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 101],
       ["src/views/admin/MemberDetail.tsx", 257],
-      ["src/views/admin/WorkspaceDetail.tsx", 190],
+      ["src/views/admin/Webhooks.tsx", 69],
+      ["src/views/admin/Webhooks.tsx", 120],
+      ["src/views/admin/Webhooks.tsx", 180],
+      ["src/views/admin/WorkspaceDetail.tsx", 191],
       ["src/views/boards/index.tsx", 27],
       ["src/views/settings/components/NewWebhookModal.tsx", 321],
       ["src/views/settings/components/WebhookList.tsx", 106]
@@ -491,7 +565,7 @@
     "comments": [],
     "origin": [
       ["src/views/admin/components/AddMemberModal.tsx", 72],
-      ["src/views/admin/WorkspaceDetail.tsx", 210],
+      ["src/views/admin/WorkspaceDetail.tsx", 211],
       ["src/views/card/components/MemberSelector.tsx", 137],
       ["src/views/members/components/InviteMemberForm.tsx", 230]
     ],
@@ -508,7 +582,7 @@
     "message": "Add role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 141]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 104]],
     "translation": "Add role"
   },
   "c66yQa": {
@@ -669,7 +743,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 60],
+      ["src/components/AdminLayout.tsx", 70],
       ["src/components/SideNavigation.tsx", 246],
       ["src/views/admin/components/AddMemberModal.tsx", 146],
       ["src/views/admin/components/AddMembershipModal.tsx", 142],
@@ -677,9 +751,10 @@
       ["src/views/admin/components/InviteMemberModal.tsx", 268],
       ["src/views/admin/components/MemberBoardScope.tsx", 76],
       ["src/views/admin/components/MemberBoardScope.tsx", 102],
+      ["src/views/admin/components/PermissionMatrix.tsx", 12],
       ["src/views/admin/MemberDetail.tsx", 363],
       ["src/views/admin/Members.tsx", 130],
-      ["src/views/admin/WorkspaceDetail.tsx", 289],
+      ["src/views/admin/WorkspaceDetail.tsx", 290],
       ["src/views/board/components/BoardAccessForm.tsx", 162],
       ["src/views/board/components/BoardAccessForm.tsx", 200],
       ["src/views/board/components/BoardOverview.tsx", 382]
@@ -694,9 +769,16 @@
     "comments": [],
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 175],
-      ["src/views/admin/WorkspaceDetail.tsx", 95]
+      ["src/views/admin/WorkspaceDetail.tsx", 96]
     ],
     "translation": "Admin | {0}"
+  },
+  "F4fWpg": {
+    "translation": "Admin | API keys",
+    "message": "Admin | API keys",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 75]]
   },
   "yqKLKn": {
     "message": "Admin | Integrations",
@@ -734,6 +816,20 @@
     "comments": [],
     "origin": [["src/views/admin/Overview.tsx", 18]],
     "translation": "Admin | Overview"
+  },
+  "tO2mss": {
+    "translation": "Admin | Permissions",
+    "message": "Admin | Permissions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 68]]
+  },
+  "D5JL0/": {
+    "translation": "Admin | Webhooks",
+    "message": "Admin | Webhooks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 94]]
   },
   "b6ilQq": {
     "message": "Admin | Workspaces",
@@ -778,12 +874,29 @@
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 97]],
     "translation": "Advanced security, compliance, and dedicated support for large organizations."
   },
+  "sxA+G3": {
+    "translation": "All {0} permissions for {1}",
+    "message": "All {0} permissions for {1}",
+    "placeholders": {
+      "0": ["category.label"],
+      "1": ["roleLabel(role)"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/components/PermissionMatrix.tsx", 89]]
+  },
   "me3LEG": {
-    "translation": "All boards",
     "message": "All boards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 192]]
+    "origin": [["src/views/reports/index.tsx", 192]],
+    "translation": "All boards"
+  },
+  "pqT/38": {
+    "translation": "All events",
+    "message": "All events",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 82]]
   },
   "h2ztFt": {
     "message": "All Free features +",
@@ -931,12 +1044,18 @@
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 281]],
     "translation": "Anyone with this link can join your workspace"
   },
+  "niN0de": {
+    "translation": "Anything using this key will stop working immediately. This can't be undone; the owner would need to create a new key.",
+    "message": "Anything using this key will stop working immediately. This can't be undone; the owner would need to create a new key.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 192]]
+  },
   "OZtEcz": {
     "message": "API",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 70],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 237]
     ],
     "translation": "API"
@@ -973,7 +1092,12 @@
     "message": "API keys",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/ApiSettings.tsx", 22]],
+    "origin": [
+      ["src/components/AccountLayout.tsx", 35],
+      ["src/components/AdminLayout.tsx", 49],
+      ["src/views/admin/ApiKeys.tsx", 80],
+      ["src/views/settings/ApiSettings.tsx", 22]
+    ],
     "translation": "API keys"
   },
   "j2+d/o": {
@@ -997,6 +1121,64 @@
     "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 108]],
     "translation": "Application (client) ID"
   },
+  "mqPt2q": {
+    "translation": "Applied to {applied} workspaces.",
+    "message": "Applied to {applied} workspaces.",
+    "placeholders": {
+      "applied": ["applied"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 445]]
+  },
+  "Ao9/Px": {
+    "translation": "Applied to {applied} workspaces. {0} could not be found.",
+    "message": "Applied to {applied} workspaces. {0} could not be found.",
+    "placeholders": {
+      "0": ["missing.length"],
+      "applied": ["applied"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 444]]
+  },
+  "FavZCq": {
+    "translation": "Apply \"{0}\"",
+    "message": "Apply \"{0}\"",
+    "placeholders": {
+      "0": ["template.name"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 467]]
+  },
+  "QxYkf3": {
+    "translation": "Apply a template",
+    "message": "Apply a template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 101]]
+  },
+  "fCRxHR": {
+    "translation": "Apply it to workspaces or make it the default.",
+    "message": "Apply it to workspaces or make it the default.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 267]]
+  },
+  "8skExm": {
+    "translation": "Apply to {0} workspaces",
+    "message": "Apply to {0} workspaces",
+    "placeholders": {
+      "0": ["selected.size"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 541]]
+  },
+  "0sZl2n": {
+    "translation": "Apply to workspaces",
+    "message": "Apply to workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 141]]
+  },
   "yb/fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -1016,7 +1198,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 190],
+      ["src/views/admin/WorkspaceDetail.tsx", 191],
       ["src/views/boards/index.tsx", 28]
     ],
     "translation": "Archived"
@@ -1172,6 +1354,20 @@
     "origin": [["src/views/card/components/AttachmentUpload.tsx", 45]],
     "translation": "Attachment uploaded"
   },
+  "w/Sphq": {
+    "translation": "Attachments",
+    "message": "Attachments",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WebhookEventPicker.tsx", 33]]
+  },
+  "wTcjQo": {
+    "translation": "Audit log",
+    "message": "Audit log",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 336]]
+  },
   "6K92Uh": {
     "message": "Automatic user and group provisioning from your identity provider will be configurable here.",
     "placeholders": {},
@@ -1218,7 +1414,7 @@
     "message": "Back to workspaces",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 102]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 103]],
     "translation": "Back to workspaces"
   },
   "KNKCTb": {
@@ -1323,7 +1519,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 63],
+      ["src/components/SettingsLayout.tsx", 55],
       ["src/views/boards/components/TemplateBoards.tsx", 68],
       ["src/views/settings/BillingSettings.tsx", 88]
     ],
@@ -1376,7 +1572,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 149],
+      ["src/views/admin/WorkspaceDetail.tsx", 150],
       ["src/views/board/components/BoardTabs.tsx", 36],
       ["src/views/board/index.tsx", 632],
       ["src/views/card/index.tsx", 228],
@@ -1386,11 +1582,11 @@
     "translation": "Board"
   },
   "/bdb3Y": {
-    "translation": "Board / card",
     "message": "Board / card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 301]]
+    "origin": [["src/views/reports/index.tsx", 301]],
+    "translation": "Board / card"
   },
   "KpDzAl": {
     "message": "Board access",
@@ -1540,8 +1736,8 @@
     "origin": [
       ["src/components/SideNavigation.tsx", 113],
       ["src/views/admin/Overview.tsx", 12],
-      ["src/views/admin/WorkspaceDetail.tsx", 124],
-      ["src/views/admin/WorkspaceDetail.tsx", 142],
+      ["src/views/admin/WorkspaceDetail.tsx", 125],
+      ["src/views/admin/WorkspaceDetail.tsx", 143],
       ["src/views/admin/Workspaces.tsx", 58],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 73]
     ],
@@ -1604,8 +1800,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 151],
-      ["src/views/settings/components/RolePermissions.tsx", 60]
+      ["src/utils/permissionLabels.ts", 33],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 151]
     ],
     "translation": "Can add comments"
   },
@@ -1614,8 +1810,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 131],
-      ["src/views/settings/components/RolePermissions.tsx", 40]
+      ["src/utils/permissionLabels.ts", 13],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 131]
     ],
     "translation": "Can create boards"
   },
@@ -1624,8 +1820,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 146],
-      ["src/views/settings/components/RolePermissions.tsx", 55]
+      ["src/utils/permissionLabels.ts", 28],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 146]
     ],
     "translation": "Can create cards"
   },
@@ -1634,8 +1830,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 141],
-      ["src/views/settings/components/RolePermissions.tsx", 50]
+      ["src/utils/permissionLabels.ts", 23],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 141]
     ],
     "translation": "Can create lists"
   },
@@ -1644,8 +1840,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 136],
-      ["src/views/settings/components/RolePermissions.tsx", 45]
+      ["src/utils/permissionLabels.ts", 18],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 136]
     ],
     "translation": "Can create templates"
   },
@@ -1654,8 +1850,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 133],
-      ["src/views/settings/components/RolePermissions.tsx", 42]
+      ["src/utils/permissionLabels.ts", 15],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 133]
     ],
     "translation": "Can delete boards"
   },
@@ -1664,8 +1860,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 148],
-      ["src/views/settings/components/RolePermissions.tsx", 57]
+      ["src/utils/permissionLabels.ts", 30],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 148]
     ],
     "translation": "Can delete cards"
   },
@@ -1674,8 +1870,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 153],
-      ["src/views/settings/components/RolePermissions.tsx", 62]
+      ["src/utils/permissionLabels.ts", 35],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 153]
     ],
     "translation": "Can delete comments"
   },
@@ -1684,8 +1880,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 143],
-      ["src/views/settings/components/RolePermissions.tsx", 52]
+      ["src/utils/permissionLabels.ts", 25],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 143]
     ],
     "translation": "Can delete lists"
   },
@@ -1694,8 +1890,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 138],
-      ["src/views/settings/components/RolePermissions.tsx", 47]
+      ["src/utils/permissionLabels.ts", 20],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 138]
     ],
     "translation": "Can delete templates"
   },
@@ -1704,8 +1900,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 127],
-      ["src/views/settings/components/RolePermissions.tsx", 36]
+      ["src/utils/permissionLabels.ts", 9],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 127]
     ],
     "translation": "Can delete workspace"
   },
@@ -1714,8 +1910,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 132],
-      ["src/views/settings/components/RolePermissions.tsx", 41]
+      ["src/utils/permissionLabels.ts", 14],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 132]
     ],
     "translation": "Can edit boards"
   },
@@ -1724,8 +1920,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 147],
-      ["src/views/settings/components/RolePermissions.tsx", 56]
+      ["src/utils/permissionLabels.ts", 29],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 147]
     ],
     "translation": "Can edit cards"
   },
@@ -1734,8 +1930,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 152],
-      ["src/views/settings/components/RolePermissions.tsx", 61]
+      ["src/utils/permissionLabels.ts", 34],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 152]
     ],
     "translation": "Can edit comments"
   },
@@ -1744,8 +1940,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 142],
-      ["src/views/settings/components/RolePermissions.tsx", 51]
+      ["src/utils/permissionLabels.ts", 24],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 142]
     ],
     "translation": "Can edit lists"
   },
@@ -1754,8 +1950,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 157],
-      ["src/views/settings/components/RolePermissions.tsx", 66]
+      ["src/utils/permissionLabels.ts", 39],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 157]
     ],
     "translation": "Can edit member roles and permissions"
   },
@@ -1764,8 +1960,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 137],
-      ["src/views/settings/components/RolePermissions.tsx", 46]
+      ["src/utils/permissionLabels.ts", 19],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 137]
     ],
     "translation": "Can edit templates"
   },
@@ -1774,8 +1970,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 126],
-      ["src/views/settings/components/RolePermissions.tsx", 35]
+      ["src/utils/permissionLabels.ts", 8],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 126]
     ],
     "translation": "Can edit workspace"
   },
@@ -1784,8 +1980,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 156],
-      ["src/views/settings/components/RolePermissions.tsx", 65]
+      ["src/utils/permissionLabels.ts", 38],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 156]
     ],
     "translation": "Can invite members"
   },
@@ -1794,8 +1990,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 128],
-      ["src/views/settings/components/RolePermissions.tsx", 37]
+      ["src/utils/permissionLabels.ts", 10],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 128]
     ],
     "translation": "Can manage workspace settings"
   },
@@ -1804,8 +2000,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 158],
-      ["src/views/settings/components/RolePermissions.tsx", 67]
+      ["src/utils/permissionLabels.ts", 40],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 158]
     ],
     "translation": "Can remove members"
   },
@@ -1814,8 +2010,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 130],
-      ["src/views/settings/components/RolePermissions.tsx", 39]
+      ["src/utils/permissionLabels.ts", 12],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 130]
     ],
     "translation": "Can view boards"
   },
@@ -1824,8 +2020,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 145],
-      ["src/views/settings/components/RolePermissions.tsx", 54]
+      ["src/utils/permissionLabels.ts", 27],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 145]
     ],
     "translation": "Can view cards"
   },
@@ -1834,8 +2030,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 150],
-      ["src/views/settings/components/RolePermissions.tsx", 59]
+      ["src/utils/permissionLabels.ts", 32],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 150]
     ],
     "translation": "Can view comments"
   },
@@ -1844,8 +2040,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 140],
-      ["src/views/settings/components/RolePermissions.tsx", 49]
+      ["src/utils/permissionLabels.ts", 22],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 140]
     ],
     "translation": "Can view lists"
   },
@@ -1854,8 +2050,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 155],
-      ["src/views/settings/components/RolePermissions.tsx", 64]
+      ["src/utils/permissionLabels.ts", 37],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 155]
     ],
     "translation": "Can view members"
   },
@@ -1864,8 +2060,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 160],
-      ["src/views/settings/components/RolePermissions.tsx", 69]
+      ["src/utils/permissionLabels.ts", 42],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 160]
     ],
     "translation": "Can view settings"
   },
@@ -1874,8 +2070,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 135],
-      ["src/views/settings/components/RolePermissions.tsx", 44]
+      ["src/utils/permissionLabels.ts", 17],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 135]
     ],
     "translation": "Can view templates"
   },
@@ -1884,8 +2080,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/members/components/EditMemberPermissionsModal.tsx", 125],
-      ["src/views/settings/components/RolePermissions.tsx", 34]
+      ["src/utils/permissionLabels.ts", 7],
+      ["src/views/members/components/EditMemberPermissionsModal.tsx", 125]
     ],
     "translation": "Can view workspace"
   },
@@ -1902,6 +2098,9 @@
       ["src/views/admin/components/InviteMemberModal.tsx", 279],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 318],
       ["src/views/admin/NotificationEditor.tsx", 162],
+      ["src/views/admin/Permissions.tsx", 392],
+      ["src/views/admin/Permissions.tsx", 529],
+      ["src/views/admin/Webhooks.tsx", 381],
       ["src/views/board/components/BoardOverview.tsx", 575],
       ["src/views/board/components/CardContextDuplicateModal.tsx", 267],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 44],
@@ -1921,8 +2120,8 @@
       ["src/views/settings/components/DeleteAccountConfirmation.tsx", 88],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 75],
       ["src/views/settings/components/DeleteWorkspaceConfirmation.tsx", 98],
-      ["src/views/settings/components/RolePermissions.tsx", 374],
-      ["src/views/settings/components/RolePermissions.tsx", 433],
+      ["src/views/settings/components/RolePermissions.tsx", 337],
+      ["src/views/settings/components/RolePermissions.tsx", 396],
       ["src/views/settings/components/UpgradeToProConfirmation.tsx", 108]
     ],
     "translation": "Cancel"
@@ -1966,6 +2165,20 @@
     "comments": [],
     "origin": [["src/views/admin/components/notificationEvents.ts", 116]],
     "translation": "Card events"
+  },
+  "ZlcLiS": {
+    "translation": "Card fields",
+    "message": "Card fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WebhookEventPicker.tsx", 28]]
+  },
+  "XUYBDe": {
+    "translation": "Card lifecycle",
+    "message": "Card lifecycle",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WebhookEventPicker.tsx", 27]]
   },
   "wmwvU1": {
     "message": "Card moved",
@@ -2094,6 +2307,13 @@
     "origin": [["src/views/card/components/ActivityList.tsx", 356]],
     "translation": "changed the start date to <0>{formattedDate}</0>"
   },
+  "EfVvTm": {
+    "translation": "Changes apply the next time the template is applied.",
+    "message": "Changes apply the next time the template is applied.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 266]]
+  },
   "nuBbBr": {
     "message": "Chart",
     "placeholders": {},
@@ -2138,6 +2358,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 32],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 108],
       ["src/views/pricing/components/PricingTiers.tsx", 39]
     ],
@@ -2166,6 +2387,20 @@
     "comments": [],
     "origin": [["src/views/board/components/BoardAccessForm.tsx", 79]],
     "translation": "Choose who in the workspace can access this board."
+  },
+  "/nJBXE": {
+    "translation": "Choose…",
+    "message": "Choose…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 114]]
+  },
+  "xCJdfg": {
+    "translation": "Clear",
+    "message": "Clear",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WebhookEventPicker.tsx", 88]]
   },
   "ysqaku": {
     "message": "Clear {label}",
@@ -2261,6 +2496,8 @@
     "origin": [
       ["src/components/Dashboard.tsx", 314],
       ["src/components/schedule/CardCalendar.tsx", 493],
+      ["src/views/admin/Permissions.tsx", 229],
+      ["src/views/admin/Webhooks.tsx", 317],
       ["src/views/card/CardModal.tsx", 184],
       ["src/views/card/index.tsx", 280],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 179],
@@ -2292,13 +2529,13 @@
     "translation": "Collaboration"
   },
   "tTipyO": {
-    "translation": "Collapse {0}",
     "message": "Collapse {0}",
     "placeholders": {
       "0": ["row.group.name"]
     },
     "comments": [],
-    "origin": [["src/components/schedule/GanttChart.tsx", 355]]
+    "origin": [["src/components/schedule/GanttChart.tsx", 355]],
+    "translation": "Collapse {0}"
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -2324,6 +2561,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 31],
       ["src/views/card/CardModal.tsx", 392],
       ["src/views/card/index.tsx", 422],
       ["src/views/home/components/Features.tsx", 105],
@@ -2717,6 +2955,15 @@
     ],
     "translation": "Copy members"
   },
+  "l8k0t6": {
+    "translation": "Copy of {0}",
+    "message": "Copy of {0}",
+    "placeholders": {
+      "0": ["workspace.name"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 359]]
+  },
   "7mrkyO": {
     "message": "Copy ticket ID",
     "placeholders": {},
@@ -2861,21 +3108,27 @@
     "message": "Create role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 381]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 344]],
     "translation": "Create role"
   },
   "A5hiCy": {
     "message": "Create template",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewTemplateForm.tsx", 132]],
+    "origin": [
+      ["src/views/admin/Permissions.tsx", 399],
+      ["src/views/board/components/NewTemplateForm.tsx", 132]
+    ],
     "translation": "Create template"
   },
   "SiPp29": {
     "message": "Create webhook",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 344]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 388],
+      ["src/views/settings/components/NewWebhookModal.tsx", 344]
+    ],
     "translation": "Create webhook"
   },
   "FdtSNC": {
@@ -2894,8 +3147,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 132],
-      ["src/views/admin/WorkspaceDetail.tsx", 161],
+      ["src/views/admin/ApiKeys.tsx", 102],
+      ["src/views/admin/WorkspaceDetail.tsx", 133],
+      ["src/views/admin/WorkspaceDetail.tsx", 162],
       ["src/views/admin/Workspaces.tsx", 61],
       ["src/views/board/components/BoardAnalyticsView.tsx", 218],
       ["src/views/board/components/BoardAnalyticsView.tsx", 503],
@@ -2903,6 +3157,13 @@
       ["src/views/settings/components/WebhookList.tsx", 238]
     ],
     "translation": "Created"
+  },
+  "NCIYDF": {
+    "translation": "Created by",
+    "message": "Created by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 179]]
   },
   "f8lDFq": {
     "message": "created the card",
@@ -3039,21 +3300,21 @@
     "translation": "Dark"
   },
   "vAbKJL": {
-    "translation": "Dated cards and projects across every board you can see in this workspace.",
     "message": "Dated cards and projects across every board you can see in this workspace.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 238]]
+    "origin": [["src/views/reports/index.tsx", 238]],
+    "translation": "Dated cards and projects across every board you can see in this workspace."
   },
   "uPIuXe": {
-    "translation": "Dates from cards",
     "message": "Dates from cards",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/views/reports/RoadmapView.tsx", 155],
       ["src/views/reports/RoadmapView.tsx", 267]
-    ]
+    ],
+    "translation": "Dates from cards"
   },
   "cp1rsD": {
     "message": "Deactivate invite link",
@@ -3068,6 +3329,13 @@
     "comments": [],
     "origin": [["src/views/pricing/components/PricingTiers.tsx", 104]],
     "translation": "Dedicated account manager"
+  },
+  "GbVGlA": {
+    "translation": "Default for new workspaces",
+    "message": "Default for new workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 116]]
   },
   "nBXcNO": {
     "message": "Default subject",
@@ -3099,15 +3367,32 @@
       ["src/components/LabelForm.tsx", 228],
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 52],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 203],
+      ["src/views/admin/Permissions.tsx", 173],
+      ["src/views/admin/Permissions.tsx", 203],
+      ["src/views/admin/Webhooks.tsx", 156],
+      ["src/views/admin/Webhooks.tsx", 222],
+      ["src/views/admin/Webhooks.tsx", 246],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 47],
       ["src/views/card/components/DeleteCardConfirmation.tsx", 98],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 67],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 83],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 82],
-      ["src/views/settings/components/RolePermissions.tsx", 447],
+      ["src/views/settings/components/RolePermissions.tsx", 410],
       ["src/views/settings/components/WebhookList.tsx", 140]
     ],
     "translation": "Delete"
+  },
+  "Tf88pC": {
+    "translation": "Delete {0}?",
+    "message": "Delete {0}?",
+    "placeholders": {
+      "0": ["deleting.name"]
+    },
+    "comments": [],
+    "origin": [
+      ["src/views/admin/Permissions.tsx", 197],
+      ["src/views/admin/Webhooks.tsx", 240]
+    ]
   },
   "ZDGm40": {
     "message": "Delete account",
@@ -3156,8 +3441,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RolePermissions.tsx", 179],
-      ["src/views/settings/components/RolePermissions.tsx", 422]
+      ["src/views/settings/components/RolePermissions.tsx", 142],
+      ["src/views/settings/components/RolePermissions.tsx", 385]
     ],
     "translation": "Delete role"
   },
@@ -3174,7 +3459,7 @@
       "0": ["formatRoleLabel(role.name)"]
     },
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 425]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 388]],
     "translation": "Delete the \"{0}\" role? Any members with this role will be reassigned to the Member role."
   },
   "snMaH4": {
@@ -3240,7 +3525,10 @@
     "message": "Dependencies & links",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/CardLinks.tsx", 165]],
+    "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 34],
+      ["src/views/card/components/CardLinks.tsx", 165]
+    ],
     "translation": "Dependencies & links"
   },
   "Nu4oKW": {
@@ -3254,7 +3542,10 @@
     "message": "Description (optional)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 367]],
+    "origin": [
+      ["src/views/admin/Permissions.tsx", 370],
+      ["src/views/settings/components/RolePermissions.tsx", 330]
+    ],
     "translation": "Description (optional)"
   },
   "f8fH8W": {
@@ -3370,7 +3661,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/UserMenu.tsx", 209],
+      ["src/components/UserMenu.tsx", 218],
       ["src/views/boards/components/TemplateBoards.tsx", 24],
       ["src/views/boards/components/TemplateBoards.tsx", 30],
       ["src/views/boards/components/TemplateBoards.tsx", 36],
@@ -3544,6 +3835,13 @@
     ],
     "translation": "Duplicating…"
   },
+  "nKzDxK": {
+    "translation": "e.g. Client workspaces",
+    "message": "e.g. Client workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 338]]
+  },
   "ymv9ZH": {
     "message": "e.g. Company Entra ID",
     "placeholders": {},
@@ -3559,6 +3857,8 @@
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 42],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 174],
       ["src/views/admin/MemberDetail.tsx", 276],
+      ["src/views/admin/Permissions.tsx", 148],
+      ["src/views/admin/Webhooks.tsx", 149],
       ["src/views/settings/components/WebhookList.tsx", 132]
     ],
     "translation": "Edit"
@@ -3593,6 +3893,13 @@
     "origin": [["src/views/admin/integrations/SsoIntegrationPanel.tsx", 222]],
     "translation": "Edit connection"
   },
+  "H7mx64": {
+    "translation": "Edit global webhook",
+    "message": "Edit global webhook",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 313]]
+  },
   "dgr4Kq": {
     "message": "Edit label",
     "placeholders": {},
@@ -3614,8 +3921,15 @@
     "message": "Edit role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 358]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 321]],
     "translation": "Edit role"
+  },
+  "bHboUQ": {
+    "translation": "Edit template",
+    "message": "Edit template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 323]]
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -3830,6 +4144,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/ApiKeys.tsx", 103],
+      ["src/views/admin/ApiKeys.tsx", 159],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 169],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 301],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 306]
@@ -3895,7 +4211,10 @@
     "message": "Enter new secret to update",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 258]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 367],
+      ["src/views/settings/components/NewWebhookModal.tsx", 258]
+    ],
     "translation": "Enter new secret to update"
   },
   "2hO0G0": {
@@ -4143,10 +4462,20 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/Webhooks.tsx", 119],
+      ["src/views/admin/Webhooks.tsx", 178],
+      ["src/views/admin/Webhooks.tsx", 374],
       ["src/views/settings/components/NewWebhookModal.tsx", 271],
       ["src/views/settings/components/WebhookList.tsx", 226]
     ],
     "translation": "Events"
+  },
+  "0drnwD": {
+    "translation": "Events from every workspace will be sent to this URL.",
+    "message": "Events from every workspace will be sent to this URL.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 280]]
   },
   "hA7sdV": {
     "message": "Every card has a date.",
@@ -4154,6 +4483,13 @@
     "comments": [],
     "origin": [["src/components/schedule/CardCalendar.tsx", 349]],
     "translation": "Every card has a date."
+  },
+  "KYi41E": {
+    "translation": "Every personal API key on this instance. Disable a key to block it straight away while keeping it for the owner to see, or revoke it to delete it. Keys are created by each user under Your account → API.",
+    "message": "Every personal API key on this instance. Disable a key to block it straight away while keeping it for the owner to see, or revoke it to delete it. Keys are created by each user under Your account → API.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 83]]
   },
   "iqEhGc": {
     "message": "Everyone in the workspace can access this board.",
@@ -4184,13 +4520,20 @@
     "translation": "Execution"
   },
   "WXp971": {
-    "translation": "Expand {0}",
     "message": "Expand {0}",
     "placeholders": {
       "0": ["row.group.name"]
     },
     "comments": [],
-    "origin": [["src/components/schedule/GanttChart.tsx", 354]]
+    "origin": [["src/components/schedule/GanttChart.tsx", 354]],
+    "translation": "Expand {0}"
+  },
+  "M1RnFv": {
+    "translation": "Expired",
+    "message": "Expired",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 138]]
   },
   "GwNIE2": {
     "message": "Extended Roadmap",
@@ -4339,7 +4682,7 @@
     "comments": [],
     "origin": [
       ["src/components/FeedbackModal.tsx", 59],
-      ["src/components/UserMenu.tsx", 217]
+      ["src/components/UserMenu.tsx", 226]
     ],
     "translation": "Feedback"
   },
@@ -4456,11 +4799,11 @@
     "translation": "Fun"
   },
   "MeLVaU": {
-    "translation": "Gantt",
     "message": "Gantt",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 156]]
+    "origin": [["src/views/reports/index.tsx", 156]],
+    "translation": "Gantt"
   },
   "Weq9zb": {
     "message": "General",
@@ -4577,6 +4920,13 @@
     ],
     "translation": "Global"
   },
+  "8DMIz9": {
+    "translation": "Global webhooks",
+    "message": "Global webhooks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 99]]
+  },
   "7eMo+U": {
     "message": "Go Home",
     "placeholders": {},
@@ -4674,17 +5024,18 @@
       ["src/views/admin/components/AddMemberModal.tsx", 148],
       ["src/views/admin/components/AddMembershipModal.tsx", 144],
       ["src/views/admin/components/InviteMemberModal.tsx", 212],
+      ["src/views/admin/components/PermissionMatrix.tsx", 16],
       ["src/views/admin/MemberDetail.tsx", 365],
-      ["src/views/admin/WorkspaceDetail.tsx", 291]
+      ["src/views/admin/WorkspaceDetail.tsx", 292]
     ],
     "translation": "Guest"
   },
   "6OkCKR": {
-    "translation": "Hide completed",
     "message": "Hide completed",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 202]]
+    "origin": [["src/views/reports/index.tsx", 202]],
+    "translation": "Hide completed"
   },
   "CB/NpV": {
     "message": "High Priority",
@@ -4704,7 +5055,10 @@
     "message": "HMAC secret for signature verification",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 259]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 368],
+      ["src/views/settings/components/NewWebhookModal.tsx", 259]
+    ],
     "translation": "HMAC secret for signature verification"
   },
   "LrcnbT": {
@@ -4922,8 +5276,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 42],
-      ["src/components/SettingsLayout.tsx", 82],
+      ["src/components/AccountLayout.tsx", 41],
+      ["src/components/AdminLayout.tsx", 52],
       ["src/views/home/components/Features.tsx", 121]
     ],
     "translation": "Integrations"
@@ -5067,6 +5421,13 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 82]],
     "translation": "Junior"
   },
+  "h/A0vP": {
+    "translation": "Kan defaults",
+    "message": "Kan defaults",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 356]]
+  },
   "aWDhU5": {
     "message": "Kanban is better with a team. Perfect for small and growing teams looking to collaborate.",
     "placeholders": {},
@@ -5090,6 +5451,13 @@
       ["src/views/settings/components/DeleteWorkspaceConfirmation.tsx", 67]
     ],
     "translation": "Keep in mind that this action is irreversible."
+  },
+  "7sMeHQ": {
+    "translation": "Key",
+    "message": "Key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 99]]
   },
   "PP0vs/": {
     "message": "Key resources",
@@ -5117,6 +5485,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 29],
       ["src/views/board/components/BoardListView.tsx", 174],
       ["src/views/board/components/CardContextLabelsModal.tsx", 31],
       ["src/views/board/components/Filters.tsx", 158],
@@ -5155,6 +5524,13 @@
     "comments": [],
     "origin": [["src/components/FontSizeSelector.tsx", 9]],
     "translation": "Large"
+  },
+  "JGvwnU": {
+    "translation": "Last used",
+    "message": "Last used",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 101]]
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -5384,7 +5760,7 @@
     "message": "Logout",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 227]],
+    "origin": [["src/components/UserMenu.tsx", 236]],
     "translation": "Logout"
   },
   "vuxdLS": {
@@ -5428,6 +5804,13 @@
     "comments": [],
     "origin": [["src/views/admin/MemberDetail.tsx", 213]],
     "translation": "Make admin"
+  },
+  "LcyTY9": {
+    "translation": "Make default",
+    "message": "Make default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 166]]
   },
   "DbZgsJ": {
     "message": "Make template",
@@ -5564,8 +5947,9 @@
       ["src/views/admin/components/AddMemberModal.tsx", 147],
       ["src/views/admin/components/AddMembershipModal.tsx", 143],
       ["src/views/admin/components/InviteMemberModal.tsx", 211],
+      ["src/views/admin/components/PermissionMatrix.tsx", 14],
       ["src/views/admin/MemberDetail.tsx", 364],
-      ["src/views/admin/WorkspaceDetail.tsx", 290],
+      ["src/views/admin/WorkspaceDetail.tsx", 291],
       ["src/views/card/components/ActivityList.tsx", 57],
       ["src/views/card/components/ActivityList.tsx", 96]
     ],
@@ -5587,7 +5971,7 @@
     "comments": [],
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 99],
-      ["src/views/admin/WorkspaceDetail.tsx", 66]
+      ["src/views/admin/WorkspaceDetail.tsx", 67]
     ],
     "translation": "Member removed"
   },
@@ -5603,9 +5987,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 34],
+      ["src/components/AdminLayout.tsx", 37],
       ["src/components/SideNavigation.tsx", 139],
-      ["src/views/admin/WorkspaceDetail.tsx", 203],
+      ["src/views/admin/components/WebhookEventPicker.tsx", 30],
+      ["src/views/admin/WorkspaceDetail.tsx", 204],
       ["src/views/admin/Workspaces.tsx", 55],
       ["src/views/board/components/BoardOverview.tsx", 387],
       ["src/views/board/components/Filters.tsx", 150],
@@ -5626,11 +6011,18 @@
     "origin": [["src/views/members/index.tsx", 284]],
     "translation": "Members | {0}"
   },
+  "jB9pYJ": {
+    "translation": "Members of this workspace have the new permissions now.",
+    "message": "Members of this workspace have the new permissions now.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 62]]
+  },
   "6et+m6": {
     "message": "Members with this role were moved to the Member role.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 405]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 368]],
     "translation": "Members with this role were moved to the Member role."
   },
   "iaM74K": {
@@ -5706,7 +6098,10 @@
     "message": "Milestones",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 604]],
+    "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 35],
+      ["src/views/board/components/BoardOverview.tsx", 604]
+    ],
     "translation": "Milestones"
   },
   "hty0d5": {
@@ -5788,6 +6183,10 @@
     "origin": [
       ["src/components/LabelForm.tsx", 135],
       ["src/views/admin/components/MemberEditForm.tsx", 76],
+      ["src/views/admin/Permissions.tsx", 332],
+      ["src/views/admin/Webhooks.tsx", 117],
+      ["src/views/admin/Webhooks.tsx", 175],
+      ["src/views/admin/Webhooks.tsx", 330],
       ["src/views/board/components/BoardListView.tsx", 150],
       ["src/views/board/components/NewTemplateForm.tsx", 118],
       ["src/views/boards/components/NewBoardForm.tsx", 134],
@@ -5816,6 +6215,13 @@
     "comments": [],
     "origin": [["src/components/FeedbackModal.tsx", 95]],
     "translation": "Need help?"
+  },
+  "qqeAJM": {
+    "translation": "Never",
+    "message": "Never",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 152]]
   },
   "isRobC": {
     "message": "New",
@@ -5863,6 +6269,16 @@
     "comments": [],
     "origin": [["src/views/admin/components/notificationEvents.ts", 53]],
     "translation": "New comment"
+  },
+  "R8FsC4": {
+    "translation": "New global webhook",
+    "message": "New global webhook",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 109],
+      ["src/views/admin/Webhooks.tsx", 313]
+    ]
   },
   "WYwN1G": {
     "message": "New import",
@@ -5917,14 +6333,24 @@
     "message": "New role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 358]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 321]],
     "translation": "New role"
+  },
+  "s+lyO7": {
+    "translation": "New role template",
+    "message": "New role template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 323]]
   },
   "G1Gw0v": {
     "message": "New template",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewTemplateForm.tsx", 104]],
+    "origin": [
+      ["src/views/admin/Permissions.tsx", 83],
+      ["src/views/board/components/NewTemplateForm.tsx", 104]
+    ],
     "translation": "New template"
   },
   "RJA+sg": {
@@ -5947,6 +6373,20 @@
     "comments": [],
     "origin": [["src/components/NewWorkspaceForm.tsx", 146]],
     "translation": "New workspace"
+  },
+  "Zwca6O": {
+    "translation": "New workspaces use Kan's built-in role permissions. Create a template to standardise roles across workspaces.",
+    "message": "New workspaces use Kan's built-in role permissions. Create a template to standardise roles across workspaces.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 97]]
+  },
+  "kP38Pk": {
+    "translation": "New workspaces will go back to Kan's built-in role permissions. Workspaces it was applied to keep their current permissions.",
+    "message": "New workspaces will go back to Kan's built-in role permissions. Workspaces it was applied to keep their current permissions.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 200]]
   },
   "5ACX4z": {
     "message": "Newsletter",
@@ -5995,6 +6435,13 @@
     ],
     "translation": "No activity yet"
   },
+  "pnq0SM": {
+    "translation": "No API keys",
+    "message": "No API keys",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 123]]
+  },
   "tlhgDC": {
     "message": "No archived boards",
     "placeholders": {},
@@ -6023,7 +6470,7 @@
     "message": "No boards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 172]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 173]],
     "translation": "No boards"
   },
   "2Bu8xj": {
@@ -6034,11 +6481,11 @@
     "translation": "No boards found"
   },
   "CD/6mh": {
-    "translation": "No boards match the current filters.",
     "message": "No boards match the current filters.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/RoadmapView.tsx", 231]]
+    "origin": [["src/views/reports/RoadmapView.tsx", 231]],
+    "translation": "No boards match the current filters."
   },
   "5qw2FY": {
     "message": "No cards match the current filters",
@@ -6072,11 +6519,11 @@
     "translation": "No credit card required"
   },
   "CWM8vp": {
-    "translation": "No dated cards match the current filters.",
     "message": "No dated cards match the current filters.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 302]]
+    "origin": [["src/views/reports/index.tsx", 302]],
+    "translation": "No dated cards match the current filters."
   },
   "MK16u2": {
     "message": "No dates",
@@ -6086,11 +6533,11 @@
     "translation": "No dates"
   },
   "TBOxIv": {
-    "translation": "No dates yet",
     "message": "No dates yet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/RoadmapView.tsx", 295]]
+    "origin": [["src/views/reports/RoadmapView.tsx", 295]],
+    "translation": "No dates yet"
   },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
@@ -6105,6 +6552,13 @@
     "comments": [],
     "origin": [["src/views/board/components/BoardOverview.tsx", 647]],
     "translation": "No due date"
+  },
+  "uMkRcO": {
+    "translation": "No global webhooks",
+    "message": "No global webhooks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 131]]
   },
   "TXO5TM": {
     "message": "No keyboard shortcuts registered.",
@@ -6134,6 +6588,13 @@
     "origin": [["src/views/board/index.tsx", 830]],
     "translation": "No lists have been created yet"
   },
+  "E4BYMW": {
+    "translation": "No matching API keys",
+    "message": "No matching API keys",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 123]]
+  },
   "qRyiNn": {
     "message": "No matching cards",
     "placeholders": {},
@@ -6145,7 +6606,7 @@
     "message": "No members",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 238]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 239]],
     "translation": "No members"
   },
   "ERBBcP": {
@@ -6185,11 +6646,18 @@
     "origin": [["src/components/CommandPallette.tsx", 193]],
     "translation": "No results found for \"{debouncedQuery}\"."
   },
+  "GlJZ03": {
+    "translation": "No role templates yet",
+    "message": "No role templates yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 94]]
+  },
   "Q9pQaX": {
     "message": "No roles found for this workspace yet.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 147]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 110]],
     "translation": "No roles found for this workspace yet."
   },
   "qpC74J": {
@@ -6216,6 +6684,13 @@
     "origin": [["src/views/settings/components/WebhookList.tsx", 196]],
     "translation": "No webhooks configured. Add a webhook to receive notifications."
   },
+  "QYJ+H8": {
+    "translation": "No workspace webhooks",
+    "message": "No workspace webhooks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 191]]
+  },
   "/XvL19": {
     "message": "No workspaces found",
     "placeholders": {},
@@ -6223,6 +6698,7 @@
     "origin": [
       ["src/views/admin/components/AddMembershipModal.tsx", 94],
       ["src/views/admin/components/InviteMemberModal.tsx", 176],
+      ["src/views/admin/Permissions.tsx", 505],
       ["src/views/admin/Workspaces.tsx", 82]
     ],
     "translation": "No workspaces found"
@@ -6277,8 +6753,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 37],
-      ["src/views/admin/WorkspaceDetail.tsx", 320]
+      ["src/components/AccountLayout.tsx", 29],
+      ["src/components/AdminLayout.tsx", 45],
+      ["src/views/admin/WorkspaceDetail.tsx", 331]
     ],
     "translation": "Notifications"
   },
@@ -6465,7 +6942,7 @@
     "message": "Override the global notification defaults for this workspace. \"Use global\" inherits the instance-wide setting.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 323]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 334]],
     "translation": "Override the global notification defaults for this workspace. \"Use global\" inherits the instance-wide setting."
   },
   "P6dJdq": {
@@ -6480,7 +6957,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 32],
+      ["src/components/AdminLayout.tsx", 35],
       ["src/views/admin/MemberDetail.tsx", 275],
       ["src/views/board/components/BoardTabs.tsx", 31]
     ],
@@ -6497,7 +6974,10 @@
     "message": "Owner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardOverview.tsx", 332]],
+    "origin": [
+      ["src/views/admin/ApiKeys.tsx", 100],
+      ["src/views/board/components/BoardOverview.tsx", 332]
+    ],
     "translation": "Owner"
   },
   "8F1i42": {
@@ -6669,7 +7149,10 @@
     "message": "Permission",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 156]],
+    "origin": [
+      ["src/views/admin/components/PermissionMatrix.tsx", 58],
+      ["src/views/settings/components/RolePermissions.tsx", 119]
+    ],
     "translation": "Permission"
   },
   "Xpw8aE": {
@@ -6679,11 +7162,21 @@
     "origin": [["src/views/admin/MemberDetail.tsx", 77]],
     "translation": "Permission updated"
   },
+  "ML3s7Z": {
+    "translation": "permissions",
+    "message": "permissions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 132]]
+  },
   "9cDpsw": {
     "message": "Permissions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 58]],
+    "origin": [
+      ["src/components/AdminLayout.tsx", 40],
+      ["src/components/SettingsLayout.tsx", 50]
+    ],
     "translation": "Permissions"
   },
   "Jgaz7E": {
@@ -6694,6 +7187,13 @@
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 80]
     ],
     "translation": "Permissions reset"
+  },
+  "a0uhXR": {
+    "translation": "Permissions saved",
+    "message": "Permissions saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 61]]
   },
   "DAV3uK": {
     "message": "Permissions updated",
@@ -6712,6 +7212,13 @@
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 86]],
     "translation": "Personal Project"
   },
+  "DkULo1": {
+    "translation": "Personal settings that apply in every workspace.",
+    "message": "Personal settings that apply in every workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/AccountLayout.tsx", 73]]
+  },
   "Oi+J+N": {
     "message": "Pick a plan to get started. All paid plans include a 14-day free trial.",
     "placeholders": {},
@@ -6724,7 +7231,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 117],
+      ["src/views/admin/WorkspaceDetail.tsx", 118],
       ["src/views/admin/Workspaces.tsx", 52],
       ["src/views/settings/BillingSettings.tsx", 66]
     ],
@@ -7002,7 +7509,10 @@
     "message": "Profile",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/components/MemberEditForm.tsx", 71]],
+    "origin": [
+      ["src/components/AccountLayout.tsx", 23],
+      ["src/views/admin/components/MemberEditForm.tsx", 71]
+    ],
     "translation": "Profile"
   },
   "0rPv1T": {
@@ -7090,11 +7600,11 @@
     "translation": "Project status"
   },
   "RkMk6A": {
-    "translation": "Projects only",
     "message": "Projects only",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 196]]
+    "origin": [["src/views/reports/index.tsx", 196]],
+    "translation": "Projects only"
   },
   "+z9xdk": {
     "message": "Promote",
@@ -7166,6 +7676,13 @@
     "origin": [["src/views/admin/MemberDetail.tsx", 445]],
     "translation": "Reason (optional)"
   },
+  "3a/Suu": {
+    "translation": "Receive events from every workspace, for example to feed an audit log or SIEM. Payloads include the workspace each event came from. Workspace admins can't see or change these.",
+    "message": "Receive events from every workspace, for example to feed an audit log or SIEM. Payloads include the workspace each event came from. Workspace admins can't see or change these.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 102]]
+  },
   "6EWT6T": {
     "message": "Recruitment",
     "placeholders": {},
@@ -7202,11 +7719,11 @@
     "translation": "Relates to"
   },
   "ZNo5k1": {
-    "translation": "Remaining",
     "message": "Remaining",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/RoadmapView.tsx", 151]]
+    "origin": [["src/views/reports/RoadmapView.tsx", 151]],
+    "translation": "Remaining"
   },
   "qlAIQ1": {
     "message": "Remote",
@@ -7223,8 +7740,8 @@
       ["src/views/admin/components/MemberBoardScope.tsx", 89],
       ["src/views/admin/MemberDetail.tsx", 161],
       ["src/views/admin/MemberDetail.tsx", 384],
-      ["src/views/admin/WorkspaceDetail.tsx", 308],
-      ["src/views/admin/WorkspaceDetail.tsx", 333],
+      ["src/views/admin/WorkspaceDetail.tsx", 309],
+      ["src/views/admin/WorkspaceDetail.tsx", 344],
       ["src/views/board/components/BoardAccessForm.tsx", 174],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 58]
     ],
@@ -7236,7 +7753,7 @@
       "0": ["removeTarget.label"]
     },
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 331]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 342]],
     "translation": "Remove {0}?"
   },
   "kL4wuJ": {
@@ -7412,7 +7929,7 @@
     "message": "Rename role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 169]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 132]],
     "translation": "Rename role"
   },
   "NypLoL": {
@@ -7447,31 +7964,40 @@
     "origin": [["src/views/card/components/ActivityList.tsx", 157]],
     "translation": "reopened the card"
   },
+  "vGVqb6": {
+    "translation": "Replaces the {coveredRoles} permissions in each selected workspace. Custom roles and per-member overrides are not changed.",
+    "message": "Replaces the {coveredRoles} permissions in each selected workspace. Custom roles and per-member overrides are not changed.",
+    "placeholders": {
+      "coveredRoles": ["coveredRoles"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 469]]
+  },
   "bnLUGd": {
-    "translation": "Report views",
     "message": "Report views",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 244]]
+    "origin": [["src/views/reports/index.tsx", 244]],
+    "translation": "Report views"
   },
   "t9yxlZ": {
-    "translation": "Reports",
     "message": "Reports",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/components/SideNavigation.tsx", 230],
       ["src/views/reports/index.tsx", 235]
-    ]
+    ],
+    "translation": "Reports"
   },
   "fbznFR": {
-    "translation": "Reports | {0}",
     "message": "Reports | {0}",
     "placeholders": {
       "0": ["workspace.name ?? t`Workspace`"]
     },
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 229]]
+    "origin": [["src/views/reports/index.tsx", 229]],
+    "translation": "Reports | {0}"
   },
   "Yx0Ud8": {
     "message": "Requested",
@@ -7489,6 +8015,13 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 89]],
     "translation": "Research"
+  },
+  "OfhWJH": {
+    "translation": "Reset",
+    "message": "Reset",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 137]]
   },
   "wJZvNq": {
     "message": "Reset email sent",
@@ -7546,7 +8079,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 186],
+      ["src/views/admin/WorkspaceDetail.tsx", 187],
       ["src/views/board/components/BoardAccessForm.tsx", 109]
     ],
     "translation": "Restricted"
@@ -7557,6 +8090,36 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 92]],
     "translation": "Review"
+  },
+  "GXsAby": {
+    "translation": "Revoke",
+    "message": "Revoke",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 176]]
+  },
+  "pWj21Y": {
+    "translation": "Revoke {0}?",
+    "message": "Revoke {0}?",
+    "placeholders": {
+      "0": ["revoking.name"]
+    },
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 190]]
+  },
+  "xiFJv3": {
+    "translation": "Revoke key",
+    "message": "Revoke key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 193]]
+  },
+  "WsU5Z1": {
+    "translation": "Revoke this key?",
+    "message": "Revoke this key?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 190]]
   },
   "/gaSVU": {
     "message": "Roadmap",
@@ -7581,7 +8144,7 @@
       ["src/views/admin/MemberDetail.tsx", 247],
       ["src/views/admin/MemberDetail.tsx", 317],
       ["src/views/admin/Members.tsx", 65],
-      ["src/views/admin/WorkspaceDetail.tsx", 221],
+      ["src/views/admin/WorkspaceDetail.tsx", 222],
       ["src/views/members/index.tsx", 358]
     ],
     "translation": "Role"
@@ -7590,22 +8153,29 @@
     "message": "Role created",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 297]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 260]],
     "translation": "Role created"
   },
   "191uYD": {
     "message": "Role deleted",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 404]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 367]],
     "translation": "Role deleted"
   },
   "iSfzXo": {
     "message": "Role name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 362]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 325]],
     "translation": "Role name"
+  },
+  "Kt+Ji3": {
+    "translation": "Role templates",
+    "message": "Role templates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 73]]
   },
   "jQ6I8X": {
     "message": "Role updated",
@@ -7614,9 +8184,9 @@
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 71],
       ["src/views/admin/MemberDetail.tsx", 92],
-      ["src/views/admin/WorkspaceDetail.tsx", 55],
+      ["src/views/admin/WorkspaceDetail.tsx", 56],
       ["src/views/members/index.tsx", 72],
-      ["src/views/settings/components/RolePermissions.tsx", 316]
+      ["src/views/settings/components/RolePermissions.tsx", 279]
     ],
     "translation": "Role updated"
   },
@@ -7625,6 +8195,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/WorkspaceDetail.tsx", 321],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 164]
     ],
     "translation": "Roles & permissions"
@@ -7661,7 +8232,7 @@
       ["src/views/admin/NotificationEditor.tsx", 165],
       ["src/views/card/components/Comment.tsx", 202],
       ["src/views/settings/components/Avatar.tsx", 290],
-      ["src/views/settings/components/RolePermissions.tsx", 381]
+      ["src/views/settings/components/RolePermissions.tsx", 344]
     ],
     "translation": "Save"
   },
@@ -7673,9 +8244,24 @@
       ["src/views/admin/components/MemberEditForm.tsx", 110],
       ["src/views/admin/integrations/SsoIntegrationPanel.tsx", 315],
       ["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 166],
+      ["src/views/admin/Webhooks.tsx", 388],
       ["src/views/settings/components/NewWebhookModal.tsx", 344]
     ],
     "translation": "Save changes"
+  },
+  "TcfD6A": {
+    "translation": "Save permissions",
+    "message": "Save permissions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 145]]
+  },
+  "5dVjYt": {
+    "translation": "Save template",
+    "message": "Save template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 399]]
   },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
@@ -7711,6 +8297,13 @@
     "comments": [],
     "origin": [["src/components/CommandPallette.tsx", 105]],
     "translation": "Search boards and cards..."
+  },
+  "NR3avI": {
+    "translation": "Search by key or owner",
+    "message": "Search by key or owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 88]]
   },
   "Bw5X+M": {
     "message": "Search by name or email",
@@ -7750,6 +8343,7 @@
     "origin": [
       ["src/views/admin/components/AddMembershipModal.tsx", 81],
       ["src/views/admin/components/InviteMemberModal.tsx", 162],
+      ["src/views/admin/Permissions.tsx", 472],
       ["src/views/admin/Workspaces.tsx", 39]
     ],
     "translation": "Search workspaces"
@@ -7772,7 +8366,10 @@
     "message": "Secret (optional)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 251]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 358],
+      ["src/views/settings/components/NewWebhookModal.tsx", 251]
+    ],
     "translation": "Secret (optional)"
   },
   "OkTY4+": {
@@ -7818,7 +8415,7 @@
     "message": "Select a tab",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/AdminLayout.tsx", 78]],
+    "origin": [["src/components/AdminLayout.tsx", 88]],
     "translation": "Select a tab"
   },
   "wgNoIs": {
@@ -7826,10 +8423,18 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/components/WebhookEventPicker.tsx", 81],
       ["src/views/boards/components/ImportBoardsForm.tsx", 315],
       ["src/views/boards/components/ImportBoardsForm.tsx", 464]
     ],
     "translation": "Select all"
+  },
+  "ydvTye": {
+    "translation": "Select all shown",
+    "message": "Select all shown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 493]]
   },
   "o4e/70": {
     "message": "Select at least one event",
@@ -7984,10 +8589,7 @@
     "message": "Settings",
     "placeholders": {},
     "comments": [],
-    "origin": [
-      ["src/components/SettingsLayout.tsx", 109],
-      ["src/components/SideNavigation.tsx", 152]
-    ],
+    "origin": [["src/components/SideNavigation.tsx", 152]],
     "translation": "Settings"
   },
   "MWrbWq": {
@@ -8043,7 +8645,7 @@
     "message": "Shortcuts",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 187]],
+    "origin": [["src/components/UserMenu.tsx", 196]],
     "translation": "Shortcuts"
   },
   "Zc8VH2": {
@@ -8165,7 +8767,7 @@
     "message": "Slug",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 111]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 112]],
     "translation": "Slug"
   },
   "4Revpc": {
@@ -8285,6 +8887,13 @@
     "origin": [["src/views/pricing/index.tsx", 47]],
     "translation": "Start free. Upgrade as your team grows. No hidden fees, no contracts."
   },
+  "f65AOQ": {
+    "translation": "Start from",
+    "message": "Start from",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 347]]
+  },
   "uAQUqI": {
     "message": "Status",
     "placeholders": {},
@@ -8292,8 +8901,8 @@
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 254],
       ["src/views/admin/MemberDetail.tsx", 320],
-      ["src/views/admin/WorkspaceDetail.tsx", 158],
-      ["src/views/admin/WorkspaceDetail.tsx", 224],
+      ["src/views/admin/WorkspaceDetail.tsx", 159],
+      ["src/views/admin/WorkspaceDetail.tsx", 225],
       ["src/views/board/components/BoardOverview.tsx", 304],
       ["src/views/board/components/Filters.tsx", 180],
       ["src/views/settings/components/WebhookList.tsx", 232]
@@ -8347,7 +8956,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/UserMenu.tsx", 198],
+      ["src/components/UserMenu.tsx", 207],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 325]
     ],
     "translation": "Support"
@@ -8428,11 +9037,24 @@
     ],
     "translation": "Template"
   },
+  "QCchuT": {
+    "translation": "Template applied",
+    "message": "Template applied",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceRolePermissions.tsx", 81],
+      ["src/views/admin/Permissions.tsx", 441]
+    ]
+  },
   "JcCDm9": {
     "message": "Template created",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewTemplateForm.tsx", 67]],
+    "origin": [
+      ["src/views/admin/Permissions.tsx", 264],
+      ["src/views/board/components/NewTemplateForm.tsx", 67]
+    ],
     "translation": "Template created"
   },
   "QHhZeE": {
@@ -8455,6 +9077,13 @@
     "comments": [],
     "origin": [["src/views/board/components/NewTemplateForm.tsx", 18]],
     "translation": "Template name is required"
+  },
+  "GamjcN": {
+    "translation": "Template saved",
+    "message": "Template saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 264]]
   },
   "iTylMl": {
     "message": "Templates",
@@ -8588,7 +9217,7 @@
     "message": "The member has been removed from the workspace.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 67]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 68]],
     "translation": "The member has been removed from the workspace."
   },
   "6tDFBe": {
@@ -8607,7 +9236,7 @@
     "comments": [],
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 93],
-      ["src/views/admin/WorkspaceDetail.tsx", 56],
+      ["src/views/admin/WorkspaceDetail.tsx", 57],
       ["src/views/members/index.tsx", 73]
     ],
     "translation": "The member's role has been updated."
@@ -8616,7 +9245,7 @@
     "message": "The new role is ready to configure.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 298]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 261]],
     "translation": "The new role is ready to configure."
   },
   "gUX7b+": {
@@ -8637,7 +9266,7 @@
     "message": "The role has been updated.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 317]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 280]],
     "translation": "The role has been updated."
   },
   "J6fTTV": {
@@ -8709,6 +9338,13 @@
     "origin": [["src/views/board/components/VisibilityButton.tsx", 50]],
     "translation": "The visibility of your board has been set to {0}."
   },
+  "ufNbXm": {
+    "translation": "The workspace's role permissions now match the template.",
+    "message": "The workspace's role permissions now match the template.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 82]]
+  },
   "FEr96N": {
     "message": "Theme",
     "placeholders": {},
@@ -8736,7 +9372,7 @@
     "comments": [],
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 160],
-      ["src/views/admin/WorkspaceDetail.tsx", 332]
+      ["src/views/admin/WorkspaceDetail.tsx", 343]
     ],
     "translation": "They will lose access to this workspace."
   },
@@ -8782,6 +9418,13 @@
     "comments": [],
     "origin": [["src/views/board/components/UpdateBoardSlugForm.tsx", 136]],
     "translation": "This board URL has already been taken"
+  },
+  "N5ww1d": {
+    "translation": "This endpoint will stop receiving events from all workspaces.",
+    "message": "This endpoint will stop receiving events from all workspaces.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 244]]
   },
   "rhPO/n": {
     "message": "This grants full access to the admin area for every workspace.",
@@ -8879,11 +9522,11 @@
     "translation": "This will result in the permanent deletion of all data associated with your account."
   },
   "wVz5RH": {
-    "translation": "This workspace has more dated cards than a report can show at once. Filter by board to see them all.",
     "message": "This workspace has more dated cards than a report can show at once. Filter by board to see them all.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 272]]
+    "origin": [["src/views/reports/index.tsx", 272]],
+    "translation": "This workspace has more dated cards than a report can show at once. Filter by board to see them all."
   },
   "duf3Nr": {
     "message": "This workspace URL has already been taken",
@@ -9103,12 +9746,29 @@
     "origin": [["src/views/admin/components/AddMembershipModal.tsx", 61]],
     "translation": "Unable to add to workspace"
   },
+  "Bwr6fT": {
+    "translation": "Unable to apply template",
+    "message": "Unable to apply template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/admin/components/WorkspaceRolePermissions.tsx", 86],
+      ["src/views/admin/Permissions.tsx", 452]
+    ]
+  },
   "1WNe++": {
     "message": "Unable to ban user",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/admin/MemberDetail.tsx", 84]],
     "translation": "Unable to ban user"
+  },
+  "cPi5ZZ": {
+    "translation": "Unable to change the default template",
+    "message": "Unable to change the default template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 56]]
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -9162,7 +9822,7 @@
     "message": "Unable to create role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 305]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 268]],
     "translation": "Unable to create role"
   },
   "YcyP2z": {
@@ -9233,14 +9893,22 @@
     "message": "Unable to delete role",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/RolePermissions.tsx", 412]],
+    "origin": [["src/views/settings/components/RolePermissions.tsx", 375]],
     "translation": "Unable to delete role"
+  },
+  "IPANA/": {
+    "translation": "Unable to delete template",
+    "message": "Unable to delete template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 63]]
   },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/Webhooks.tsx", 61],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 36]
     ],
     "translation": "Unable to delete webhook"
@@ -9262,11 +9930,11 @@
     "translation": "Unable to invite member"
   },
   "sbfPN3": {
-    "translation": "Unable to load reports. Please try again later.",
     "message": "Unable to load reports. Please try again later.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 282]]
+    "origin": [["src/views/reports/index.tsx", 282]],
+    "translation": "Unable to load reports. Please try again later."
   },
   "K7k9u3": {
     "message": "Unable to move card",
@@ -9295,7 +9963,7 @@
     "comments": [],
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 102],
-      ["src/views/admin/WorkspaceDetail.tsx", 72],
+      ["src/views/admin/WorkspaceDetail.tsx", 73],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 27]
     ],
     "translation": "Unable to remove member"
@@ -9323,12 +9991,26 @@
     ],
     "translation": "Unable to reset permissions"
   },
+  "6Q9/yh": {
+    "translation": "Unable to revoke API key",
+    "message": "Unable to revoke API key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 58]]
+  },
   "pz0o2i": {
     "message": "Unable to save notification",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/admin/NotificationEditor.tsx", 81]],
     "translation": "Unable to save notification"
+  },
+  "ivHgN9": {
+    "translation": "Unable to save permissions",
+    "message": "Unable to save permissions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 66]]
   },
   "BFo9IN": {
     "message": "Unable to save SSO connection",
@@ -9343,6 +10025,20 @@
     "comments": [],
     "origin": [["src/views/admin/integrations/TeamsIntegrationPanel.tsx", 53]],
     "translation": "Unable to save Teams settings"
+  },
+  "kaM3vr": {
+    "translation": "Unable to save template",
+    "message": "Unable to save template",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 274]]
+  },
+  "NDU8Ie": {
+    "translation": "Unable to save webhook",
+    "message": "Unable to save webhook",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 287]]
   },
   "A8jqN7": {
     "message": "Unable to send feedback",
@@ -9388,6 +10084,13 @@
     "comments": [],
     "origin": [["src/views/admin/MemberDetail.tsx", 88]],
     "translation": "Unable to unban user"
+  },
+  "ZwPtnu": {
+    "translation": "Unable to update API key",
+    "message": "Unable to update API key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 44]]
   },
   "T7Mywq": {
     "message": "Unable to update board",
@@ -9557,9 +10260,9 @@
     "origin": [
       ["src/views/admin/MemberDetail.tsx", 72],
       ["src/views/admin/MemberDetail.tsx", 95],
-      ["src/views/admin/WorkspaceDetail.tsx", 60],
+      ["src/views/admin/WorkspaceDetail.tsx", 61],
       ["src/views/members/index.tsx", 79],
-      ["src/views/settings/components/RolePermissions.tsx", 324]
+      ["src/views/settings/components/RolePermissions.tsx", 287]
     ],
     "translation": "Unable to update role"
   },
@@ -9583,7 +10286,10 @@
     "message": "Unable to update webhook",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 137]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 52],
+      ["src/views/settings/components/NewWebhookModal.tsx", 137]
+    ],
     "translation": "Unable to update webhook"
   },
   "It4/FS": {
@@ -9758,6 +10464,13 @@
     "origin": [["src/views/board/components/List.tsx", 177]],
     "translation": "Unmark as Done list"
   },
+  "sCTlv5": {
+    "translation": "Unsaved changes",
+    "message": "Unsaved changes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/components/WorkspaceRolePermissions.tsx", 128]]
+  },
   "cJ44lA": {
     "message": "Unscheduled",
     "placeholders": {},
@@ -9768,6 +10481,13 @@
     ],
     "translation": "Unscheduled"
   },
+  "4GIOti": {
+    "translation": "Unset default",
+    "message": "Unset default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 166]]
+  },
   "SMaFdc": {
     "message": "Unsubscribe",
     "placeholders": {},
@@ -9777,6 +10497,13 @@
       ["src/pages/unsubscribe/index.tsx", 93]
     ],
     "translation": "Unsubscribe"
+  },
+  "xGx5Wb": {
+    "translation": "Untitled key",
+    "message": "Untitled key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/ApiKeys.tsx", 133]]
   },
   "EkH9pt": {
     "message": "Update",
@@ -9890,6 +10617,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/admin/Webhooks.tsx", 118],
+      ["src/views/admin/Webhooks.tsx", 177],
+      ["src/views/admin/Webhooks.tsx", 344],
       ["src/views/settings/components/NewWebhookModal.tsx", 239],
       ["src/views/settings/components/WebhookList.tsx", 220]
     ],
@@ -9964,7 +10694,7 @@
       ["src/views/admin/MemberDetail.tsx", 249],
       ["src/views/admin/Members.tsx", 62],
       ["src/views/admin/Members.tsx", 130],
-      ["src/views/admin/WorkspaceDetail.tsx", 218],
+      ["src/views/admin/WorkspaceDetail.tsx", 219],
       ["src/views/members/index.tsx", 352]
     ],
     "translation": "User"
@@ -10072,7 +10802,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/admin/WorkspaceDetail.tsx", 152],
+      ["src/views/admin/WorkspaceDetail.tsx", 153],
       ["src/views/board/components/VisibilityButton.tsx", 103]
     ],
     "translation": "Visibility"
@@ -10111,7 +10841,10 @@
     "message": "Webhook created",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 110]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 277],
+      ["src/views/settings/components/NewWebhookModal.tsx", 110]
+    ],
     "translation": "Webhook created"
   },
   "GdWB+V": {
@@ -10167,7 +10900,10 @@
     "message": "Webhook updated",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/NewWebhookModal.tsx", 129]],
+    "origin": [
+      ["src/views/admin/Webhooks.tsx", 277],
+      ["src/views/settings/components/NewWebhookModal.tsx", 129]
+    ],
     "translation": "Webhook updated"
   },
   "3d54Wj": {
@@ -10189,10 +10925,18 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 76],
+      ["src/components/AdminLayout.tsx", 48],
+      ["src/components/SettingsLayout.tsx", 62],
       ["src/views/settings/WebhookSettings.tsx", 28]
     ],
     "translation": "Webhooks"
+  },
+  "cWMIJt": {
+    "translation": "Webhooks set up by workspace admins. You can pause or remove any of them here.",
+    "message": "Webhooks set up by workspace admins. You can pause or remove any of them here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 169]]
   },
   "HwxVFF": {
     "message": "Week of",
@@ -10230,6 +10974,13 @@
     "comments": [],
     "origin": [["src/views/auth/login/index.tsx", 43]],
     "translation": "Welcome back"
+  },
+  "35iWJ5": {
+    "translation": "What each role can do in this workspace. Per-member overrides set in the workspace still apply on top.",
+    "message": "What each role can do in this workspace. Per-member overrides set in the workspace still apply on top.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 324]]
   },
   "btEDDU": {
     "message": "What is this board for? Add scope, goals, and how the team works here.",
@@ -10285,10 +11036,11 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 52],
+      ["src/components/SettingsLayout.tsx", 44],
       ["src/views/admin/components/InviteMemberModal.tsx", 154],
       ["src/views/admin/MemberDetail.tsx", 314],
-      ["src/views/admin/WorkspaceDetail.tsx", 187],
+      ["src/views/admin/Webhooks.tsx", 176],
+      ["src/views/admin/WorkspaceDetail.tsx", 188],
       ["src/views/admin/Workspaces.tsx", 49],
       ["src/views/board/components/BoardAccessForm.tsx", 109],
       ["src/views/board/index.tsx", 632],
@@ -10443,7 +11195,7 @@
     "message": "Workspace not found",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/WorkspaceDetail.tsx", 82]],
+    "origin": [["src/views/admin/WorkspaceDetail.tsx", 83]],
     "translation": "Workspace not found"
   },
   "1hzdxO": {
@@ -10466,6 +11218,13 @@
     "comments": [],
     "origin": [["src/views/admin/components/notificationEvents.ts", 101]],
     "translation": "Workspace role changed"
+  },
+  "Knd6gz": {
+    "translation": "Workspace settings",
+    "message": "Workspace settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/SettingsLayout.tsx", 100]]
   },
   "MN6YzG": {
     "message": "Workspace slug updated",
@@ -10490,6 +11249,13 @@
     "origin": [["src/views/pricing/components/FeatureComparisonTable.tsx", 97]],
     "translation": "Workspace username"
   },
+  "ARBgBB": {
+    "translation": "Workspace webhooks",
+    "message": "Workspace webhooks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Webhooks.tsx", 166]]
+  },
   "/8pTF/": {
     "message": "workspace-url",
     "placeholders": {},
@@ -10502,11 +11268,18 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/AdminLayout.tsx", 33],
+      ["src/components/AdminLayout.tsx", 36],
       ["src/views/admin/Members.tsx", 68],
       ["src/views/admin/Overview.tsx", 10]
     ],
     "translation": "Workspaces"
+  },
+  "+tzNXO": {
+    "translation": "Workspaces it was applied to keep their current permissions.",
+    "message": "Workspaces it was applied to keep their current permissions.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/admin/Permissions.tsx", 201]]
   },
   "MZpP2p": {
     "message": "Write the message body here. Insert placeholders from the dropdown above.",
@@ -10599,11 +11372,11 @@
     "translation": "You don't have permission"
   },
   "DEr0zu": {
-    "translation": "You don't have permission to view reports in this workspace.",
     "message": "You don't have permission to view reports in this workspace.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/reports/index.tsx", 281]]
+    "origin": [["src/views/reports/index.tsx", 281]],
+    "translation": "You don't have permission to view reports in this workspace."
   },
   "p/hk9N": {
     "message": "You have been logged in successfully.",
@@ -10663,6 +11436,16 @@
     "origin": [["src/views/invite/index.tsx", 135]],
     "translation": "You've been invited to join a workspace."
   },
+  "gdRnT7": {
+    "translation": "Your account",
+    "message": "Your account",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/AccountLayout.tsx", 70],
+      ["src/components/UserMenu.tsx", 183]
+    ]
+  },
   "8Zjc7q": {
     "message": "Your account already has a password. You can change it from your account settings.",
     "placeholders": {},
@@ -10697,7 +11480,10 @@
     "message": "Your changes have been saved.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/admin/NotificationEditor.tsx", 74]],
+    "origin": [
+      ["src/views/admin/NotificationEditor.tsx", 74],
+      ["src/views/admin/Webhooks.tsx", 279]
+    ],
     "translation": "Your changes have been saved."
   },
   "LqWW5F": {

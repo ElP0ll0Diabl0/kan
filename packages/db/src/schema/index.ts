@@ -20,3 +20,4 @@ export * from "./pendingTeamsConversations";
 export * from "./botConfig";
 export * from "./ssoConnections";
 export * from "./webhooks";
+export * from "./roleTemplates";

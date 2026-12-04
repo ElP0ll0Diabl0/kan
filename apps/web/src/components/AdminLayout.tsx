@@ -16,7 +16,10 @@ export type AdminTab =
   | "overview"
   | "workspaces"
   | "members"
+  | "permissions"
   | "notifications"
+  | "webhooks"
+  | "apiKeys"
   | "integrations";
 
 interface AdminLayoutProps {
@@ -33,10 +36,17 @@ export function AdminLayout({ children, currentTab }: AdminLayoutProps) {
     { key: "workspaces", label: t`Workspaces`, href: "/admin/workspaces" },
     { key: "members", label: t`Members`, href: "/admin/members" },
     {
+      key: "permissions",
+      label: t`Permissions`,
+      href: "/admin/permissions",
+    },
+    {
       key: "notifications",
       label: t`Notifications`,
       href: "/admin/notifications",
     },
+    { key: "webhooks", label: t`Webhooks`, href: "/admin/webhooks" },
+    { key: "apiKeys", label: t`API keys`, href: "/admin/api-keys" },
     {
       key: "integrations",
       label: t`Integrations`,
@@ -99,7 +109,7 @@ export function AdminLayout({ children, currentTab }: AdminLayoutProps) {
               <div className="border-b border-gray-200 dark:border-white/10">
                 <nav
                   aria-label="Tabs"
-                  className="-mb-px flex space-x-8 focus:outline-none"
+                  className="-mb-px flex space-x-6 overflow-x-auto focus:outline-none"
                 >
                   {tabs.map((tab) => (
                     <Link

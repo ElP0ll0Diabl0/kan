@@ -11,6 +11,14 @@ vi.mock("@kan/db/repository/webhook.repo", () => ({
   getActiveByWorkspaceId: vi.fn(),
 }));
 
+vi.mock("@kan/db/repository/workspace.repo", () => ({
+  getById: vi.fn(async () => ({
+    id: 1,
+    publicId: "ws1234567890",
+    name: "Acme",
+  })),
+}));
+
 vi.mock("@kan/logger", () => ({
   createLogger: vi.fn(() => mockLogger),
 }));
@@ -463,6 +471,14 @@ describe("webhook utilities", () => {
         "https://example.com/webhook1",
         expect.any(Object),
       );
+      // Deliveries say which workspace the event came from (global webhooks
+      // receive events from every workspace).
+      const [, init] = (global.fetch as ReturnType<typeof vi.fn>).mock
+        .calls[0] as [string, { body: string }];
+      expect(JSON.parse(init.body).data.workspace).toEqual({
+        id: "ws1234567890",
+        name: "Acme",
+      });
       expect(global.fetch).toHaveBeenCalledWith(
         "https://example.com/webhook2",
         expect.any(Object),

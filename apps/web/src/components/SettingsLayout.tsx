@@ -13,10 +13,8 @@ import {
   HiChevronDown,
   HiOutlineBanknotes,
   HiOutlineBolt,
-  HiOutlineCodeBracketSquare,
   HiOutlineRectangleGroup,
   HiOutlineShieldCheck,
-  HiOutlineUser,
 } from "react-icons/hi2";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useRequirePermission } from "~/hooks/useRequirePermission";
@@ -30,7 +28,7 @@ interface SettingsLayoutProps {
 export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
   const router = useRouter();
   const { workspace } = useWorkspace();
-  const { canViewWorkspace, canEditWorkspace } = usePermissions();
+  const { canViewWorkspace, isLoading: permissionsLoading } = usePermissions();
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
 
   // Block the whole settings section when the user lacks settings:view.
@@ -40,12 +38,6 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
   const isAdmin = workspace.role === "admin";
 
   const settingsTabs = [
-    {
-      key: "account",
-      icon: <HiOutlineUser />,
-      label: t`Account`,
-      condition: true,
-    },
     {
       key: "workspace",
       icon: <HiOutlineRectangleGroup />,
@@ -65,22 +57,10 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
       condition: env("NEXT_PUBLIC_KAN_ENV") === "cloud" && isAdmin,
     },
     {
-      key: "api",
-      icon: <HiOutlineCodeBracketSquare />,
-      label: t`API`,
-      condition: true,
-    },
-    {
       key: "webhooks",
       icon: <HiOutlineBolt />,
       label: t`Webhooks`,
       condition: isAdmin,
-    },
-    {
-      key: "integrations",
-      icon: <HiOutlineCodeBracketSquare />,
-      label: t`Integrations`,
-      condition: canEditWorkspace,
     },
   ];
 
@@ -98,7 +78,18 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
     return currentTab === tabKey;
   };
 
-  if (!guardLoading && !allowed) return null;
+  // Route guard: tabs are hidden when not permitted, and visiting one directly
+  // sends the user to a tab they can open (or their personal account).
+  const permissionsReady = !guardLoading && !permissionsLoading;
+  const canOpenCurrentTab = availableTabs.some((tab) => tab.key === currentTab);
+  useEffect(() => {
+    if (!permissionsReady || (allowed && canOpenCurrentTab)) return;
+    const fallback = allowed ? availableTabs[0]?.key : undefined;
+    void router.replace(fallback ? `/settings/${fallback}` : "/account");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [permissionsReady, allowed, canOpenCurrentTab]);
+
+  if (!permissionsReady || !allowed || !canOpenCurrentTab) return null;
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
@@ -106,7 +97,7 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
         <div className="m-auto max-w-[1100px] px-5 py-6 md:px-28 md:py-12">
           <div className="mb-8 flex w-full justify-between">
             <h1 className="font-bold tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
-              {t`Settings`}
+              {t`Workspace settings`}
             </h1>
           </div>
 

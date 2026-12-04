@@ -74,11 +74,29 @@ const config = {
     swcPlugins: [["@lingui/swc-plugin", {}]],
   },
 
-  async rewrites() {
+  async redirects() {
     return [
+      // Workspace settings start at the workspace tab; personal settings
+      // moved to /account.
       {
         source: "/settings",
-        destination: "/settings/account",
+        destination: "/settings/workspace",
+        permanent: false,
+      },
+      {
+        source: "/settings/account",
+        destination: "/account",
+        permanent: false,
+      },
+      {
+        source: "/settings/api",
+        destination: "/account/api",
+        permanent: false,
+      },
+      {
+        source: "/settings/integrations",
+        destination: "/account/integrations",
+        permanent: false,
       },
     ];
   },
