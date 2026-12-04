@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
+import * as boardResourceRepo from "@kan/db/repository/boardResource.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -25,6 +26,8 @@ import {
   boardCreateResponseSchema,
   boardUpdateResponseSchema,
   projectStatusSchema,
+  boardActivityItemSchema,
+  boardResourceSchema,
 } from "../schemas";
 import {
   assertBoardPermission,
@@ -119,6 +122,8 @@ export const boardRouter = createTRPCRouter({
           )
           .optional(),
         type: z.enum(["regular", "template"]).optional(),
+        search: z.string().max(200).optional(),
+        completion: z.enum(["open", "completed"]).optional(),
       }),
     )
     .output(boardDetailSchema)
@@ -164,6 +169,8 @@ export const boardRouter = createTRPCRouter({
           lists: input.lists ?? [],
           dueDate: dueDateFilters,
           type: input.type,
+          search: input.search,
+          completion: input.completion,
         },
       );
 
@@ -985,6 +992,241 @@ export const boardRouter = createTRPCRouter({
 
       // The removed member loses access, so drop their card/checklist assignments.
       await pruneBoardAssignments(ctx.db, board);
+
+      return { success: true };
+    }),
+  activity: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Get recent board activity",
+        method: "GET",
+        path: "/boards/{boardPublicId}/activity",
+        description:
+          "Returns the most recent card activity across a board, newest first",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        boardPublicId: z.string().min(12),
+        limit: z.number().int().min(1).max(100).optional().default(25),
+      }),
+    )
+    .output(z.array(boardActivityItemSchema))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+
+      if (!board)
+        throw new TRPCError({
+          message: `Board with public ID ${input.boardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:view",
+      );
+
+      const activities = await activityRepo.getRecentForBoard(
+        ctx.db,
+        board.id,
+        input.limit,
+      );
+
+      return Promise.all(
+        activities.map(async (activity) => ({
+          ...activity,
+          user: activity.user
+            ? {
+                ...activity.user,
+                image: activity.user.image
+                  ? await generateAvatarUrl(activity.user.image)
+                  : null,
+              }
+            : null,
+        })),
+      );
+    }),
+  resources: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "List board key resources",
+        method: "GET",
+        path: "/boards/{boardPublicId}/resources",
+        description: "Returns the key resource links shown on a board overview",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(z.object({ boardPublicId: z.string().min(12) }))
+    .output(z.array(boardResourceSchema))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+
+      if (!board)
+        throw new TRPCError({
+          message: `Board with public ID ${input.boardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:view",
+      );
+
+      return boardResourceRepo.getAllByBoardId(ctx.db, board.id);
+    }),
+  addResource: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Add a board key resource",
+        method: "POST",
+        path: "/boards/{boardPublicId}/resources",
+        description: "Adds a key resource link to a board overview",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        boardPublicId: z.string().min(12),
+        title: z.string().trim().min(1).max(255),
+        // Only web links: no javascript:, data:, etc.
+        url: z
+          .string()
+          .trim()
+          .url()
+          .max(2000)
+          .refine((value) => /^https?:\/\//i.test(value), {
+            message: "Links must start with http:// or https://",
+          }),
+      }),
+    )
+    .output(boardResourceSchema)
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+
+      if (!board)
+        throw new TRPCError({
+          message: `Board with public ID ${input.boardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:edit",
+        board.createdBy ?? null,
+      );
+
+      const resource = await boardResourceRepo.create(ctx.db, {
+        boardId: board.id,
+        title: input.title,
+        url: input.url,
+        createdBy: userId,
+      });
+
+      if (!resource)
+        throw new TRPCError({
+          message: "Failed to add resource",
+          code: "INTERNAL_SERVER_ERROR",
+        });
+
+      return resource;
+    }),
+  removeResource: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Remove a board key resource",
+        method: "DELETE",
+        path: "/boards/{boardPublicId}/resources/{resourcePublicId}",
+        description: "Removes a key resource link from a board overview",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        boardPublicId: z.string().min(12),
+        resourcePublicId: z.string().min(12),
+      }),
+    )
+    .output(z.object({ success: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+      const resource = await boardResourceRepo.getByPublicId(
+        ctx.db,
+        input.resourcePublicId,
+      );
+
+      if (!board || !resource || resource.boardId !== board.id)
+        throw new TRPCError({
+          message: "Resource not found",
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:edit",
+        board.createdBy ?? null,
+      );
+
+      await boardResourceRepo.softDelete(ctx.db, {
+        id: resource.id,
+        deletedBy: userId,
+      });
 
       return { success: true };
     }),

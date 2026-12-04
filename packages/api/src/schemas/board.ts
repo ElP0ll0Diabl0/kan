@@ -43,6 +43,7 @@ const boardDetailCardSchema = z.object({
   dueDate: z.date().nullable(),
   startDate: z.date().nullable(),
   completedAt: z.date().nullable(),
+  isMilestone: z.boolean(),
   labels: z.array(labelSchema),
   members: z.array(boardCardMemberSchema),
   attachments: z.array(z.object({ publicId: z.string() })),
@@ -150,3 +151,43 @@ export const boardUpdateResponseSchema = z.union([
   z.object({ success: z.boolean() }),
   z.object({ publicId: z.string(), name: z.string() }),
 ]);
+
+// ─── board.resources ─────────────────────────────────────────
+export const boardResourceSchema = z.object({
+  publicId: z.string(),
+  title: z.string(),
+  url: z.string(),
+  createdAt: z.date(),
+});
+
+// ─── board.activity ──────────────────────────────────────────
+export const boardActivityItemSchema = z.object({
+  publicId: z.string(),
+  type: z.string(),
+  createdAt: z.date(),
+  toTitle: z.string().nullable(),
+  fromTitle: z.string().nullable(),
+  toDueDate: z.date().nullable(),
+  toStartDate: z.date().nullable(),
+  linkType: z.string().nullable(),
+  card: z.object({ publicId: z.string(), title: z.string() }),
+  user: z
+    .object({
+      name: z.string().nullable(),
+      email: z.string(),
+      image: z.string().nullable(),
+    })
+    .nullable(),
+  fromList: z.object({ name: z.string() }).nullable(),
+  toList: z.object({ name: z.string() }).nullable(),
+  label: z.object({ name: z.string() }).nullable(),
+  member: z
+    .object({
+      publicId: z.string(),
+      user: z
+        .object({ name: z.string().nullable(), email: z.string() })
+        .nullable(),
+    })
+    .nullable(),
+  relatedCard: z.object({ publicId: z.string(), title: z.string() }).nullable(),
+});

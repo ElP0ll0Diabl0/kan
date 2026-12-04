@@ -1047,6 +1047,7 @@ export const cardRouter = createTRPCRouter({
         dueDate: z.date().nullable().optional(),
         startDate: z.date().nullable().optional(),
         completed: z.boolean().optional(),
+        isMilestone: z.boolean().optional(),
       }),
     )
     .output(cardUpdateResponseSchema)
@@ -1126,6 +1127,7 @@ export const cardRouter = createTRPCRouter({
             dueDate: Date | null;
             startDate: Date | null;
             completedAt: Date | null;
+            isMilestone: boolean;
           }
         | undefined;
 
@@ -1170,6 +1172,7 @@ export const cardRouter = createTRPCRouter({
         input.description !== undefined ||
         input.dueDate !== undefined ||
         input.startDate !== undefined ||
+        input.isMilestone !== undefined ||
         completionChange !== null
       ) {
         result = await cardRepo.update(
@@ -1182,6 +1185,9 @@ export const cardRouter = createTRPCRouter({
             ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
             ...(input.startDate !== undefined && {
               startDate: input.startDate,
+            }),
+            ...(input.isMilestone !== undefined && {
+              isMilestone: input.isMilestone,
             }),
             ...(completionChange === "completed" && {
               completedAt: new Date(),
@@ -1290,6 +1296,19 @@ export const cardRouter = createTRPCRouter({
           createdBy: userId,
           fromListId: existingCard.listId,
           toListId: newListId,
+        });
+      }
+
+      if (
+        input.isMilestone !== undefined &&
+        input.isMilestone !== existingCard.isMilestone
+      ) {
+        activities.push({
+          type: input.isMilestone
+            ? ("card.updated.milestone.added" as const)
+            : ("card.updated.milestone.removed" as const),
+          cardId: result.id,
+          createdBy: userId,
         });
       }
 

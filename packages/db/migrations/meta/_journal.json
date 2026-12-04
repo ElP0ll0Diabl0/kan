@@ -337,6 +337,13 @@
       "when": 1796380963893,
       "tag": "20261204104243_AddDatesCompletionLinksAndProjects",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796384505468,
+      "tag": "20261204114145_AddMilestonesAndBoardResources",
+      "breakpoints": true
     }
   ]
 }

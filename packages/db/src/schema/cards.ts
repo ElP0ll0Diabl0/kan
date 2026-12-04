@@ -4,6 +4,7 @@ import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import {
   bigint,
   bigserial,
+  boolean,
   index,
   integer,
   pgEnum,
@@ -59,6 +60,8 @@ export const activityTypes = [
   "card.uncompleted",
   "card.updated.link.added",
   "card.updated.link.removed",
+  "card.updated.milestone.added",
+  "card.updated.milestone.removed",
 ] as const;
 
 export type ActivityType = (typeof activityTypes)[number];
@@ -97,6 +100,8 @@ export const cards = pgTable(
     completedBy: uuid("completedBy").references(() => users.id, {
       onDelete: "set null",
     }),
+    // Milestones are shown on the board Overview and as markers on timelines.
+    isMilestone: boolean("isMilestone").notNull().default(false),
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),

@@ -1,6 +1,8 @@
 import type { RouterInputs, RouterOutputs } from "../index";
 
 export type GetBoardByIdOutput = RouterOutputs["board"]["byId"];
+export type GetBoardByIdInput = RouterInputs["board"]["byId"];
+export type GetBoardActivityOutput = RouterOutputs["board"]["activity"];
 export type GetCardByIdOutput = RouterOutputs["card"]["byId"];
 export type GetCardActivitiesOutput = RouterOutputs["card"]["getActivities"];
 export type UpdateBoardInput = RouterInputs["board"]["update"];
