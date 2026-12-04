@@ -51,3 +51,15 @@ export const decryptToken = (text: string) => {
   ]);
   return decrypted.toString("utf8");
 };
+
+/**
+ * A stable, opaque reference for an internal id, for tables without a public
+ * id (e.g. better-auth's apiKey). Lets clients refer to a row without the
+ * internal id ever leaving the server; resolve it by recomputing for candidates.
+ */
+export const opaqueRef = (scope: string, id: number | string) =>
+  crypto
+    .createHmac("sha256", key)
+    .update(`${scope}:${id}`)
+    .digest("base64url")
+    .slice(0, 22);

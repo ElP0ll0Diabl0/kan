@@ -26,6 +26,11 @@ import {
 } from "../utils/notifications";
 import { isSuperAdminEmail } from "../utils/superAdmin";
 import { resolveBotConfig } from "../utils/teamsConfig";
+import {
+  adminApiKeyRouter,
+  adminRoleTemplateRouter,
+  adminWebhookRouter,
+} from "./adminGovernance";
 
 const log = createLogger("admin");
 
@@ -81,6 +86,10 @@ const optionalProfileField = z
  * are inferred from the repository layer.
  */
 export const adminRouter = createTRPCRouter({
+  roleTemplates: adminRoleTemplateRouter,
+  webhooks: adminWebhookRouter,
+  apiKeys: adminApiKeyRouter,
+
   getStats: superAdminProcedure.input(z.void()).query(async ({ ctx }) => {
     const [users, workspaces, boards, cards] = await Promise.all([
       userRepo.getCount(ctx.db),

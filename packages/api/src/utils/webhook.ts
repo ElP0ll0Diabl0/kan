@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { dbClient } from "@kan/db/client";
 import type { WebhookEvent } from "@kan/db/schema";
 import * as webhookRepo from "@kan/db/repository/webhook.repo";
+import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createLogger } from "@kan/logger";
 
 const log = createLogger("webhook");
@@ -26,6 +27,12 @@ export interface WebhookPayload {
       boardId: string;
     };
     board?: {
+      id: string;
+      name: string;
+    };
+    // The workspace the event happened in. Global (instance-wide) webhooks
+    // receive events from every workspace, so deliveries always carry it.
+    workspace?: {
       id: string;
       name: string;
     };
@@ -241,6 +248,19 @@ export async function sendWebhooksForWorkspace(
     const webhooksForEvent = allWebhooks.filter((w) =>
       w.events.includes(payload.event),
     );
+    if (webhooksForEvent.length === 0) return;
+
+    if (!payload.data.workspace) {
+      const workspace = await workspaceRepo.getById(db, workspaceId);
+      if (workspace)
+        payload = {
+          ...payload,
+          data: {
+            ...payload.data,
+            workspace: { id: workspace.publicId, name: workspace.name },
+          },
+        };
+    }
 
     // Send to all subscribed webhooks in parallel (fire and forget)
     const promises = webhooksForEvent.map((webhook) =>
