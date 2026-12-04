@@ -85,7 +85,7 @@ const SelectSource = ({
       if (trelloUrl)
         window.open(trelloUrl.url, "trello_auth", "height=800,width=600");
     } else if (selected === "github" && !githubStatus?.connected) {
-      window.open("/settings/integrations", "_blank");
+      window.open("/account/integrations", "_blank");
     } else {
       handleNextStep(selected);
     }
