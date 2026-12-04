@@ -11,6 +11,7 @@ import { labelRouter } from "./routers/label";
 import { listRouter } from "./routers/list";
 import { memberRouter } from "./routers/member";
 import { permissionRouter } from "./routers/permission";
+import { reportRouter } from "./routers/report";
 import { ssoRouter } from "./routers/sso";
 import { userRouter } from "./routers/user";
 import { webhookRouter } from "./routers/webhook";
@@ -30,6 +31,7 @@ export const appRouter = createTRPCRouter({
   member: memberRouter,
   import: importRouter,
   permission: permissionRouter,
+  report: reportRouter,
   user: userRouter,
   webhook: webhookRouter,
   workspace: workspaceRouter,

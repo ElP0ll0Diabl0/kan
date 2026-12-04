@@ -44,3 +44,5 @@ export { listCreateResponseSchema, listUpdateResponseSchema } from "./list";
 export { memberInviteResponseSchema } from "./member";
 
 export { attachmentConfirmResponseSchema } from "./attachment";
+
+export { workspaceReportSchema } from "./report";
