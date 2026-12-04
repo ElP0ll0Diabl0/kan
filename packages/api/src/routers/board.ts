@@ -6,6 +6,7 @@ import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as boardResourceRepo from "@kan/db/repository/boardResource.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardLinkRepo from "@kan/db/repository/cardLink.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
@@ -18,17 +19,18 @@ import {
   generateUID,
 } from "@kan/shared/utils";
 
-import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
 import {
-  boardListItemSchema,
-  boardDetailSchema,
+  boardActivityItemSchema,
   boardBySlugSchema,
+  boardCardLinkSchema,
   boardCreateResponseSchema,
+  boardDetailSchema,
+  boardListItemSchema,
+  boardResourceSchema,
   boardUpdateResponseSchema,
   projectStatusSchema,
-  boardActivityItemSchema,
-  boardResourceSchema,
 } from "../schemas";
+import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
 import {
   assertBoardPermission,
   assertCanManageBoardAccess,
@@ -84,11 +86,20 @@ export const boardRouter = createTRPCRouter({
         input.type === "template" ? "template:view" : "board:view",
       );
 
-      const result = boardRepo.getAllByWorkspaceId(ctx.db, workspace.id, userId, {
-        type: input.type,
-        archived: input.archived ?? false,
-        isWorkspaceAdmin: await isWorkspaceAdmin(ctx.db, userId, workspace.id),
-      });
+      const result = boardRepo.getAllByWorkspaceId(
+        ctx.db,
+        workspace.id,
+        userId,
+        {
+          type: input.type,
+          archived: input.archived ?? false,
+          isWorkspaceAdmin: await isWorkspaceAdmin(
+            ctx.db,
+            userId,
+            workspace.id,
+          ),
+        },
+      );
 
       return result;
     }),
@@ -184,24 +195,24 @@ export const boardRouter = createTRPCRouter({
       // Generate presigned URLs for workspace member avatars
       const workspaceWithAvatarUrls = result.workspace
         ? {
-          ...result.workspace,
-          members: await Promise.all(
-            result.workspace.members.map(async (member) => {
-              if (!member.user?.image) {
-                return member;
-              }
+            ...result.workspace,
+            members: await Promise.all(
+              result.workspace.members.map(async (member) => {
+                if (!member.user?.image) {
+                  return member;
+                }
 
-              const avatarUrl = await generateAvatarUrl(member.user.image);
-              return {
-                ...member,
-                user: {
-                  ...member.user,
-                  image: avatarUrl,
-                },
-              };
-            }),
-          ),
-        }
+                const avatarUrl = await generateAvatarUrl(member.user.image);
+                return {
+                  ...member,
+                  user: {
+                    ...member.user,
+                    image: avatarUrl,
+                  },
+                };
+              }),
+            ),
+          }
         : result.workspace;
 
       // Generate presigned URLs for card member avatars
@@ -787,7 +798,10 @@ export const boardRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user?.id;
       if (!userId)
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Not authenticated" });
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Not authenticated",
+        });
 
       const board = await boardRepo.getAccessByPublicId(
         ctx.db,
@@ -823,7 +837,10 @@ export const boardRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const userId = ctx.user?.id;
       if (!userId)
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Not authenticated" });
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Not authenticated",
+        });
 
       const board = await boardRepo.getAccessByPublicId(
         ctx.db,
@@ -855,7 +872,10 @@ export const boardRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const actorId = ctx.user?.id;
       if (!actorId)
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Not authenticated" });
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Not authenticated",
+        });
 
       const board = await boardRepo.getAccessByPublicId(
         ctx.db,
@@ -914,7 +934,10 @@ export const boardRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user?.id;
       if (!userId)
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Not authenticated" });
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Not authenticated",
+        });
 
       const board = await boardRepo.getAccessByPublicId(
         ctx.db,
@@ -958,7 +981,10 @@ export const boardRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user?.id;
       if (!userId)
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Not authenticated" });
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Not authenticated",
+        });
 
       const board = await boardRepo.getAccessByPublicId(
         ctx.db,
@@ -1060,6 +1086,49 @@ export const boardRouter = createTRPCRouter({
             : null,
         })),
       );
+    }),
+  cardLinks: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "List card links on a board",
+        method: "GET",
+        path: "/boards/{boardPublicId}/card-links",
+        description:
+          "Returns active links (dependencies, relations, duplicates) between cards on a board",
+        tags: ["Boards"],
+        protect: true,
+      },
+    })
+    .input(z.object({ boardPublicId: z.string().min(12) }))
+    .output(z.array(boardCardLinkSchema))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+        ctx.db,
+        input.boardPublicId,
+      );
+
+      if (!board)
+        throw new TRPCError({
+          message: `Board with public ID ${input.boardPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertBoardPermission(
+        ctx.db,
+        userId,
+        input.boardPublicId,
+        "board:view",
+      );
+
+      return cardLinkRepo.getForBoard(ctx.db, board.id);
     }),
   resources: protectedProcedure
     .meta({

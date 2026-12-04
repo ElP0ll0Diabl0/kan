@@ -2,9 +2,7 @@ import { env } from "next-runtime-env";
 
 import type { dbClient } from "@kan/db/client";
 import type { NotificationEventType, NotificationType } from "@kan/db/schema";
-import { createLogger } from "@kan/logger";
-
-const log = createLogger("notifications");
+import type { Templates } from "@kan/email";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
 import * as notificationRepo from "@kan/db/repository/notification.repo";
@@ -12,14 +10,18 @@ import * as notificationRuleRepo from "@kan/db/repository/notificationRule.repo"
 import * as teamsConversationRepo from "@kan/db/repository/teamsConversation.repo";
 import * as userRepo from "@kan/db/repository/user.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
-import type { Templates } from "@kan/email";
 import { sendEmail } from "@kan/email";
-import { createEmailUnsubscribeLink, parseMentionsFromHTML } from "@kan/shared/utils";
+import { createLogger } from "@kan/logger";
+import {
+  createEmailUnsubscribeLink,
+  parseMentionsFromHTML,
+} from "@kan/shared/utils";
 import { buildNotificationCard, sendProactiveCard } from "@kan/teams";
 
+import { substituteTokens } from "./notificationPlaceholders";
 import { resolveBotConfig } from "./teamsConfig";
 
-import { substituteTokens } from "./notificationPlaceholders";
+const log = createLogger("notifications");
 
 /**
  * Effective default when no rule row exists. Events that already send email
@@ -48,22 +50,24 @@ export const EVENT_DEFAULT_ENABLED: Record<NotificationEventType, boolean> = {
  * Effective Teams-channel default when no rule row exists. Teams is opt-in for
  * every event — admins enable it per event in the notification rules.
  */
-export const EVENT_DEFAULT_TEAMS_ENABLED: Record<NotificationEventType, boolean> =
-  {
-    mention: false,
-    "workspace.member.added": false,
-    "board.access.granted": false,
-    "card.created": false,
-    "card.updated": false,
-    "card.moved": false,
-    "card.deleted": false,
-    "card.comment.added": false,
-    "card.member.added": false,
-    "card.member.removed": false,
-    "card.checklist.item.assigned": false,
-    "workspace.member.removed": false,
-    "workspace.role.changed": false,
-  };
+export const EVENT_DEFAULT_TEAMS_ENABLED: Record<
+  NotificationEventType,
+  boolean
+> = {
+  mention: false,
+  "workspace.member.added": false,
+  "board.access.granted": false,
+  "card.created": false,
+  "card.updated": false,
+  "card.moved": false,
+  "card.deleted": false,
+  "card.comment.added": false,
+  "card.member.added": false,
+  "card.member.removed": false,
+  "card.checklist.item.assigned": false,
+  "workspace.member.removed": false,
+  "workspace.role.changed": false,
+};
 
 const TEMPLATE_FOR: Record<NotificationEventType, Templates> = {
   mention: "MENTION",
@@ -230,7 +234,10 @@ async function resolveUserRecipient(
   };
 }
 
-async function getActorName(db: dbClient, actorUserId: string): Promise<string> {
+async function getActorName(
+  db: dbClient,
+  actorUserId: string,
+): Promise<string> {
   const actor = await userRepo.getById(db, actorUserId);
   return actor?.name?.trim() || actor?.email || "Someone";
 }
@@ -249,10 +256,20 @@ function buildCardContent(subject: string, data: Record<string, string>) {
       : data.cardTitle || data.workspaceName || data.boardName || subject);
 
   if (data.cardUrl) {
-    return { heading: subject, body, ctaUrl: data.cardUrl, ctaLabel: "Open card" };
+    return {
+      heading: subject,
+      body,
+      ctaUrl: data.cardUrl,
+      ctaLabel: "Open card",
+    };
   }
   if (data.boardUrl) {
-    return { heading: subject, body, ctaUrl: data.boardUrl, ctaLabel: "Open board" };
+    return {
+      heading: subject,
+      body,
+      ctaUrl: data.boardUrl,
+      ctaLabel: "Open board",
+    };
   }
   if (data.ctaUrl) {
     return {
@@ -271,7 +288,10 @@ async function buildCardContext(db: dbClient, cardPublicId: string) {
   if (!card?.list.board) return null;
 
   const board = card.list.board;
-  const workspace = await workspaceRepo.getByPublicId(db, board.workspace.publicId);
+  const workspace = await workspaceRepo.getByPublicId(
+    db,
+    board.workspace.publicId,
+  );
   if (!workspace?.id) return null;
 
   const baseUrl = env("NEXT_PUBLIC_BASE_URL");
@@ -592,7 +612,10 @@ export async function dispatchNotification(
     const botConfig = await resolveBotConfig(db);
     const teamsActive = rule.teamsEnabled && botConfig.enabled;
     if (!rule.emailEnabled && !teamsActive) {
-      log.debug({ event: args.event, workspaceId: ctx.workspaceId }, "Notification disabled by rule");
+      log.debug(
+        { event: args.event, workspaceId: ctx.workspaceId },
+        "Notification disabled by rule",
+      );
       return;
     }
 
@@ -676,7 +699,10 @@ export async function dispatchNotification(
                   unsubscribeUrl,
                 });
               }
-              log.info({ event: args.event, email: recipient.email }, "Notification email sent");
+              log.info(
+                { event: args.event, email: recipient.email },
+                "Notification email sent",
+              );
             } catch (error) {
               log.error(
                 { err: error, event: args.event, email: recipient.email },
@@ -702,7 +728,10 @@ export async function dispatchNotification(
                   card,
                   botConfig,
                 );
-                log.info({ event: args.event, userId: recipient.userId }, "Notification Teams card sent");
+                log.info(
+                  { event: args.event, userId: recipient.userId },
+                  "Notification Teams card sent",
+                );
               }
             } catch (error) {
               log.error(
@@ -720,7 +749,10 @@ export async function dispatchNotification(
       }),
     );
   } catch (error) {
-    log.error({ err: error, event: args.event }, "Error dispatching notification");
+    log.error(
+      { err: error, event: args.event },
+      "Error dispatching notification",
+    );
   }
 }
 

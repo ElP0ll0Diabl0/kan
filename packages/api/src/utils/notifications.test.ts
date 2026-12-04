@@ -1,5 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { dbClient } from "@kan/db/client";
+import * as cardRepo from "@kan/db/repository/card.repo";
+import * as memberRepo from "@kan/db/repository/member.repo";
+import * as notificationRepo from "@kan/db/repository/notification.repo";
+import * as notificationRuleRepo from "@kan/db/repository/notificationRule.repo";
+import * as teamsConversationRepo from "@kan/db/repository/teamsConversation.repo";
+import * as userRepo from "@kan/db/repository/user.repo";
+import { sendEmail } from "@kan/email";
+import { parseMentionsFromHTML } from "@kan/shared/utils";
+import { isTeamsEnabled, sendProactiveCard } from "@kan/teams";
+
+import {
+  dispatchNotification,
+  EVENT_DEFAULT_ENABLED,
+  resolveRule,
+} from "./notifications";
+
 const { mockLogger } = vi.hoisted(() => ({
   mockLogger: {
     error: vi.fn(),
@@ -22,7 +39,9 @@ vi.mock("@kan/email", () => ({
 
 vi.mock("@kan/shared/utils", () => ({
   parseMentionsFromHTML: vi.fn(),
-  createEmailUnsubscribeLink: vi.fn(async () => "https://app.test/unsubscribe?token=x"),
+  createEmailUnsubscribeLink: vi.fn(
+    async () => "https://app.test/unsubscribe?token=x",
+  ),
 }));
 
 vi.mock("@kan/db/repository/card.repo", () => ({
@@ -65,35 +84,27 @@ vi.mock("@kan/teams", () => ({
   buildNotificationCard: vi.fn((input: unknown) => input),
 }));
 
-import * as cardRepo from "@kan/db/repository/card.repo";
-import * as memberRepo from "@kan/db/repository/member.repo";
-import * as notificationRepo from "@kan/db/repository/notification.repo";
-import * as notificationRuleRepo from "@kan/db/repository/notificationRule.repo";
-import * as teamsConversationRepo from "@kan/db/repository/teamsConversation.repo";
-import * as userRepo from "@kan/db/repository/user.repo";
-import { sendEmail } from "@kan/email";
-import { parseMentionsFromHTML } from "@kan/shared/utils";
-import { isTeamsEnabled, sendProactiveCard } from "@kan/teams";
-
-import type { dbClient } from "@kan/db/client";
-import {
-  dispatchNotification,
-  EVENT_DEFAULT_ENABLED,
-  resolveRule,
-} from "./notifications";
-
 const mockSendEmail = sendEmail as ReturnType<typeof vi.fn>;
 const mockParseMentions = parseMentionsFromHTML as ReturnType<typeof vi.fn>;
-const mockGetCard = cardRepo.getWithListAndMembersByPublicId as ReturnType<typeof vi.fn>;
-const mockGetMentioned = memberRepo.getByPublicIdsWithUsers as ReturnType<typeof vi.fn>;
+const mockGetCard = cardRepo.getWithListAndMembersByPublicId as ReturnType<
+  typeof vi.fn
+>;
+const mockGetMentioned = memberRepo.getByPublicIdsWithUsers as ReturnType<
+  typeof vi.fn
+>;
 const mockMemberGetById = memberRepo.getById as ReturnType<typeof vi.fn>;
 const mockExists = notificationRepo.exists as ReturnType<typeof vi.fn>;
-const mockGetResolvedRules = notificationRuleRepo.getResolvedRules as ReturnType<typeof vi.fn>;
+const mockGetResolvedRules =
+  notificationRuleRepo.getResolvedRules as ReturnType<typeof vi.fn>;
 const mockUserGetById = userRepo.getById as ReturnType<typeof vi.fn>;
-const mockIsUnsubscribed = userRepo.isEmailUnsubscribed as ReturnType<typeof vi.fn>;
+const mockIsUnsubscribed = userRepo.isEmailUnsubscribed as ReturnType<
+  typeof vi.fn
+>;
 const mockIsTeamsEnabled = isTeamsEnabled as ReturnType<typeof vi.fn>;
 const mockSendProactiveCard = sendProactiveCard as ReturnType<typeof vi.fn>;
-const mockGetConversation = teamsConversationRepo.getByUserId as ReturnType<typeof vi.fn>;
+const mockGetConversation = teamsConversationRepo.getByUserId as ReturnType<
+  typeof vi.fn
+>;
 
 const db = {} as dbClient;
 const ACTOR = "actor-user";
@@ -239,7 +250,12 @@ describe("dispatchNotification — mention", () => {
       new Map([
         [
           "mention",
-          { enabled: false, customSubject: null, customBody: null, source: "global" },
+          {
+            enabled: false,
+            customSubject: null,
+            customBody: null,
+            source: "global",
+          },
         ],
       ]),
     );
@@ -378,7 +394,12 @@ describe("dispatchNotification — card events", () => {
       new Map([
         [
           "card.comment.added",
-          { enabled: true, customSubject: null, customBody: null, source: "global" },
+          {
+            enabled: true,
+            customSubject: null,
+            customBody: null,
+            source: "global",
+          },
         ],
       ]),
     );

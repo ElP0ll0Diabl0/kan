@@ -3,37 +3,40 @@ import { z } from "zod";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
-import * as cardLinkRepo from "@kan/db/repository/cardLink.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
+import * as cardLinkRepo from "@kan/db/repository/cardLink.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
+import { generateAttachmentUrl, generateAvatarUrl } from "@kan/shared/utils";
 
-import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
-import {
-  cardCreateResponseSchema,
-  cardUpdateResponseSchema,
-  cardDetailSchema,
-  commentResponseSchema,
-  commentDeleteResponseSchema,
-  activityItemSchema,
-  cardLinkDirectionalTypes,
-} from "../schemas";
 import type { CardLinkDirectionalType } from "../schemas";
+import {
+  activityItemSchema,
+  cardCreateResponseSchema,
+  cardDetailSchema,
+  cardLinkDirectionalTypes,
+  cardUpdateResponseSchema,
+  commentDeleteResponseSchema,
+  commentResponseSchema,
+} from "../schemas";
+import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
 import { mergeActivities } from "../utils/activities";
 import {
   bulkCreateWithWebhook as bulkCreateCardActivity,
   createWithWebhook as createCardActivity,
 } from "../utils/cardActivityHook";
-import { dispatchNotification, sendMentionEmails } from "../utils/notifications";
+import {
+  dispatchNotification,
+  sendMentionEmails,
+} from "../utils/notifications";
 import {
   assertBoardPermission,
   assertMemberCanAccessBoard,
   memberCanAccessBoard,
 } from "../utils/permissions";
-import { generateAttachmentUrl, generateAvatarUrl } from "@kan/shared/utils";
 import {
   createCardWebhookPayload,
   sendWebhooksForWorkspace,
@@ -355,7 +358,10 @@ export const cardRouter = createTRPCRouter({
           .trim()
           .slice(0, 200),
       }).catch((error) => {
-        console.error("Failed to dispatch card.comment.added notification:", error);
+        console.error(
+          "Failed to dispatch card.comment.added notification:",
+          error,
+        );
       });
 
       return newComment;
@@ -713,7 +719,10 @@ export const cardRouter = createTRPCRouter({
           cardPublicId: input.cardPublicId,
           targetWorkspaceMemberId: member.id,
         }).catch((error) => {
-          console.error("Failed to dispatch card.member.removed notification:", error);
+          console.error(
+            "Failed to dispatch card.member.removed notification:",
+            error,
+          );
         });
 
         return { newMember: false };
@@ -756,7 +765,10 @@ export const cardRouter = createTRPCRouter({
         cardPublicId: input.cardPublicId,
         targetWorkspaceMemberId: member.id,
       }).catch((error) => {
-        console.error("Failed to dispatch card.member.added notification:", error);
+        console.error(
+          "Failed to dispatch card.member.added notification:",
+          error,
+        );
       });
 
       return { newMember: true };
@@ -934,7 +946,10 @@ export const cardRouter = createTRPCRouter({
         cardPublicId: z.string().min(12),
         limit: z.number().min(1).max(100).optional().default(10),
         cursor: z.string().datetime().optional(), // ISO datetime string
-        direction: z.enum(["forward", "backward"]).optional().default("forward"),
+        direction: z
+          .enum(["forward", "backward"])
+          .optional()
+          .default("forward"),
         commentsOnly: z.boolean().optional().default(false),
       }),
     )
@@ -1097,10 +1112,7 @@ export const cardRouter = createTRPCRouter({
         | undefined;
 
       if (input.listPublicId) {
-        newList = await listRepo.getByPublicId(
-          ctx.db,
-          input.listPublicId,
-        );
+        newList = await listRepo.getByPublicId(ctx.db, input.listPublicId);
 
         if (!newList)
           throw new TRPCError({
@@ -1157,7 +1169,11 @@ export const cardRouter = createTRPCRouter({
       } else if (input.completed === undefined && movingToNewList && newList) {
         if (newList.isDone && !wasCompleted) {
           completionChange = "completed";
-        } else if (!newList.isDone && existingCard.list.isDone && wasCompleted) {
+        } else if (
+          !newList.isDone &&
+          existingCard.list.isDone &&
+          wasCompleted
+        ) {
           completionChange = "uncompleted";
         }
       }
@@ -1356,12 +1372,14 @@ export const cardRouter = createTRPCRouter({
           to: result.completedAt,
         };
       }
-      const movedToNewList = Boolean(newListId && existingCard.listId !== newListId);
+      const movedToNewList = Boolean(
+        newListId && existingCard.listId !== newListId,
+      );
       const currentWebhookListPublicId = movedToNewList
         ? input.listPublicId!
         : existingCard.list.publicId;
       const currentWebhookListName = movedToNewList
-        ? newList?.name ?? card.listName
+        ? (newList?.name ?? card.listName)
         : existingCard.list.name;
 
       if (movedToNewList) {
@@ -1495,7 +1513,10 @@ export const cardRouter = createTRPCRouter({
             name: m.user?.name?.trim() || email,
           };
         })
-        .filter((r): r is { userId: string; email: string; name: string } => r !== null);
+        .filter(
+          (r): r is { userId: string; email: string; name: string } =>
+            r !== null,
+        );
 
       const deletedAt = new Date();
 
@@ -1667,7 +1688,10 @@ export const cardRouter = createTRPCRouter({
 
       if (input.copyLabels && sourceCard.labels?.length) {
         const labelPublicIds = sourceCard.labels.map((l) => l.publicId);
-        const labels = await labelRepo.getAllByPublicIds(ctx.db, labelPublicIds);
+        const labels = await labelRepo.getAllByPublicIds(
+          ctx.db,
+          labelPublicIds,
+        );
         if (labels.length) {
           const labelsInsert = labels.map((label) => ({
             cardId: newCard.id,
@@ -1915,7 +1939,9 @@ export const cardRouter = createTRPCRouter({
       });
 
       const viewerIsSource = link.sourceCardId === card.id;
-      const otherCardId = viewerIsSource ? link.targetCardId : link.sourceCardId;
+      const otherCardId = viewerIsSource
+        ? link.targetCardId
+        : link.sourceCardId;
       const viewerType: CardLinkDirectionalType = viewerIsSource
         ? link.type
         : (cardLinkRepo.inverseDirectionalType(

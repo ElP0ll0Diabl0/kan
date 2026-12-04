@@ -18,10 +18,7 @@ export type ResolvedRule = {
  * overrides the global default for the same event. Events without any row are
  * absent from the map (the caller falls back to a compiled default).
  */
-export const getResolvedRules = async (
-  db: dbClient,
-  workspaceId: number,
-) => {
+export const getResolvedRules = async (db: dbClient, workspaceId: number) => {
   const rows = await db.query.notificationRules.findMany({
     where: or(
       eq(notificationRules.workspaceId, workspaceId),
@@ -69,10 +66,7 @@ export const listGlobalRules = async (db: dbClient) => {
   });
 };
 
-export const listWorkspaceRules = async (
-  db: dbClient,
-  workspaceId: number,
-) => {
+export const listWorkspaceRules = async (db: dbClient, workspaceId: number) => {
   return db.query.notificationRules.findMany({
     where: eq(notificationRules.workspaceId, workspaceId),
   });

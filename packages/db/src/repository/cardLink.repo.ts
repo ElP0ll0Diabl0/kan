@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, isNull, ne, or } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, isNull, ne, or } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { CardLinkType } from "@kan/db/schema";
@@ -83,7 +83,10 @@ export const getForCard = async (db: dbClient, cardId: number) => {
     },
     where: and(
       isNull(cardLinks.deletedAt),
-      or(eq(cardLinks.sourceCardId, cardId), eq(cardLinks.targetCardId, cardId)),
+      or(
+        eq(cardLinks.sourceCardId, cardId),
+        eq(cardLinks.targetCardId, cardId),
+      ),
     ),
     orderBy: (cardLinks, { asc }) => [asc(cardLinks.createdAt)],
   });
@@ -118,6 +121,45 @@ export const getForCard = async (db: dbClient, cardId: number) => {
       },
     ];
   });
+};
+
+/**
+ * Active links whose cards both sit on live lists of one board, in stored
+ * (source -> target) direction. Used to draw dependencies on the timeline.
+ */
+export const getForBoard = async (db: dbClient, boardId: number) => {
+  const boardCardIds = db
+    .select({ id: cards.id })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .where(
+      and(
+        eq(lists.boardId, boardId),
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+      ),
+    );
+
+  const rows = await db.query.cardLinks.findMany({
+    columns: { publicId: true, type: true },
+    with: {
+      sourceCard: { columns: { publicId: true } },
+      targetCard: { columns: { publicId: true } },
+    },
+    where: and(
+      isNull(cardLinks.deletedAt),
+      inArray(cardLinks.sourceCardId, boardCardIds),
+      inArray(cardLinks.targetCardId, boardCardIds),
+    ),
+    orderBy: (cardLinks, { asc }) => [asc(cardLinks.createdAt)],
+  });
+
+  return rows.map((row) => ({
+    publicId: row.publicId,
+    type: row.type,
+    sourceCardPublicId: row.sourceCard.publicId,
+    targetCardPublicId: row.targetCard.publicId,
+  }));
 };
 
 /** Finds an active link between two cards regardless of direction. */
@@ -247,7 +289,9 @@ export const searchLinkableCards = async (
           ? undefined
           : or(
               ilike(cards.title, `%${escaped}%`),
-              cardNumber !== null ? eq(cards.cardNumber, cardNumber) : undefined,
+              cardNumber !== null
+                ? eq(cards.cardNumber, cardNumber)
+                : undefined,
             ),
       ),
     )

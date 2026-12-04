@@ -55,7 +55,9 @@ export const softDelete = async (
   const [result] = await db
     .update(boardResources)
     .set({ deletedAt: new Date(), deletedBy: args.deletedBy })
-    .where(and(eq(boardResources.id, args.id), isNull(boardResources.deletedAt)))
+    .where(
+      and(eq(boardResources.id, args.id), isNull(boardResources.deletedAt)),
+    )
     .returning({ publicId: boardResources.publicId });
 
   return result;

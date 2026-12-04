@@ -6,8 +6,8 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 
-import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { listCreateResponseSchema, listUpdateResponseSchema } from "../schemas";
+import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { bulkCreateWithWebhook as bulkCreateCardActivity } from "../utils/cardActivityHook";
 import { assertBoardPermission } from "../utils/permissions";
 

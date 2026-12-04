@@ -2,6 +2,7 @@ import { TRPCError } from "@trpc/server";
 
 import type { dbClient } from "@kan/db/client";
 import type { BoardMemberRole } from "@kan/db/schema";
+import type { Permission, Role } from "@kan/shared";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
@@ -10,8 +11,11 @@ import * as memberRepo from "@kan/db/repository/member.repo";
 import * as pendingBoardMemberRepo from "@kan/db/repository/pendingBoardMember.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as userRepo from "@kan/db/repository/user.repo";
-import type { Permission, Role } from "@kan/shared";
-import { allPermissions, getDefaultPermissions, roleHierarchy } from "@kan/shared";
+import {
+  allPermissions,
+  getDefaultPermissions,
+  roleHierarchy,
+} from "@kan/shared";
 
 import { isAdminAreaEnabled, isSuperAdmin } from "./superAdmin";
 
@@ -40,7 +44,10 @@ export async function canCreateWorkspace(
 ): Promise<boolean> {
   const user = await userRepo.getRoleAndEmailById(db, userId);
 
-  if (isAdminAreaEnabled() && isSuperAdmin({ email: user?.email, role: user?.role })) {
+  if (
+    isAdminAreaEnabled() &&
+    isSuperAdmin({ email: user?.email, role: user?.role })
+  ) {
     return true;
   }
 
@@ -170,7 +177,11 @@ export async function hasPermission(
     return true;
   }
 
-  const member = await permissionRepo.getMemberWithRole(db, userId, workspaceId);
+  const member = await permissionRepo.getMemberWithRole(
+    db,
+    userId,
+    workspaceId,
+  );
 
   if (!member) {
     return false;
@@ -197,7 +208,11 @@ export async function getUserPermissions(
   role: string;
   roleId: number | null;
 } | null> {
-  const member = await permissionRepo.getMemberWithRole(db, userId, workspaceId);
+  const member = await permissionRepo.getMemberWithRole(
+    db,
+    userId,
+    workspaceId,
+  );
 
   if (!member) {
     return null;
@@ -235,7 +250,11 @@ export async function isWorkspaceAdmin(
   userId: string,
   workspaceId: number,
 ): Promise<boolean> {
-  const member = await permissionRepo.getMemberWithRole(db, userId, workspaceId);
+  const member = await permissionRepo.getMemberWithRole(
+    db,
+    userId,
+    workspaceId,
+  );
   return member?.role === "admin";
 }
 
@@ -359,7 +378,12 @@ export async function assertCanDelete(
   createdBy: string | null,
 ): Promise<void> {
   // Check if user has the general delete permission
-  const hasDeletePermission = await hasPermission(db, userId, workspaceId, permission);
+  const hasDeletePermission = await hasPermission(
+    db,
+    userId,
+    workspaceId,
+    permission,
+  );
 
   // If user has permission, allow deletion
   if (hasDeletePermission) {
@@ -389,7 +413,12 @@ export async function assertCanEdit(
   createdBy: string | null,
 ): Promise<void> {
   // Check if user has the general edit permission
-  const hasEditPermission = await hasPermission(db, userId, workspaceId, permission);
+  const hasEditPermission = await hasPermission(
+    db,
+    userId,
+    workspaceId,
+    permission,
+  );
 
   // If user has permission, allow editing
   if (hasEditPermission) {

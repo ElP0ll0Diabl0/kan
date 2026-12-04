@@ -6,6 +6,7 @@ import * as integrationsRepo from "@kan/db/repository/integration.repo";
 import * as teamsConversationRepo from "@kan/db/repository/teamsConversation.repo";
 
 import { createTRPCRouter, protectedProcedure } from "../trpc";
+import { encryptToken } from "../utils/encryption";
 import { resolveBotConfig } from "../utils/teamsConfig";
 
 export const urls = {
@@ -15,8 +16,6 @@ export const urls = {
 export const apiKeys = {
   trello: process.env.TRELLO_APP_API_KEY,
 };
-
-import { encryptToken } from "../utils/encryption";
 
 export const integrationRouter = createTRPCRouter({
   saveGitHubToken: protectedProcedure
@@ -49,36 +48,36 @@ export const integrationRouter = createTRPCRouter({
   disconnectGitHub: protectedProcedure
     .output(z.object({ success: z.boolean() }))
     .mutation(async ({ ctx }) => {
-    const user = ctx.user;
+      const user = ctx.user;
 
-    if (!user)
-      throw new TRPCError({
-        message: "User not authenticated",
-        code: "UNAUTHORIZED",
-      });
+      if (!user)
+        throw new TRPCError({
+          message: "User not authenticated",
+          code: "UNAUTHORIZED",
+        });
 
-    await integrationsRepo.deleteProviderForUser(ctx.db, user.id, "github");
-    return { success: true };
-  }),
+      await integrationsRepo.deleteProviderForUser(ctx.db, user.id, "github");
+      return { success: true };
+    }),
 
   getGitHubStatus: protectedProcedure
     .output(z.object({ connected: z.boolean() }))
     .query(async ({ ctx }) => {
-    const user = ctx.user;
+      const user = ctx.user;
 
-    if (!user)
-      throw new TRPCError({
-        message: "User not authenticated",
-        code: "UNAUTHORIZED",
-      });
+      if (!user)
+        throw new TRPCError({
+          message: "User not authenticated",
+          code: "UNAUTHORIZED",
+        });
 
-    const connected = await integrationsRepo.isProviderAvailableForUser(
-      ctx.db,
-      user.id,
-      "github",
-    );
-    return { connected };
-  }),
+      const connected = await integrationsRepo.isProviderAvailableForUser(
+        ctx.db,
+        user.id,
+        "github",
+      );
+      return { connected };
+    }),
 
   // Whether the Teams bot is configured for the instance, and whether THIS
   // user has connected it (a conversation reference exists).

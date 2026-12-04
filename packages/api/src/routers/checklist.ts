@@ -539,11 +539,10 @@ export const checklistRouter = createTRPCRouter({
 
       await assertMemberCanAccessBoard(ctx.db, boardAccess, member.id);
 
-      const created =
-        await checklistRepo.createChecklistItemMemberRelationship(
-          ctx.db,
-          relationship,
-        );
+      const created = await checklistRepo.createChecklistItemMemberRelationship(
+        ctx.db,
+        relationship,
+      );
 
       if (!created.success)
         throw new TRPCError({

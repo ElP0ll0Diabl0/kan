@@ -19,7 +19,9 @@ import { sendWebhooksForWorkspace } from "./webhook";
 const log = createLogger("card-activity-hook");
 
 type ActivityInput = Parameters<typeof cardActivityRepo.create>[1];
-type BulkActivityInput = Parameters<typeof cardActivityRepo.bulkCreate>[1][number];
+type BulkActivityInput = Parameters<
+  typeof cardActivityRepo.bulkCreate
+>[1][number];
 
 /**
  * Wraps cardActivityRepo.create with fire-and-forget webhook fan-out.
@@ -287,7 +289,10 @@ async function hydrateActivityContext(
     };
   }
 
-  if (input.fromDescription !== undefined || input.toDescription !== undefined) {
+  if (
+    input.fromDescription !== undefined ||
+    input.toDescription !== undefined
+  ) {
     payload.data.changes = {
       ...(payload.data.changes ?? {}),
       description: {
