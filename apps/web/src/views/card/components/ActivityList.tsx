@@ -8,6 +8,7 @@ import {
   HiOutlineArrowRight,
   HiOutlineCheckCircle,
   HiOutlineClock,
+  HiOutlineLink,
   HiOutlinePaperClip,
   HiOutlinePencil,
   HiOutlinePlus,
@@ -66,6 +67,9 @@ const getActivityText = ({
   label,
   fromTitle,
   toDueDate,
+  toStartDate,
+  linkType,
+  relatedCardTitle,
   dateLocale,
   mergedLabels,
   attachmentName,
@@ -81,6 +85,9 @@ const getActivityText = ({
   fromTitle?: string | null;
   fromDueDate?: Date | null;
   toDueDate?: Date | null;
+  toStartDate?: Date | null;
+  linkType?: string | null;
+  relatedCardTitle?: string | null;
   dateLocale: DateFnsLocale;
   mergedLabels?: string[];
   attachmentName?: string | null;
@@ -142,6 +149,13 @@ const getActivityText = ({
     "card.updated.dueDate.added": t`set the due date`,
     "card.updated.dueDate.updated": t`updated the due date`,
     "card.updated.dueDate.removed": t`removed the due date`,
+    "card.updated.startDate.added": t`set the start date`,
+    "card.updated.startDate.updated": t`updated the start date`,
+    "card.updated.startDate.removed": t`removed the start date`,
+    "card.completed": t`marked the card complete`,
+    "card.uncompleted": t`reopened the card`,
+    "card.updated.link.added": t`linked a card`,
+    "card.updated.link.removed": t`removed a card link`,
   } as const;
 
   if (!(type in ACTIVITY_TYPE_MAP)) return null;
@@ -324,6 +338,55 @@ const getActivityText = ({
     return <Trans>removed the due date</Trans>;
   }
 
+  if (
+    (type === "card.updated.startDate.added" ||
+      type === "card.updated.startDate.updated") &&
+    toStartDate
+  ) {
+    const showYear = !isSameYear(toStartDate, new Date());
+    const formattedDate = format(
+      toStartDate,
+      showYear ? "do MMM yyyy" : "do MMM",
+      { locale: dateLocale },
+    );
+    return (
+      <Trans>
+        changed the start date to <TextHighlight>{formattedDate}</TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (
+    (type === "card.updated.link.added" ||
+      type === "card.updated.link.removed") &&
+    relatedCardTitle
+  ) {
+    const relation = (() => {
+      switch (linkType) {
+        case "blocks":
+          return t`blocks`;
+        case "blocked_by":
+          return t`blocked by`;
+        case "duplicates":
+          return t`duplicates`;
+        case "duplicated_by":
+          return t`duplicated by`;
+        default:
+          return t`relates to`;
+      }
+    })();
+    const cardTitle = truncate(relatedCardTitle);
+    return type === "card.updated.link.added" ? (
+      <Trans>
+        added link: {relation} <TextHighlight>{cardTitle}</TextHighlight>
+      </Trans>
+    ) : (
+      <Trans>
+        removed link: {relation} <TextHighlight>{cardTitle}</TextHighlight>
+      </Trans>
+    );
+  }
+
   return baseText;
 };
 
@@ -349,6 +412,13 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.updated.dueDate.added": <HiOutlineClock />,
     "card.updated.dueDate.updated": <HiOutlineClock />,
     "card.updated.dueDate.removed": <HiOutlineClock />,
+    "card.updated.startDate.added": <HiOutlineClock />,
+    "card.updated.startDate.updated": <HiOutlineClock />,
+    "card.updated.startDate.removed": <HiOutlineClock />,
+    "card.completed": <HiOutlineCheckCircle />,
+    "card.uncompleted": <HiOutlineCheckCircle />,
+    "card.updated.link.added": <HiOutlineLink />,
+    "card.updated.link.removed": <HiOutlineLink />,
   } as const;
 
 const getActivityIcon = (
@@ -523,6 +593,9 @@ const ActivityList = ({
           fromTitle: activity.fromTitle ?? null,
           fromDueDate: activity.fromDueDate ?? null,
           toDueDate: activity.toDueDate ?? null,
+          toStartDate: activity.toStartDate ?? null,
+          linkType: activity.linkType ?? null,
+          relatedCardTitle: activity.relatedCard?.title ?? null,
           dateLocale: dateLocale,
           mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
           attachmentName:

@@ -12,8 +12,10 @@ import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import ActivityList from "./components/ActivityList";
 import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
 import { AttachmentUpload } from "./components/AttachmentUpload";
+import { CardLinks } from "./components/CardLinks";
 import Checklists from "./components/Checklists";
 import CommentsList from "./components/CommentsList";
+import { CompletionToggle } from "./components/CompletionToggle";
 import Dropdown from "./components/Dropdown";
 import { DueDateSelector } from "./components/DueDateSelector";
 import LabelSelector from "./components/LabelSelector";
@@ -199,6 +201,15 @@ export default function CardModal({
                     )}
                     {card && (
                       <>
+                        {!isTemplate && (
+                          <div className="mb-3">
+                            <CompletionToggle
+                              cardPublicId={cardPublicId}
+                              completedAt={card.completedAt}
+                              disabled={!canEdit}
+                            />
+                          </div>
+                        )}
                         <form
                           onSubmit={handleSubmit(onSubmit)}
                           className="w-full"
@@ -256,6 +267,18 @@ export default function CardModal({
                             </div>
                           )}
                           <div className="flex flex-col">
+                            <span className={metaLabelClass}>
+                              {t`Start date`}
+                            </span>
+                            <DueDateSelector
+                              cardPublicId={cardPublicId}
+                              dueDate={card.startDate}
+                              field="startDate"
+                              isLoading={!card}
+                              disabled={!canEdit}
+                            />
+                          </div>
+                          <div className="flex flex-col">
                             <span className={metaLabelClass}>{t`Due date`}</span>
                             <DueDateSelector
                               cardPublicId={cardPublicId}
@@ -292,6 +315,17 @@ export default function CardModal({
                             viewOnly={!canEdit}
                           />
                         </div>
+
+                        {!isTemplate && (
+                          <CardLinks
+                            cardPublicId={cardPublicId}
+                            listPublicId={card.list.publicId}
+                            boardPublicId={card.list.board.publicId}
+                            cardPrefix={card.list.board.workspace.cardPrefix}
+                            links={card.links}
+                            canEdit={Boolean(canEdit)}
+                          />
+                        )}
 
                         {!isTemplate && (
                           <>

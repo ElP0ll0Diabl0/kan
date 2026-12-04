@@ -292,7 +292,19 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           removedCard &&
           args.index !== undefined
         ) {
-          destinationList.cards.splice(args.index, 0, removedCard);
+          // Mirror the server's Done-list rule so the check mark is instant.
+          const movedAcrossLists =
+            sourceList.publicId !== destinationList.publicId;
+          const cardAfterMove =
+            movedAcrossLists && destinationList.isDone && !removedCard.completedAt
+              ? { ...removedCard, completedAt: new Date() }
+              : movedAcrossLists &&
+                  sourceList.isDone &&
+                  !destinationList.isDone &&
+                  removedCard.completedAt
+                ? { ...removedCard, completedAt: null }
+                : removedCard;
+          destinationList.cards.splice(args.index, 0, cardAfterMove);
 
           return {
             ...oldBoard,
@@ -674,6 +686,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               isFavorite={boardData?.favorite}
               boardName={boardData?.name}
               boardUrl={boardUrl}
+              isProject={boardData?.isProject ?? false}
             />
           </div>
         </div>
@@ -831,6 +844,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                             comments={card.comments ?? []}
                                             attachments={card.attachments}
                                             dueDate={card.dueDate ?? null}
+                                            startDate={card.startDate ?? null}
+                                            completedAt={card.completedAt ?? null}
                                           />
                                         </Link>
                                       )}

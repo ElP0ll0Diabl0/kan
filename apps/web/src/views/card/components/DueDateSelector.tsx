@@ -11,7 +11,10 @@ import { invalidateCard } from "~/utils/cardInvalidation";
 
 interface DueDateSelectorProps {
   cardPublicId: string;
+  /** The current value of the date being edited (due or start date). */
   dueDate: Date | null | undefined;
+  /** Which card date this selector edits. Defaults to the due date. */
+  field?: "dueDate" | "startDate";
   isLoading?: boolean;
   disabled?: boolean;
 }
@@ -19,6 +22,7 @@ interface DueDateSelectorProps {
 export function DueDateSelector({
   cardPublicId,
   dueDate,
+  field = "dueDate",
   isLoading = false,
   disabled = false,
 }: DueDateSelectorProps) {
@@ -52,16 +56,27 @@ export function DueDateSelector({
             update.dueDate !== undefined
               ? (update.dueDate as Date | null)
               : oldCard.dueDate,
+          startDate:
+            update.startDate !== undefined
+              ? (update.startDate as Date | null)
+              : oldCard.startDate,
         };
       });
 
       return { previousCard };
     },
-    onError: (_error, _update, context) => {
+    onError: (error, _update, context) => {
       utils.card.byId.setData({ cardPublicId }, context?.previousCard);
       showPopup({
-        header: t`Unable to update due date`,
-        message: t`Please try again later, or contact customer support.`,
+        header:
+          field === "startDate"
+            ? t`Unable to update start date`
+            : t`Unable to update due date`,
+        // Validation errors (e.g. start after due) carry a useful message.
+        message:
+          error.data?.code === "BAD_REQUEST"
+            ? error.message
+            : t`Please try again later, or contact customer support.`,
         icon: "error",
       });
     },
@@ -100,7 +115,7 @@ export function DueDateSelector({
     if (dateChanged) {
       updateDueDate.mutate({
         cardPublicId,
-        dueDate: pendingDate ?? null,
+        [field]: pendingDate ?? null,
       });
     }
   };
@@ -118,7 +133,7 @@ export function DueDateSelector({
         ) : (
           <>
             <HiMiniPlus size={22} className="pr-2" />
-            {t`Set due date`}
+            {field === "startDate" ? t`Set start date` : t`Set due date`}
           </>
         )}
       </button>

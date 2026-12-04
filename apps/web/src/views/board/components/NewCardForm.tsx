@@ -146,6 +146,8 @@ export function NewCardForm({
               listId: 2,
               description: "",
               dueDate: args.dueDate ?? null,
+              startDate: args.startDate ?? null,
+              completedAt: list.isDone ? new Date() : null,
               cardNumber: null,
               comments: [],
               checklists: [],

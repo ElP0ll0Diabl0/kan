@@ -25,8 +25,10 @@ import { DeleteLabelConfirmation } from "../../components/DeleteLabelConfirmatio
 import ActivityList from "./components/ActivityList";
 import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
 import { AttachmentUpload } from "./components/AttachmentUpload";
+import { CardLinks } from "./components/CardLinks";
 import Checklists from "./components/Checklists";
 import CommentsList from "./components/CommentsList";
+import { CompletionToggle } from "./components/CompletionToggle";
 import { DeleteCardConfirmation } from "./components/DeleteCardConfirmation";
 import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirmation";
 import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
@@ -142,6 +144,18 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           />
         </div>
       )}
+      <div className="mb-4 flex w-full flex-row">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">
+          {t`Start date`}
+        </p>
+        <DueDateSelector
+          cardPublicId={cardId ?? ""}
+          dueDate={card?.startDate}
+          field="startDate"
+          isLoading={!card}
+          disabled={!canEdit}
+        />
+      </div>
       <div className="mb-4 flex w-full flex-row">
         <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Due date`}</p>
         <DueDateSelector
@@ -282,6 +296,15 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     <div className="h-[2.3rem] w-[300px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
                   </div>
                 )}
+                {card && !isTemplate && (
+                  <div className="mb-3">
+                    <CompletionToggle
+                      cardPublicId={card.publicId}
+                      completedAt={card.completedAt}
+                      disabled={!canEdit}
+                    />
+                  </div>
+                )}
                 {card && (
                   <form
                     onSubmit={handleSubmit(onSubmit)}
@@ -342,6 +365,16 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     setActiveChecklistForm={setActiveChecklistForm}
                     viewOnly={!canEdit}
                   />
+                  {!isTemplate && (
+                    <CardLinks
+                      cardPublicId={cardId}
+                      listPublicId={card.list.publicId}
+                      boardPublicId={card.list.board.publicId}
+                      cardPrefix={card.list.board.workspace.cardPrefix}
+                      links={card.links}
+                      canEdit={Boolean(canEdit)}
+                    />
+                  )}
                   {!isTemplate && (
                     <>
                       {card?.attachments.length > 0 && (

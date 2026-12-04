@@ -1,8 +1,10 @@
+import { t } from "@lingui/core/macro";
 import { format, isBefore, isSameYear, startOfDay } from "date-fns";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
   HiBars3BottomLeft,
   HiChatBubbleLeft,
+  HiCheckCircle,
   HiOutlineClock,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
@@ -24,6 +26,8 @@ const Card = ({
   comments,
   attachments,
   dueDate,
+  startDate,
+  completedAt,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -47,10 +51,19 @@ const Card = ({
   comments: { publicId: string }[];
   attachments?: { publicId: string }[];
   dueDate?: Date | null;
+  startDate?: Date | null;
+  completedAt?: Date | null;
 }) => {
   const { dateLocale } = useLocalisation();
-  const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
-  const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
+  const isComplete = !!completedAt;
+  const now = new Date();
+  const formatShort = (date: Date) =>
+    format(date, isSameYear(date, now) ? "do MMM" : "do MMM yyyy", {
+      locale: dateLocale,
+    });
+  // Completed cards are never overdue.
+  const isOverdue =
+    !isComplete && dueDate ? isBefore(dueDate, startOfDay(now)) : false;
   const completedItems = checklists.reduce((acc, checklist) => {
     return acc + checklist.items.filter((item) => item.completed).length;
   }, 0);
@@ -66,6 +79,7 @@ const Card = ({
     description && description.replace(/<[^>]*>/g, "").trim().length > 0;
   const hasAttachments = attachments && attachments.length > 0;
   const hasDueDate = !!dueDate;
+  const hasDates = hasDueDate || !!startDate;
 
   return (
     <div className="flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300">
@@ -74,13 +88,23 @@ const Card = ({
           {ticketNumber}
         </span>
       )}
-      <span className="break-words">{title}</span>
+      <span className="flex items-start gap-1.5 break-words">
+        {isComplete && (
+          <HiCheckCircle
+            className="mt-[1px] h-4 w-4 flex-shrink-0 text-green-600 dark:text-green-500"
+            aria-label={t`Completed`}
+          />
+        )}
+        <span className={isComplete ? "text-light-900 dark:text-dark-900" : ""}>
+          {title}
+        </span>
+      </span>
       {labels.length ||
       members.length ||
       checklists.length > 0 ||
       hasDescription ||
       comments.length > 0 ||
-      hasDueDate ||
+      hasDates ||
       hasAttachments ? (
         <div className="mt-2 flex flex-col justify-end">
           <div className="space-x-0.5">
@@ -98,20 +122,26 @@ const Card = ({
                   <HiBars3BottomLeft className="h-4 w-4" />
                 </div>
               )}
-              {hasDueDate && dueDate && (
+              {hasDates && (
                 <div
                   className={twMerge(
                     "flex items-center gap-1",
                     isOverdue
                       ? "text-red-600 dark:text-red-400"
-                      : "text-light-800 dark:text-dark-800",
+                      : isComplete
+                        ? "text-green-700 dark:text-green-500"
+                        : "text-light-800 dark:text-dark-800",
                   )}
                 >
                   <HiOutlineClock className="h-4 w-4" />
                   <span className="text-[11px]">
-                    {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
-                      locale: dateLocale,
-                    })}
+                    {startDate && dueDate
+                      ? `${formatShort(startDate)} – ${formatShort(dueDate)}`
+                      : startDate
+                        ? `${formatShort(startDate)} →`
+                        : dueDate
+                          ? formatShort(dueDate)
+                          : null}
                   </span>
                 </div>
               )}
