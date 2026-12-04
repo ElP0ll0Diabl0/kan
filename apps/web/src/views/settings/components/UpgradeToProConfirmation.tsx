@@ -26,8 +26,8 @@ export function UpgradeToProConfirmation({
           workspacePublicId: workspacePublicId,
           plan: "pro",
           billing: "monthly",
-          cancelUrl: "/settings",
-          successUrl: "/settings",
+          cancelUrl: "/settings/billing",
+          successUrl: "/settings/billing",
         }),
       });
 
