@@ -124,17 +124,19 @@ export const getForCard = async (db: dbClient, cardId: number) => {
 };
 
 /**
- * Active links whose cards both sit on live lists of one board, in stored
- * (source -> target) direction. Used to draw dependencies on the timeline.
+ * Active links whose cards both sit on live lists of the given boards, in
+ * stored (source -> target) direction. Used to draw dependencies on timelines.
  */
-export const getForBoard = async (db: dbClient, boardId: number) => {
+export const getForBoards = async (db: dbClient, boardIds: number[]) => {
+  if (boardIds.length === 0) return [];
+
   const boardCardIds = db
     .select({ id: cards.id })
     .from(cards)
     .innerJoin(lists, eq(cards.listId, lists.id))
     .where(
       and(
-        eq(lists.boardId, boardId),
+        inArray(lists.boardId, boardIds),
         isNull(cards.deletedAt),
         isNull(lists.deletedAt),
       ),
@@ -161,6 +163,10 @@ export const getForBoard = async (db: dbClient, boardId: number) => {
     targetCardPublicId: row.targetCard.publicId,
   }));
 };
+
+/** Active links between cards of one board; see getForBoards. */
+export const getForBoard = (db: dbClient, boardId: number) =>
+  getForBoards(db, [boardId]);
 
 /** Finds an active link between two cards regardless of direction. */
 export const findActive = async (
